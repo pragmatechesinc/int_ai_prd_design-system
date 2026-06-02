@@ -17,7 +17,7 @@
 <div class="doc-eyebrow">01 · INTRODUCTION</div>
 <h1 class="doc-page-title">はじめに</h1>
 <p class="doc-page-lead">
-  Pragmateches Design System は、Pragmateches 株式会社の社内ツール・ダッシュボード・レポートのためのデザインシステムです。AI/Tech 事業が運用する <strong>AI Team Dashboard</strong> を最初のターゲットに、後続の内製ツール群でも一貫した体裁を保つことを目的とします。
+  Pragmateches Design System は、Pragmateches 株式会社の社内ツール・ダッシュボード・レポートのためのデザインシステムです。特定の製品に依存せず、社内で内製する各種ツールで一貫した体裁を保つことを目的とします。
 </p>
 <div class="doc-rule"></div>
 
@@ -48,7 +48,7 @@
     <thead><tr><th>種別</th><th>場所</th><th>役割</th></tr></thead>
     <tbody>
       <tr><td>マーケサイト</td><td class="mono">pragmateches.com</td><td class="desc">声と調子（「実」キーワード）の抽出元</td></tr>
-      <tr><td>既存ツール</td><td class="mono">社内 AI Team Dashboard</td><td class="desc">カラーパレット、レイアウト、ステージ配色の出典</td></tr>
+      <tr><td>既存ツール</td><td class="mono">社内の既存ダッシュボード</td><td class="desc">カラーパレット・レイアウトの出典</td></tr>
       <tr><td>CSS</td><td class="mono">社内 dev-tooling の styles.css</td><td class="desc">トークン抽出元（社内 dev-tooling の美学から）</td></tr>
     </tbody>
   </table>
@@ -59,7 +59,7 @@
   <div class="doc-section-num">01.03</div>
   <h2 class="doc-section-title">使い方 <span class="en">Installation</span></h2>
   <h3>CSS トークンを読み込む</h3>
-  <p><code>colors_and_type.css</code> を一行 import するだけで、49 個の CSS 変数と <code>.type-*</code> ユーティリティが全て使えます。</p>
+  <p><code>colors_and_type.css</code> を一行 import するだけで、39 個の CSS 変数と <code>.type-*</code> ユーティリティが全て使えます。</p>
   <div class="doc-code"><span class="kw">@import</span> <span class="str">'colors_and_type.css'</span>;
 
 <span class="kw">.kpi-value</span> {
@@ -73,7 +73,7 @@
   <p>Inter / Noto Sans JP / Noto Serif JP / JetBrains Mono の 4 ファミリーは <code>colors_and_type.css</code> の冒頭で <code>@import</code> されます。追加の <code>&lt;link&gt;</code> タグは不要です。</p>
 
   <h3>HTML テンプレート</h3>
-  <p>新規ページを起こすときは、まず <a href="components.html" style="color:var(--accent);">コンポーネント一覧</a> からヘッダーバー・タブ・KPIカードをコピーしてベース構造を組んでください。</p>
+  <p>新規ページを起こすときは、まず <a href="components.html" style="color:var(--accent);">コンポーネント一覧</a> からヘッダーバー・タブ・テーブルをコピーしてベース構造を組んでください。</p>
 </section>
 
 <section class="doc-section" id="files">
@@ -81,23 +81,17 @@
   <h2 class="doc-section-title">ファイル構成 <span class="en">File structure</span></h2>
   <div class="doc-code">pragmateches-design-system/
 ├── index.html              <span class="com"># このサイトのランディング</span>
-├── colors_and_type.css     <span class="com"># 49 個のトークン + .type-* ユーティリティ</span>
+├── colors_and_type.css     <span class="com"># 39 個のトークン + .type-* ユーティリティ</span>
 ├── README.md
-├── SKILL.md                <span class="com"># Claude Code 互換のスキル定義</span>
+├── .nojekyll               <span class="com"># GitHub Pages 用（_ 始まりも配信）</span>
 ├── assets/
-│   ├── jitsu-hanko.svg     <span class="com"># 「実」hanko ブランドマーク</span>
-│   ├── pragmateches-lockup.svg
-│   ├── gauge-mark.svg      <span class="com"># AI Team Dashboard 製品マーク</span>
-│   └── ...
-├── docs/                   <span class="com"># このサイト（ドキュメント）</span>
-│   ├── _styles.css
-│   ├── _chrome.js
-│   ├── colors.html
-│   ├── typography.html
-│   └── ...
-└── preview/                <span class="com"># 35 枚のコンポーネントカード</span>
-    ├── color-brand.html
-    ├── component-buttons.html
+│   ├── pragmateches-logo.png   <span class="com"># 会社ロゴ（ワードマーク）</span>
+│   └── jitsu-mark.svg          <span class="com"># favicon（「実」）</span>
+└── docs/                   <span class="com"># このサイト（ドキュメント）</span>
+    ├── _styles.css
+    ├── _chrome.js
+    ├── colors.html
+    ├── components.html
     └── ...</div>
 </section>
 

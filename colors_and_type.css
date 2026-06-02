@@ -66,26 +66,6 @@
   --info:    #2e7dd6;
   --info-bg: rgba(46, 125, 214, 0.10);
 
-  /* ── Pipeline stage (kanban column heads ONLY) ── */
-  /* These colors are scoped to the kanban board. Everywhere else
-     (table chips, panel headers, etc.) use neutral --text-2 chips
-     with text labels. Do NOT use stage colors as general-purpose
-     semantic colors — that's what --success/--warning/--danger are for. */
-  --stage-s0: #5b5fc7;      /* prospect / 接触 */
-  --stage-s1: #2e7dd6;      /* qualifying */
-  --stage-s2: #c98a08;      /* proposed */
-  --stage-s3: #d06410;      /* committed */
-  --stage-s4: #1a9e4a;      /* won */
-  --stage-sx: #7a8599;      /* lost / dropped */
-
-  /* ── P&L — neutral-first ────────────────────── */
-  /* Revenue and Cost use text colors, NOT dedicated hues.
-     Only profit/loss carries semantic color (green/red). */
-  --revenue: var(--text-0);          /* ink black — the primary number */
-  --cost: var(--text-2);             /* dimmed */
-  --profit: var(--success);          /* alias → green when positive */
-  --profit-negative: var(--danger);  /* red when negative */
-
   /* ── Type — families ──────────────────────────── */
   --font-sans: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont,
                'Hiragino Sans', 'Yu Gothic UI', 'Meiryo UI', sans-serif;

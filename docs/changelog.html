@@ -20,15 +20,28 @@
 <div class="doc-rule"></div>
 
 <section class="doc-section">
+  <div class="doc-section-num">v0.3.0 · 2026-06-02</div>
+  <h2 class="doc-section-title">基盤への純化 <span class="en">Foundation-only</span></h2>
+  <ul>
+    <li><strong style="color:var(--text-3);">[REMOVE]</strong> 個別ソリューション（AI Team Dashboard）固有の要素を分離・削除：ゲージ製品マーク、P&amp;L / パイプラインステージのカラートークン、KPI ヒーロー / KPI カード / パイプラインカード / 詳細パネル / ヒートマップ / 管理者限定セクション</li>
+    <li><strong style="color:var(--info);">[CHANGE]</strong> 汎用パターン（チップ・テーブル・ドロップダウン・アコーディオン等）のデモを製品非依存の中立例に差し替え</li>
+    <li><strong style="color:var(--info);">[CHANGE]</strong> スコープ記述・バイリンガル例・voice のフレーズ例から製品名・営業語彙を中立化</li>
+    <li><strong style="color:var(--info);">[CHANGE]</strong> コンポーネント 23 → 17、CSS トークン 49 → 39</li>
+  </ul>
+</section>
+
+<div class="doc-rule-soft"></div>
+
+<section class="doc-section">
   <div class="doc-section-num">v0.1.0 · 2026-05-22</div>
   <h2 class="doc-section-title">初期リリース <span class="en">Initial draft</span></h2>
   <ul>
     <li><strong style="color:var(--success);">[ADD]</strong> 49 個の CSS トークン（カラー、タイポ、スペーシング、モーション）</li>
     <li><strong style="color:var(--success);">[ADD]</strong> 9 個の <code>.type-*</code> ユーティリティクラス</li>
     <li><strong style="color:var(--success);">[ADD]</strong> 35 枚のコンポーネントカード（preview/）</li>
-    <li><strong style="color:var(--success);">[ADD]</strong> 「実」hanko、ゲージ製品マーク、wordmark、lockup アセット</li>
+    <li><strong style="color:var(--success);">[ADD]</strong> 「実」hanko、wordmark、lockup アセット</li>
     <li><strong style="color:var(--success);">[ADD]</strong> デザイン原則 4 つ：「事実を装飾しない」「印刷物的なエッジ」「バイリンガルは並置で」「数字は全てモノスペース」</li>
-    <li><strong style="color:var(--success);">[ADD]</strong> AI Team Dashboard のカラー・コンポーネントを既存実装から取り込み</li>
+    <li><strong style="color:var(--success);">[ADD]</strong> 既存の社内ダッシュボードのカラー・コンポーネントを取り込み</li>
     <li><strong style="color:var(--info);">[CHANGE]</strong> 書体を IBM Plex Sans JP（既存ダッシュボード）から Inter + Noto Sans JP（このシステム既定）に変更</li>
   </ul>
 </section>

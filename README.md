@@ -11,7 +11,7 @@
 ```
 pragmateches-ds/
 ├── index.html             ランディング（ヒーロー + 8 ナビカード）
-├── colors_and_type.css    49 ブランドトークン + .type-* ユーティリティ
+├── colors_and_type.css    39 ブランドトークン + .type-* ユーティリティ
 ├── .nojekyll              Jekyll を無効化（_styles.css 等 _ 始まりを配信するため必須）
 ├── docs/
 │   ├── _styles.css        サイト共有レイアウト（@import ../colors_and_type.css）
@@ -22,13 +22,12 @@ pragmateches-ds/
 │   ├── typography.html        04 タイポグラフィ
 │   ├── spacing.html           05 スペーシング・形
 │   ├── iconography.html       06 アイコン（Lucide）
-│   ├── components.html        07 コンポーネント（23 種）
+│   ├── components.html        07 コンポーネント（17 種）
 │   ├── voice.html             08 声と調子
 │   └── changelog.html         09 変更履歴
 └── assets/
     ├── pragmateches-logo.png  ヘッダー / ヒーローのワードマーク
-    ├── jitsu-mark.svg         favicon
-    └── favicon.png            ゲージ製品マーク
+    └── jitsu-mark.svg         favicon
 ```
 
 ## ローカルで開く
@@ -49,8 +48,8 @@ python -m http.server 8000   # → http://localhost:8000/
   - 売上に紐づく実績パーセント（前年比・粗利率）→ 丸めたダミー値。
   - 内部参照（private リポ名・社内ツール名/パス）→ 中立的な記述に置換。
   - クライアント名（ABC商事 等）・メンバー名（山田太郎 等）・ID（proj-04f3a 等）・日付は元から明確なプレースホルダーのため据え置き。
-- **コンポーネント数を 23 に統一**（バンドルの index.html は 15 のままだったが、components.html の実数に合わせた）。
+- **基盤への純化（v0.3.0）**: 個別ソリューション（AI Team Dashboard）固有のトークン・コンポーネント・製品マークを削除し、汎用パターンはデモを中立化。コンポーネント 23 → 17、トークン 49 → 39。
 
 ## ブランド資産の注意
 
-公式ロゴ・正式ブランドガイドは未支給。`pragmateches-logo.png` はワードマーク、`jitsu-mark.svg` / `favicon.png` は暫定マーク。正式版が支給され次第差し替える。
+公式ロゴ・正式ブランドガイドは未支給。`pragmateches-logo.png` はワードマーク、`jitsu-mark.svg` は暫定マーク（favicon）。正式版が支給され次第差し替える。

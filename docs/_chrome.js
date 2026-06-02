@@ -61,8 +61,8 @@
     </a>
     <div class="h-spacer"></div>
     <div class="h-meta">
-      <span class="ver">v0.2.0</span>
-      <span>updated 2026-05-23</span>
+      <span class="ver">v0.3.0</span>
+      <span>updated 2026-06-02</span>
     </div>
   `;
 
