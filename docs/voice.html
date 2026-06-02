@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#AD0021">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<title>声と調子 — Pragmateches Design System</title>
+<link rel="icon" type="image/svg+xml" href="../assets/jitsu-mark.svg">
+<link rel="stylesheet" href="_styles.css">
+</head>
+<body data-active="voice">
+
+<main class="doc-main">
+
+<div class="doc-eyebrow">08 · VOICE & TONE</div>
+<h1 class="doc-page-title">声と調子</h1>
+<p class="doc-page-lead">
+  Pragmateches の UI コピーは <strong>技術的・無感情・命令形</strong>を基本にします。"あなた" "私" は使わず、励ましや謝罪もしません。社内向けのバックオフィスツールの口調で、画面に出る言葉を選んでください。
+</p>
+<div class="doc-rule"></div>
+
+<section class="doc-section" id="lang">
+  <div class="doc-section-num">08.01</div>
+  <h2 class="doc-section-title">言語 <span class="en">Language</span></h2>
+  <ul>
+    <li><strong>日本語ファースト。</strong>UI ラベル、ボタン、エラー、空状態 ─ 全て日本語。</li>
+    <li><strong>英語は技術名詞のみ。</strong><code>Pipeline</code>, <code>Forecast</code>, <code>Director</code>, <code>API</code>, <code>chargeCode</code>。文章にはしない。</li>
+    <li><strong>バイリンガル並置</strong>は <a href="typography.html#bilingual" style="color:var(--accent);">原則 03</a> 参照。</li>
+  </ul>
+</section>
+
+<section class="doc-section" id="case">
+  <div class="doc-section-num">08.02</div>
+  <h2 class="doc-section-title">英語のケース規則 <span class="en">English casing</span></h2>
+  <table class="doc-table">
+    <thead><tr><th>用途</th><th>ケース</th><th>例</th></tr></thead>
+    <tbody>
+      <tr><td>セクション見出し</td><td class="desc">UPPERCASE + letter-spacing</td><td class="mono">REVENUE FY · GROSS PROFIT</td></tr>
+      <tr><td>カラムヘッダー</td><td class="desc">UPPERCASE</td><td class="mono">CLIENT · PROJECT · MARGIN</td></tr>
+      <tr><td>タブ・固有名詞</td><td class="desc">Title Case</td><td class="mono">Pipeline · Forecast · Staffing</td></tr>
+      <tr><td>コード片・ID</td><td class="desc">lowercase</td><td class="mono">chargeCode · proj-04f3a</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="doc-section" id="phrases">
+  <div class="doc-section-num">08.03</div>
+  <h2 class="doc-section-title">フレーズ集 <span class="en">Phrase library</span></h2>
+
+  <h4>ボタン（命令形・体言止め）</h4>
+  <div class="doc-demo">
+    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+      <button style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:11px; font-weight:500; padding:6px 14px; border-radius:4px; background:#fff; color:#5c5c72; border:1px solid #d8d8e2;">保存</button><button style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:11px; font-weight:500; padding:6px 14px; border-radius:4px; background:#fff; color:#5c5c72; border:1px solid #d8d8e2;">編集</button><button style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:11px; font-weight:500; padding:6px 14px; border-radius:4px; background:#fff; color:#5c5c72; border:1px solid #d8d8e2;">削除</button><button style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:11px; font-weight:500; padding:6px 14px; border-radius:4px; background:#fff; color:#5c5c72; border:1px solid #d8d8e2;">申請</button><button style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:11px; font-weight:500; padding:6px 14px; border-radius:4px; background:#fff; color:#5c5c72; border:1px solid #d8d8e2;">承認</button><button style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:11px; font-weight:500; padding:6px 14px; border-radius:4px; background:#fff; color:#5c5c72; border:1px solid #d8d8e2;">キャンセル</button><button style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:11px; font-weight:500; padding:6px 14px; border-radius:4px; background:#fff; color:#5c5c72; border:1px solid #d8d8e2;">エクスポート</button><button style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:11px; font-weight:500; padding:6px 14px; border-radius:4px; background:#fff; color:#5c5c72; border:1px solid #d8d8e2;">案件追加</button><button style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:11px; font-weight:500; padding:6px 14px; border-radius:4px; background:#fff; color:#5c5c72; border:1px solid #d8d8e2;">同期</button>
+    </div>
+  </div>
+
+  <h4>セクションタイトル</h4>
+  <p class="mono" style="font-family:var(--font-mono); font-size:12px; color:#5c5c72;">案件一覧・採算 · 稼働ヒートマップ · 月次トレンド · 主要案件 · チーム稼働 · コスト・採算</p>
+
+  <h4>ステータスチップ</h4>
+  <p class="mono" style="font-family:var(--font-mono); font-size:12px; color:#5c5c72;">提案中 · 受注済 · 納品中 · 完了 · 失注 · 停滞 · 未保存 · 同期中</p>
+
+  <h4>空状態</h4>
+  <ul>
+    <li><strong>DO:</strong> 「案件が登録されていません」「この月の配置はありません」「データがありません」</li>
+    <li><strong>DON'T:</strong> 「データがありません 😢」「まだ案件がない！追加してみよう」「ここに何もありません...」</li>
+  </ul>
+
+  <h4>エラー</h4>
+  <ul>
+    <li><strong>DO:</strong> 「保存に失敗しました」「ネットワークエラー」「同期に失敗しました」</li>
+    <li><strong>DON'T:</strong> 「Oops! 何かが間違ったみたい！」「ごめんなさい、保存できませんでした」</li>
+  </ul>
+</section>
+
+<section class="doc-section" id="emoji">
+  <div class="doc-section-num">08.04</div>
+  <h2 class="doc-section-title">絵文字方針 <span class="en">Emoji policy</span></h2>
+  <ul>
+    <li><strong>装飾としての絵文字は使わない。</strong>「🎉 成功！」「✨ 新機能」のような飾りはしない。</li>
+    <li><strong>機能アイコンとしての Unicode グリフだけ許可。</strong>📋 📅 🔍 📊 ⚡ ─ <a href="iconography.html#glyphs" style="color:var(--accent);">アイコンページ</a>を参照。</li>
+    <li>本文中の絵文字、見出しの絵文字、エラーメッセージの絵文字は全て禁止。</li>
+  </ul>
+</section>
+
+
+<nav class="doc-page-nav">
+  <a class="prev" href="components.html"><div class="dir">PREVIOUS</div><div class="label">コンポーネント</div></a>
+  <a class="next" href="changelog.html"><div class="dir">NEXT</div><div class="label">変更履歴</div></a>
+</nav>
+
+</main>
+
+<script src="_chrome.js"></script>
+</body>
+</html>

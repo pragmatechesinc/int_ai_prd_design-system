@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#AD0021">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<title>デザイン原則 — Pragmateches Design System</title>
+<link rel="icon" type="image/svg+xml" href="../assets/jitsu-mark.svg">
+<link rel="stylesheet" href="_styles.css">
+</head>
+<body data-active="principles">
+
+<main class="doc-main">
+
+<div class="doc-eyebrow">02 · PRINCIPLES</div>
+<h1 class="doc-page-title">デザイン原則</h1>
+<p class="doc-page-lead">
+  Pragmateches の経営理念「実」で価値を出す ── を、4 つの実装可能な設計原則に翻訳しました。判断に迷ったときは、これに戻ってきてください。マーケティングコピーではなく、コードレビューで使える基準として書かれています。
+</p>
+<div class="doc-rule"></div>
+
+<section class="doc-section" id="p01">
+  <div class="doc-section-num">原則 01</div>
+  <h2 class="doc-section-title">事実を装飾しない <span class="en">Facts before decoration</span></h2>
+  <p class="doc-section-desc">数字・ステータス・名前 ─ 仕事の本体である情報を、装飾より優先します。グラデーション、ドロップシャドウ、過剰な角丸、絵文字の連打は使いません。背景は平らな白、エレベーションはヘアラインと表面ランプで表現します。</p>
+
+  <div class="doc-do-dont">
+    <div class="doc-do">
+      <div class="doc-do-label">DO</div>
+      <div style="background:#fff; border:1px solid #d8d8e2; border-radius:6px; padding:16px 18px; position:relative; overflow:hidden;">
+        <div style="position:absolute; top:0; left:0; right:0; height:3px; background:#1a9e4a;"></div>
+        <div style="font-size:10px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#9898ac;">GROSS PROFIT</div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:28px; font-weight:600; color:#1a9e4a; letter-spacing:-0.02em; line-height:1; margin-top:8px;">¥ 3.0 億</div>
+      </div>
+      <div class="doc-do-text">数字が主役。1px の色アクセントだけで意味を伝えます。</div>
+    </div>
+    <div class="doc-dont">
+      <div class="doc-dont-label">DON'T</div>
+      <div style="background:linear-gradient(135deg,#fff,#fce8eb 60%,#a371f7); border:none; border-radius:14px; padding:18px; box-shadow:0 8px 24px rgba(173,0,33,0.25);">
+        <div style="font-size:14px;">✨ Gross Profit 🎉</div>
+        <div style="font-family:'Inter',sans-serif; font-size:30px; font-weight:800; background:linear-gradient(90deg,#AD0021,#a371f7); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;">¥ 3.0 億</div>
+      </div>
+      <div class="doc-dont-text">グラデーション・装飾的な絵文字・大きな影は使いません。</div>
+    </div>
+  </div>
+</section>
+
+<section class="doc-section" id="p02">
+  <div class="doc-section-num">原則 02</div>
+  <h2 class="doc-section-title">印刷物的なエッジ <span class="en">Print-edged restraint</span></h2>
+  <p class="doc-section-desc">紙の年次レポートをWebに移したような体裁を目指します。1px のヘアライン、最小限の角丸（最大 8px）、黒の罫線（<code>--rule</code>）でセクションを分け、ふんわりした影や色付きの境界線は避けます。</p>
+
+  <div class="doc-do-dont">
+    <div class="doc-do">
+      <div class="doc-do-label">DO</div>
+      <div style="background:#fff; padding:16px 18px;">
+        <div style="height:1px; background:#0e0f17; margin-bottom:10px;"></div>
+        <div style="font-family:'Inter',sans-serif; font-size:10px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:#AD0021;">SECTION 01</div>
+        <div style="font-family:'Noto Serif JP',serif; font-size:18px; font-weight:700; color:#0e0f17; margin-top:4px;">月次トレンド</div>
+        <div style="height:1px; background:#eaeaf0; margin-top:10px;"></div>
+      </div>
+      <div class="doc-do-text">黒のヘアラインでセクションを区切る。印刷物の感覚。</div>
+    </div>
+    <div class="doc-dont">
+      <div class="doc-dont-label">DON'T</div>
+      <div style="background:#fff; padding:16px 18px; border-radius:14px; box-shadow:0 8px 24px rgba(14,15,23,0.12); border-left:4px solid #AD0021;">
+        <div style="font-size:16px; font-weight:600; color:#0e0f17;">月次トレンド</div>
+        <div style="color:#9898ac; font-size:12px; margin-top:4px;">Monthly trend</div>
+      </div>
+      <div class="doc-dont-text">大きな角丸、太い左ボーダー、強い影は SaaS ダッシュボード臭がします。</div>
+    </div>
+  </div>
+</section>
+
+<section class="doc-section" id="p03">
+  <div class="doc-section-num">原則 03</div>
+  <h2 class="doc-section-title">バイリンガルは並置で <span class="en">Bilingual side by side</span></h2>
+  <p class="doc-section-desc">ラベル・セクション名・チップは、<strong>日本語 + (English noun)</strong> の並置を基本形にします。日本語が主、英語は補助。逆順は使いません。完全な英訳は不要で、技術用語の英単語だけ（"Probability", "Forecast"）に留めます。</p>
+
+  <div class="doc-do-dont">
+    <div class="doc-do">
+      <div class="doc-do-label">DO</div>
+      <div style="background:#fff; padding:14px;">
+        <div style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:15px; font-weight:600; color:#0e0f17;">稼働率 <span style="font-size:12px; color:#9898ac; font-weight:400;">(Utilization)</span></div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:22px; font-weight:600; color:#AD0021; margin-top:6px; font-variant-numeric:tabular-nums;">82.4 %</div>
+      </div>
+      <div class="doc-do-text">日本語が主見出し、英語は括弧で並置。</div>
+    </div>
+    <div class="doc-dont">
+      <div class="doc-dont-label">DON'T</div>
+      <div style="background:#fff; padding:14px;">
+        <div style="font-size:15px; font-weight:600; color:#0e0f17;">Utilization Rate</div>
+        <div style="font-size:11px; color:#9898ac;">稼働率</div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:22px; font-weight:600; color:#AD0021; margin-top:6px;">82.4%</div>
+      </div>
+      <div class="doc-dont-text">英語が主で日本語が補助になっています。「82.4%」もスペース無しは弾きます。</div>
+    </div>
+  </div>
+</section>
+
+<section class="doc-section" id="p04">
+  <div class="doc-section-num">原則 04</div>
+  <h2 class="doc-section-title">数字は全てモノスペース <span class="en">Numbers are mono</span></h2>
+  <p class="doc-section-desc">通貨・パーセント・日付・ID ── 画面に出る全ての数字を JetBrains Mono の <code>tabular-nums</code> で揃えます。揃った数字は信用される、というコンサルティングファームの基本姿勢です。</p>
+
+  <h4>具体的なルール</h4>
+  <ul>
+    <li>通貨は必ず <code>¥</code> プレフィックス + カンマ区切り（例: <span style="font-family:var(--font-mono);">¥ 12,345,678</span>）</li>
+    <li>パーセントは必ず半角スペース付き（例: <span style="font-family:var(--font-mono);">82.4 %</span>）</li>
+    <li>日付は ISO 形式（例: <span style="font-family:var(--font-mono);">2026-05-22</span>）。曜日が必要なら <span style="font-family:var(--font-mono);">2026-05-22 (Wed)</span></li>
+    <li>カウントは <strong>current / total</strong> の形（例: <span style="font-family:var(--font-mono);">12 / 47</span>）</li>
+    <li>大きな金額は「億」「千万」で丸める（例: <span style="font-family:var(--font-mono);">¥ 5.0 億</span>）</li>
+  </ul>
+</section>
+
+
+<nav class="doc-page-nav">
+  <a class="prev" href="getting-started.html"><div class="dir">PREVIOUS</div><div class="label">はじめに</div></a>
+  <a class="next" href="colors.html"><div class="dir">NEXT</div><div class="label">カラー</div></a>
+</nav>
+
+</main>
+
+<script src="_chrome.js"></script>
+</body>
+</html>

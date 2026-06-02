@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#AD0021">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<title>変更履歴 — Pragmateches Design System</title>
+<link rel="icon" type="image/svg+xml" href="../assets/jitsu-mark.svg">
+<link rel="stylesheet" href="_styles.css">
+</head>
+<body data-active="changelog">
+
+<main class="doc-main">
+
+<div class="doc-eyebrow">09 · CHANGELOG</div>
+<h1 class="doc-page-title">変更履歴</h1>
+<p class="doc-page-lead">バージョン毎の変更を追跡します。破壊的変更は <strong style="color:var(--danger);">[BREAKING]</strong>、追加は <strong style="color:var(--success);">[ADD]</strong>、変更は <strong style="color:var(--info);">[CHANGE]</strong>、削除は <strong style="color:var(--text-3);">[REMOVE]</strong> でマーキング。</p>
+<div class="doc-rule"></div>
+
+<section class="doc-section">
+  <div class="doc-section-num">v0.1.0 · 2026-05-22</div>
+  <h2 class="doc-section-title">初期リリース <span class="en">Initial draft</span></h2>
+  <ul>
+    <li><strong style="color:var(--success);">[ADD]</strong> 49 個の CSS トークン（カラー、タイポ、スペーシング、モーション）</li>
+    <li><strong style="color:var(--success);">[ADD]</strong> 9 個の <code>.type-*</code> ユーティリティクラス</li>
+    <li><strong style="color:var(--success);">[ADD]</strong> 35 枚のコンポーネントカード（preview/）</li>
+    <li><strong style="color:var(--success);">[ADD]</strong> 「実」hanko、ゲージ製品マーク、wordmark、lockup アセット</li>
+    <li><strong style="color:var(--success);">[ADD]</strong> デザイン原則 4 つ：「事実を装飾しない」「印刷物的なエッジ」「バイリンガルは並置で」「数字は全てモノスペース」</li>
+    <li><strong style="color:var(--success);">[ADD]</strong> AI Team Dashboard のカラー・コンポーネントを既存実装から取り込み</li>
+    <li><strong style="color:var(--info);">[CHANGE]</strong> 書体を IBM Plex Sans JP（既存ダッシュボード）から Inter + Noto Sans JP（このシステム既定）に変更</li>
+  </ul>
+</section>
+
+<div class="doc-rule-soft"></div>
+
+<section class="doc-section">
+  <h2 class="doc-section-title">既知の課題・TODO</h2>
+  <ul>
+    <li>公式ロゴアセットへの差し替え（現状は暫定 Inter Bold wordmark）</li>
+    <li>正式ブランドガイドが提供されたらカラー値の再検証</li>
+    <li>ダークモードトークンの追加（現状ライトのみ）</li>
+    <li>モバイル（タブレット未満）のレイアウトルール</li>
+    <li>スライドテンプレート・採用ページの追加コンポーネント</li>
+  </ul>
+</section>
+
+
+<nav class="doc-page-nav">
+  <a class="prev" href="voice.html"><div class="dir">PREVIOUS</div><div class="label">声と調子</div></a>
+  <div class="empty"></div>
+</nav>
+
+</main>
+
+<script src="_chrome.js"></script>
+</body>
+</html>

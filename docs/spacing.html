@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#AD0021">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<title>スペーシング・形 — Pragmateches Design System</title>
+<link rel="icon" type="image/svg+xml" href="../assets/jitsu-mark.svg">
+<link rel="stylesheet" href="_styles.css">
+</head>
+<body data-active="spacing">
+
+<main class="doc-main">
+
+<div class="doc-eyebrow">05 · SPACING & SHAPE</div>
+<h1 class="doc-page-title">スペーシング・形</h1>
+<p class="doc-page-lead">
+  ゆるい 4px リズム、最小限の角丸、影は基本なし。エレベーションはサーフェスランプとヘアラインだけで表現します。「印刷物的なエッジ」原則の具体的な実装方法です。
+</p>
+<div class="doc-rule"></div>
+
+<section class="doc-section" id="spacing">
+  <div class="doc-section-num">05.01</div>
+  <h2 class="doc-section-title">スペーシングスケール <span class="en">Spacing scale</span></h2>
+  <p class="doc-section-desc">10 段階。厳密な倍数ではなく、UI に必要な値だけを抜き出した実用優先のスケール。<strong>新しいサイズを増やさず、必ずこの範囲で組んでください。</strong></p>
+
+  <table class="doc-table">
+    <thead><tr><th>変数</th><th>値</th><th>ビジュアル</th><th>主な用途</th></tr></thead>
+    <tbody>
+      
+        <tr>
+          <td class="mono">--space-1</td>
+          <td class="mono">4px</td>
+          <td><div style="width:16px; height:14px; background:#AD0021;"></div></td>
+          <td class="desc"></td>
+        </tr>
+        <tr>
+          <td class="mono">--space-2</td>
+          <td class="mono">6px</td>
+          <td><div style="width:24px; height:14px; background:#AD0021;"></div></td>
+          <td class="desc"></td>
+        </tr>
+        <tr>
+          <td class="mono">--space-3</td>
+          <td class="mono">8px</td>
+          <td><div style="width:32px; height:14px; background:#AD0021;"></div></td>
+          <td class="desc">チップ内余白</td>
+        </tr>
+        <tr>
+          <td class="mono">--space-4</td>
+          <td class="mono">10px</td>
+          <td><div style="width:40px; height:14px; background:#AD0021;"></div></td>
+          <td class="desc">カード内側コンパクト</td>
+        </tr>
+        <tr>
+          <td class="mono">--space-5</td>
+          <td class="mono">12px</td>
+          <td><div style="width:48px; height:14px; background:#AD0021;"></div></td>
+          <td class="desc"></td>
+        </tr>
+        <tr>
+          <td class="mono">--space-6</td>
+          <td class="mono">14px</td>
+          <td><div style="width:56px; height:14px; background:#AD0021;"></div></td>
+          <td class="desc">セクション縦間隔</td>
+        </tr>
+        <tr>
+          <td class="mono">--space-7</td>
+          <td class="mono">16px</td>
+          <td><div style="width:64px; height:14px; background:#AD0021;"></div></td>
+          <td class="desc">カード内側標準</td>
+        </tr>
+        <tr>
+          <td class="mono">--space-8</td>
+          <td class="mono">20px</td>
+          <td><div style="width:80px; height:14px; background:#AD0021;"></div></td>
+          <td class="desc">ページ余白</td>
+        </tr>
+        <tr>
+          <td class="mono">--space-9</td>
+          <td class="mono">24px</td>
+          <td><div style="width:96px; height:14px; background:#AD0021;"></div></td>
+          <td class="desc"></td>
+        </tr>
+        <tr>
+          <td class="mono">--space-10</td>
+          <td class="mono">32px</td>
+          <td><div style="width:128px; height:14px; background:#AD0021;"></div></td>
+          <td class="desc"></td>
+        </tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="doc-section" id="radii">
+  <div class="doc-section-num">05.02</div>
+  <h2 class="doc-section-title">角丸 <span class="en">Border radius</span></h2>
+  <p class="doc-section-desc"><strong>最小限。</strong>0px と 6px が 9 割を占めます。10px 以上の大きい角丸は SaaS ダッシュボード臭がするので使いません。</p>
+
+  <div class="doc-grid doc-grid-4">
+    
+      <div style="display:flex; flex-direction:column; gap:8px; align-items:center;">
+        <div style="width:72px; height:72px; background:#AD0021; border-radius:0px;"></div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:600; color:#0e0f17;">0px</div>
+        <div style="font-size:9px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:#5c5c72; text-align:center;">none</div>
+        <div style="font-size:11px; color:#9898ac; text-align:center; line-height:1.4;">editorial フレーム、hanko</div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:8px; align-items:center;">
+        <div style="width:72px; height:72px; background:#AD0021; border-radius:2px;"></div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:600; color:#0e0f17;">2px</div>
+        <div style="font-size:9px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:#5c5c72; text-align:center;">xs</div>
+        <div style="font-size:11px; color:#9898ac; text-align:center; line-height:1.4;">極小のチップ</div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:8px; align-items:center;">
+        <div style="width:72px; height:72px; background:#AD0021; border-radius:4px;"></div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:600; color:#0e0f17;">4px</div>
+        <div style="font-size:9px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:#5c5c72; text-align:center;">sm</div>
+        <div style="font-size:11px; color:#9898ac; text-align:center; line-height:1.4;">入力、ソートボタン</div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:8px; align-items:center;">
+        <div style="width:72px; height:72px; background:#AD0021; border-radius:6px;"></div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:600; color:#0e0f17;">6px</div>
+        <div style="font-size:9px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:#5c5c72; text-align:center;">(default)</div>
+        <div style="font-size:11px; color:#9898ac; text-align:center; line-height:1.4;">カード、ボタン、セクション</div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:8px; align-items:center;">
+        <div style="width:72px; height:72px; background:#AD0021; border-radius:8px;"></div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:600; color:#0e0f17;">8px</div>
+        <div style="font-size:9px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:#5c5c72; text-align:center;">md</div>
+        <div style="font-size:11px; color:#9898ac; text-align:center; line-height:1.4;">ヒーロー KPI</div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:8px; align-items:center;">
+        <div style="width:72px; height:72px; background:#AD0021; border-radius:10px;"></div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:600; color:#0e0f17;">10px</div>
+        <div style="font-size:9px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:#5c5c72; text-align:center;">lg</div>
+        <div style="font-size:11px; color:#9898ac; text-align:center; line-height:1.4;">大型サーフェスのみ</div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:8px; align-items:center;">
+        <div style="width:72px; height:72px; background:#AD0021; border-radius:999px;"></div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:600; color:#0e0f17;">999px</div>
+        <div style="font-size:9px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:#5c5c72; text-align:center;">pill</div>
+        <div style="font-size:11px; color:#9898ac; text-align:center; line-height:1.4;">フィルタチップ</div>
+      </div>
+  </div>
+</section>
+
+<section class="doc-section" id="elevation">
+  <div class="doc-section-num">05.03</div>
+  <h2 class="doc-section-title">エレベーション <span class="en">Elevation</span></h2>
+  <p class="doc-section-desc">影は基本使いません。代わりに <strong>1px のヘアライン + サーフェスランプ</strong>で階層を表現します。これがシステムの最大の特徴のひとつです。</p>
+
+  <div class="doc-grid doc-grid-3">
+    <div class="doc-demo" data-bg="canvas" style="padding:24px;">
+      <div style="background:#fff; border:1px solid #eaeaf0; border-radius:6px; padding:18px;">
+        <div style="font-size:9px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:#9898ac;">既定</div>
+        <div style="font-size:12px; color:#5c5c72; margin-top:6px;">1px ヘアライン + サーフェスランプ。これが既定。</div>
+        <div style="font-family:var(--font-mono); font-size:9px; color:#9898ac; margin-top:14px;">--shadow-hairline</div>
+      </div>
+    </div>
+    <div class="doc-demo" data-bg="canvas" style="padding:24px;">
+      <div style="background:#fff; border:1px solid #eaeaf0; border-radius:6px; padding:18px; box-shadow:0 1px 2px rgba(14,15,23,0.04);">
+        <div style="font-size:9px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:#9898ac;">SHADOW-SM</div>
+        <div style="font-size:12px; color:#5c5c72; margin-top:6px;">トースト・アクティブタブピル限定。ほぼ知覚不能な微影。</div>
+        <div style="font-family:var(--font-mono); font-size:9px; color:#9898ac; margin-top:14px;">--shadow-sm</div>
+      </div>
+    </div>
+    <div class="doc-demo" data-bg="canvas" style="padding:24px;">
+      <div style="background:#fff; border:1px solid #AD0021; border-radius:6px; padding:18px; box-shadow:0 0 0 2px rgba(173,0,33,0.18);">
+        <div style="font-size:9px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:#AD0021;">GLOW-ACCENT</div>
+        <div style="font-size:12px; color:#5c5c72; margin-top:6px;">選択状態専用。2px クリムソン 18%。</div>
+        <div style="font-family:var(--font-mono); font-size:9px; color:#9898ac; margin-top:14px;">--glow-accent</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-do-dont" style="margin-top:24px;">
+    <div class="doc-do">
+      <div class="doc-do-label">DO</div>
+      <div style="background:#fff; border:1px solid #eaeaf0; border-radius:6px; padding:16px;">ヘアライン + 6px 角丸</div>
+      <div class="doc-do-text">境界線で階層を作る。これが既定の見た目。</div>
+    </div>
+    <div class="doc-dont">
+      <div class="doc-dont-label">DON'T</div>
+      <div style="background:#fff; border:none; border-radius:14px; padding:16px; box-shadow:0 12px 32px rgba(14,15,23,0.16);">ふんわり影 + 大きい角丸</div>
+      <div class="doc-dont-text">SaaS ダッシュボード調になります。使いません。</div>
+    </div>
+  </div>
+</section>
+
+<section class="doc-section" id="rules">
+  <div class="doc-section-num">05.04</div>
+  <h2 class="doc-section-title">印刷物的なルール <span class="en">Print rules</span></h2>
+  <p class="doc-section-desc">セクションを分けるとき、横線（<code>&lt;hr&gt;</code> の代わり）に <strong>黒の 1px / 2px ヘアライン</strong>を使います。淡いグレーの罫線も使いますが、強調したいときは黒で。</p>
+
+  <div class="doc-demo">
+    <div style="height:1px; background:#0e0f17; margin-bottom:14px;"></div>
+    <div style="font-family:'Inter',sans-serif; font-size:10px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:#AD0021;">SECTION 01</div>
+    <div style="font-family:'Noto Serif JP',serif; font-size:22px; font-weight:700; color:#0e0f17; margin-top:6px;">月次トレンド</div>
+    <div style="height:2px; background:#0e0f17; margin:14px 0;"></div>
+    <div style="height:1px; background:#eaeaf0; margin:14px 0;"></div>
+    <div style="font-size:12px; color:#9898ac;">上から: ink hairline 1px → 内容 → ink rule 2px → ヘアライン 1px</div>
+  </div>
+</section>
+
+<section class="doc-section" id="layout">
+  <div class="doc-section-num">05.05</div>
+  <h2 class="doc-section-title">レイアウト <span class="en">Layout</span></h2>
+  <ul>
+    <li><strong>ヘッダー</strong> は 52px、<code>flex-shrink: 0</code>、白サーフェス、下に 1px ヘアライン</li>
+    <li><strong>2-pane</strong> ─ メイン左 + 詳細パネル右 420px がデフォルト</li>
+    <li><strong>サイドバー</strong> ─ 260px、白サーフェス、左ボーダーで現在地表示</li>
+    <li><strong>テーブル</strong> ─ <code>position: sticky</code> ヘッダー、<code>background: var(--surface)</code></li>
+    <li><strong>スクロールバー</strong> ─ 8px 幅、透明トラック、<code>--border</code> サム</li>
+  </ul>
+</section>
+
+
+<nav class="doc-page-nav">
+  <a class="prev" href="typography.html"><div class="dir">PREVIOUS</div><div class="label">タイポグラフィ</div></a>
+  <a class="next" href="iconography.html"><div class="dir">NEXT</div><div class="label">アイコン</div></a>
+</nav>
+
+</main>
+
+<script src="_chrome.js"></script>
+</body>
+</html>

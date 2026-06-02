@@ -13,194 +13,86 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="docs/_styles.css">
-<style>
-  /* ── Production landing additions ──────────────────────────────
-     The prototype injected the header + sidebar at runtime via
-     docs/_chrome.js. For a standalone, robust landing page the chrome
-     is rendered as static HTML below (no JS dependency, no layout
-     flash), and these rules add keyboard accessibility polish that a
-     production page needs. Visual output is unchanged. */
-
-  /* Skip link — visible only on keyboard focus */
-  .skip-link {
-    position: absolute;
-    left: 12px;
-    top: -56px;
-    z-index: 100;
-    padding: 8px 14px;
-    background: var(--accent);
-    color: #fff;
-    font-family: var(--font-sans);
-    font-size: 12px;
-    font-weight: 600;
-    border-radius: var(--radius-sm);
-    transition: top 120ms var(--easing);
-  }
-  .skip-link:focus { top: 12px; }
-
-  /* Header lockup divider (was inline in the prototype's _chrome.js) */
-  .doc-header .lockup-sub {
-    font-family: var(--font-sans);
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--text-2);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    margin-left: 14px;
-    border-left: 1px solid var(--border);
-    padding-left: 14px;
-  }
-
-  /* Keyboard focus ring — crimson, on-brand. Pointer focus stays quiet. */
-  a:focus-visible,
-  .doc-nav-card:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-    border-radius: var(--radius-sm);
-  }
-  .doc-nav-card:focus-visible { outline-offset: 3px; }
-</style>
 </head>
 <body data-active="home">
 
-<a class="skip-link" href="#main">本文へスキップ</a>
+<main class="doc-main" id="main">
+  <div class="doc-hero">
+    <div class="doc-hero-eyebrow">PRAGMATECHES DESIGN SYSTEM · v0.2</div>
+    <div style="margin-bottom:20px;"><img src="assets/pragmateches-logo.png" alt="Pragmateches" style="height:48px;width:auto;"></div>
+    <h1>内製ツールのための<br>デザインシステム。</h1>
+    <p class="doc-hero-lead">
+      Pragmateches の社内ツール・ダッシュボード・レポートのための、軽量で印刷物的なエッジを持ったデザインシステムです。バイリンガル前提、ダークモードなし、装飾は最小限。コンサルティングファームらしい質実な体裁を、コードと文書の両方で担保します。
+    </p>
+    <div class="doc-hero-meta">
+      <div class="item">VERSION<strong>0.2.0</strong></div>
+      <div class="item">UPDATED<strong>2026-05-23</strong></div>
+      <div class="item">COMPONENTS<strong>23 種</strong></div>
+      <div class="item">TOKENS<strong>49</strong></div>
+    </div>
+  </div>
 
-<div class="doc-shell">
+  <div class="doc-nav-grid">
 
-  <header class="doc-header">
-    <a class="lockup" href="index.html" aria-label="Pragmateches Design System ホーム">
-      <img src="assets/pragmateches-logo.png" alt="Pragmateches" style="height:28px;width:auto;">
-      <span class="lockup-sub">Design System</span>
+    <a class="doc-nav-card" href="docs/getting-started.html">
+      <div class="doc-nav-card-arrow">→</div>
+      <div class="doc-nav-card-num">01 / GETTING STARTED</div>
+      <div class="doc-nav-card-title">はじめに <span class="en">Getting started</span></div>
+      <div class="doc-nav-card-desc">このシステムが何をカバーし、どう使うか。ソースコード、ファイル構成、CDN リンクの一覧。</div>
     </a>
-    <div class="h-spacer"></div>
-    <div class="h-meta">
-      <span class="ver">v0.2.0</span>
-      <span>updated 2026-05-23</span>
-    </div>
-  </header>
 
-  <nav class="doc-sidebar" aria-label="ドキュメントナビゲーション">
-    <div class="doc-sidebar-group">
-      <div class="doc-sidebar-group-label">INTRODUCTION / はじめに</div>
-      <a class="doc-sidebar-link is-active" href="index.html" aria-current="page">
-        <span class="num">00</span><span>ホーム</span>
-      </a>
-      <a class="doc-sidebar-link" href="docs/getting-started.html">
-        <span class="num">01</span><span>はじめに</span>
-      </a>
-      <a class="doc-sidebar-link" href="docs/principles.html">
-        <span class="num">02</span><span>デザイン原則</span>
-      </a>
-    </div>
-    <div class="doc-sidebar-group">
-      <div class="doc-sidebar-group-label">STYLES / スタイル</div>
-      <a class="doc-sidebar-link" href="docs/colors.html">
-        <span class="num">03</span><span>カラー</span>
-      </a>
-      <a class="doc-sidebar-link" href="docs/typography.html">
-        <span class="num">04</span><span>タイポグラフィ</span>
-      </a>
-      <a class="doc-sidebar-link" href="docs/spacing.html">
-        <span class="num">05</span><span>スペーシング・形</span>
-      </a>
-      <a class="doc-sidebar-link" href="docs/iconography.html">
-        <span class="num">06</span><span>アイコン</span>
-      </a>
-    </div>
-    <div class="doc-sidebar-group">
-      <div class="doc-sidebar-group-label">COMPONENTS / コンポーネント</div>
-      <a class="doc-sidebar-link" href="docs/components.html">
-        <span class="num">07</span><span>コンポーネント一覧</span>
-      </a>
-    </div>
-    <div class="doc-sidebar-group">
-      <div class="doc-sidebar-group-label">RESOURCES / リソース</div>
-      <a class="doc-sidebar-link" href="docs/voice.html">
-        <span class="num">08</span><span>声と調子</span>
-      </a>
-      <a class="doc-sidebar-link" href="docs/changelog.html">
-        <span class="num">09</span><span>変更履歴</span>
-      </a>
-    </div>
-  </nav>
+    <a class="doc-nav-card" href="docs/principles.html">
+      <div class="doc-nav-card-arrow">→</div>
+      <div class="doc-nav-card-num">02 / PRINCIPLES</div>
+      <div class="doc-nav-card-title">デザイン原則 <span class="en">Principles</span></div>
+      <div class="doc-nav-card-desc">「実」のキーワードを4つの設計原則に翻訳。判断に迷ったらここに戻ってください。</div>
+    </a>
 
-  <main class="doc-main" id="main">
-    <div class="doc-hero">
-      <div class="doc-hero-eyebrow">PRAGMATECHES DESIGN SYSTEM · v0.2</div>
-      <div style="margin-bottom:20px;"><img src="assets/pragmateches-logo.png" alt="Pragmateches" style="height:48px;width:auto;"></div>
-      <h1>内製ツールのための<br>デザインシステム。</h1>
-      <p class="doc-hero-lead">
-        Pragmateches の社内ツール・ダッシュボード・レポートのための、軽量で印刷物的なエッジを持ったデザインシステムです。バイリンガル前提、ダークモードなし、装飾は最小限。コンサルティングファームらしい質実な体裁を、コードと文書の両方で担保します。
-      </p>
-      <div class="doc-hero-meta">
-        <div class="item">VERSION<strong>0.2.0</strong></div>
-        <div class="item">UPDATED<strong>2026-05-23</strong></div>
-        <div class="item">COMPONENTS<strong>15 種</strong></div>
-        <div class="item">TOKENS<strong>49</strong></div>
-      </div>
-    </div>
+    <a class="doc-nav-card" href="docs/colors.html">
+      <div class="doc-nav-card-arrow">→</div>
+      <div class="doc-nav-card-num">03 / COLOR</div>
+      <div class="doc-nav-card-title">カラー <span class="en">Color</span></div>
+      <div class="doc-nav-card-desc">ブランドアクセント・サーフェスランプ・テキストランプ・セマンティック・パイプラインステージの全パレット。</div>
+    </a>
 
-    <div class="doc-nav-grid">
+    <a class="doc-nav-card" href="docs/typography.html">
+      <div class="doc-nav-card-arrow">→</div>
+      <div class="doc-nav-card-num">04 / TYPOGRAPHY</div>
+      <div class="doc-nav-card-title">タイポグラフィ <span class="en">Typography</span></div>
+      <div class="doc-nav-card-desc">Inter / Noto Sans JP / Noto Serif JP / JetBrains Mono。スケール、見出しパターン、バイリンガル表記の規範。</div>
+    </a>
 
-      <a class="doc-nav-card" href="docs/getting-started.html">
-        <div class="doc-nav-card-arrow">→</div>
-        <div class="doc-nav-card-num">01 / GETTING STARTED</div>
-        <div class="doc-nav-card-title">はじめに <span class="en">Getting started</span></div>
-        <div class="doc-nav-card-desc">このシステムが何をカバーし、どう使うか。ソースコード、ファイル構成、CDN リンクの一覧。</div>
-      </a>
+    <a class="doc-nav-card" href="docs/spacing.html">
+      <div class="doc-nav-card-arrow">→</div>
+      <div class="doc-nav-card-num">05 / SPACING & SHAPE</div>
+      <div class="doc-nav-card-title">スペーシング・形 <span class="en">Spacing & shape</span></div>
+      <div class="doc-nav-card-desc">スペーシングスケール、角丸、印刷物的なヘアラインルール、影の使い方。</div>
+    </a>
 
-      <a class="doc-nav-card" href="docs/principles.html">
-        <div class="doc-nav-card-arrow">→</div>
-        <div class="doc-nav-card-num">02 / PRINCIPLES</div>
-        <div class="doc-nav-card-title">デザイン原則 <span class="en">Principles</span></div>
-        <div class="doc-nav-card-desc">「実」のキーワードを4つの設計原則に翻訳。判断に迷ったらここに戻ってください。</div>
-      </a>
+    <a class="doc-nav-card" href="docs/iconography.html">
+      <div class="doc-nav-card-arrow">→</div>
+      <div class="doc-nav-card-num">06 / ICONOGRAPHY</div>
+      <div class="doc-nav-card-title">アイコン <span class="en">Iconography</span></div>
+      <div class="doc-nav-card-desc">Lucide アイコン、会社ロゴ + ゲージ製品マーク、ステータスドットの使い分け。</div>
+    </a>
 
-      <a class="doc-nav-card" href="docs/colors.html">
-        <div class="doc-nav-card-arrow">→</div>
-        <div class="doc-nav-card-num">03 / COLOR</div>
-        <div class="doc-nav-card-title">カラー <span class="en">Color</span></div>
-        <div class="doc-nav-card-desc">ブランドアクセント・サーフェスランプ・テキストランプ・セマンティック・パイプラインステージの全パレット。</div>
-      </a>
+    <a class="doc-nav-card" href="docs/components.html">
+      <div class="doc-nav-card-arrow">→</div>
+      <div class="doc-nav-card-num">07 / COMPONENTS</div>
+      <div class="doc-nav-card-title">コンポーネント <span class="en">Components</span></div>
+      <div class="doc-nav-card-desc">ボタン、入力、テーブル、KPI カード、パイプラインカード、詳細パネルなど 23 種のアネトミーと使い方。</div>
+    </a>
 
-      <a class="doc-nav-card" href="docs/typography.html">
-        <div class="doc-nav-card-arrow">→</div>
-        <div class="doc-nav-card-num">04 / TYPOGRAPHY</div>
-        <div class="doc-nav-card-title">タイポグラフィ <span class="en">Typography</span></div>
-        <div class="doc-nav-card-desc">Inter / Noto Sans JP / Noto Serif JP / JetBrains Mono。スケール、見出しパターン、バイリンガル表記の規範。</div>
-      </a>
+    <a class="doc-nav-card" href="docs/voice.html">
+      <div class="doc-nav-card-arrow">→</div>
+      <div class="doc-nav-card-num">08 / VOICE</div>
+      <div class="doc-nav-card-title">声と調子 <span class="en">Voice & tone</span></div>
+      <div class="doc-nav-card-desc">バイリンガル表記、ケース規則、エラーメッセージ、絵文字方針。コピーライティングの参考。</div>
+    </a>
 
-      <a class="doc-nav-card" href="docs/spacing.html">
-        <div class="doc-nav-card-arrow">→</div>
-        <div class="doc-nav-card-num">05 / SPACING & SHAPE</div>
-        <div class="doc-nav-card-title">スペーシング・形 <span class="en">Spacing & shape</span></div>
-        <div class="doc-nav-card-desc">スペーシングスケール、角丸、印刷物的なヘアラインルール、影の使い方。</div>
-      </a>
+  </div>
+</main>
 
-      <a class="doc-nav-card" href="docs/iconography.html">
-        <div class="doc-nav-card-arrow">→</div>
-        <div class="doc-nav-card-num">06 / ICONOGRAPHY</div>
-        <div class="doc-nav-card-title">アイコン <span class="en">Iconography</span></div>
-        <div class="doc-nav-card-desc">「実」hanko、ゲージ製品マーク、機能アイコンとしての Unicode グリフ。</div>
-      </a>
-
-      <a class="doc-nav-card" href="docs/components.html">
-        <div class="doc-nav-card-arrow">→</div>
-        <div class="doc-nav-card-num">07 / COMPONENTS</div>
-        <div class="doc-nav-card-title">コンポーネント <span class="en">Components</span></div>
-        <div class="doc-nav-card-desc">ボタン、入力、テーブル、KPI カード、パイプラインカード、詳細パネルなど 15 種のアネトミーと使い方。</div>
-      </a>
-
-      <a class="doc-nav-card" href="docs/voice.html">
-        <div class="doc-nav-card-arrow">→</div>
-        <div class="doc-nav-card-num">08 / VOICE</div>
-        <div class="doc-nav-card-title">声と調子 <span class="en">Voice & tone</span></div>
-        <div class="doc-nav-card-desc">バイリンガル表記、ケース規則、エラーメッセージ、絵文字方針。コピーライティングの参考。</div>
-      </a>
-
-    </div>
-  </main>
-
-</div>
+<script src="docs/_chrome.js"></script>
 </body>
 </html>

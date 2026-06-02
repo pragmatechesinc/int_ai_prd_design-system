@@ -1,0 +1,104 @@
+/* Shared header + sidebar for the docs site.
+   Each page sets <body data-active="..."> to highlight the current entry.
+   Page paths are computed relative to the docs site root. */
+
+(function () {
+  const ROOT = computeRoot();
+  function computeRoot() {
+    // If we're at /docs/<name>.html → ../  (root is parent)
+    // If we're at /index.html        → ./
+    const path = location.pathname;
+    if (/\/docs\//.test(path)) return '../';
+    return './';
+  }
+
+  const NAV = [
+    {
+      group: 'はじめに',
+      groupLabel: 'INTRODUCTION',
+      items: [
+        { id: 'home',      num: '00', href: 'index.html',           label: 'ホーム' },
+        { id: 'getting-started', num: '01', href: 'docs/getting-started.html', label: 'はじめに' },
+        { id: 'principles', num: '02', href: 'docs/principles.html', label: 'デザイン原則' },
+      ],
+    },
+    {
+      group: 'スタイル',
+      groupLabel: 'STYLES',
+      items: [
+        { id: 'colors',       num: '03', href: 'docs/colors.html',       label: 'カラー' },
+        { id: 'typography',   num: '04', href: 'docs/typography.html',   label: 'タイポグラフィ' },
+        { id: 'spacing',      num: '05', href: 'docs/spacing.html',      label: 'スペーシング・形' },
+        { id: 'iconography',  num: '06', href: 'docs/iconography.html',  label: 'アイコン' },
+      ],
+    },
+    {
+      group: 'コンポーネント',
+      groupLabel: 'COMPONENTS',
+      items: [
+        { id: 'components',   num: '07', href: 'docs/components.html',   label: 'コンポーネント一覧' },
+      ],
+    },
+    {
+      group: 'リソース',
+      groupLabel: 'RESOURCES',
+      items: [
+        { id: 'voice',        num: '08', href: 'docs/voice.html',        label: '声と調子' },
+        { id: 'changelog',    num: '09', href: 'docs/changelog.html',    label: '変更履歴' },
+      ],
+    },
+  ];
+
+  const active = document.body.dataset.active || '';
+
+  // ── Header ────────────────────────────────────────
+  const header = document.createElement('header');
+  header.className = 'doc-header';
+  header.innerHTML = `
+    <a class="lockup" href="${ROOT}index.html" style="display:flex;align-items:center;">
+      <img src="${ROOT}assets/pragmateches-logo.png" alt="Pragmateches" style="height:28px;width:auto;">
+      <span style="font-family:var(--font-sans);font-size:11px;font-weight:600;color:var(--text-2);letter-spacing:0.06em;text-transform:uppercase;margin-left:14px;border-left:1px solid var(--border);padding-left:14px;">Design System</span>
+    </a>
+    <div class="h-spacer"></div>
+    <div class="h-meta">
+      <span class="ver">v0.2.0</span>
+      <span>updated 2026-05-23</span>
+    </div>
+  `;
+
+  // ── Sidebar ───────────────────────────────────────
+  const sidebar = document.createElement('aside');
+  sidebar.className = 'doc-sidebar';
+  sidebar.setAttribute('role', 'navigation');
+  sidebar.setAttribute('aria-label', 'ドキュメントナビゲーション');
+  sidebar.innerHTML = NAV.map(g => `
+    <div class="doc-sidebar-group">
+      <div class="doc-sidebar-group-label">${g.groupLabel} / ${g.group}</div>
+      ${g.items.map(it => `
+        <a class="doc-sidebar-link ${it.id === active ? 'is-active' : ''}" href="${ROOT}${it.href}"${it.id === active ? ' aria-current="page"' : ''}>
+          <span class="num">${it.num}</span>
+          <span>${it.label}</span>
+        </a>`).join('')}
+    </div>
+  `).join('');
+
+  // ── Mount: wrap existing <main> in shell ──────────
+  const main = document.querySelector('main.doc-main') || document.body.querySelector('main');
+  if (!main) return;
+  if (!main.id) main.id = 'main';
+
+  // Skip-to-content link (keyboard accessibility)
+  const skip = document.createElement('a');
+  skip.className = 'skip-link';
+  skip.href = '#main';
+  skip.textContent = '本文へスキップ';
+
+  const shell = document.createElement('div');
+  shell.className = 'doc-shell';
+  // header + sidebar + main are placed in grid via CSS area
+  document.body.insertBefore(shell, document.body.firstChild);
+  document.body.insertBefore(skip, document.body.firstChild);
+  shell.appendChild(header);
+  shell.appendChild(sidebar);
+  shell.appendChild(main);
+})();

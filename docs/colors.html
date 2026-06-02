@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#AD0021">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<title>カラー — Pragmateches Design System</title>
+<link rel="icon" type="image/svg+xml" href="../assets/jitsu-mark.svg">
+<link rel="stylesheet" href="_styles.css">
+</head>
+<body data-active="colors">
+
+<main class="doc-main">
+
+<div class="doc-eyebrow">03 · COLOR</div>
+<h1 class="doc-page-title">カラー</h1>
+<p class="doc-page-lead">
+  ライトモード専用。<strong>クリムソン（#AD0021）</strong>をブランドの単一アクセントとし、ネイビーと黒インクで骨格を作ります。鮮やかさは意味のあるところだけに使い、それ以外は徹底して抑えます。
+</p>
+<div class="doc-rule"></div>
+
+<section class="doc-section" id="brand">
+  <div class="doc-section-num">03.01</div>
+  <h2 class="doc-section-title">ブランドカラー <span class="en">Brand</span></h2>
+  <p class="doc-section-desc">ブランドの「実」を体現する 3 色。クリムソンは AI Team Dashboard の既存実装から、印刷物的なエッジのために黒インクを追加しました。</p>
+
+  <div class="doc-grid doc-grid-3">
+    <div>
+      <div class="token-swatch" style="background:#AD0021; color:#fff;">
+        <span style="font-family:var(--font-mono); font-size:12px; font-weight:600;">#AD0021</span>
+      </div>
+      <div class="token-meta"><strong>Brand Crimson</strong>--brand-crimson / --accent<br>主要アクセント。KPI数値、フォーカス、選択状態、CTA、印章</div>
+    </div>
+    <div>
+      <div class="token-swatch" style="background:#263B53; color:#fff;">
+        <span style="font-family:var(--font-mono); font-size:12px; font-weight:600;">#263B53</span>
+      </div>
+      <div class="token-meta"><strong>Brand Navy</strong>--brand-navy<br>セカンダリ。editorial レポートのインバースヘッダー、印刷物的なフレーム</div>
+    </div>
+    <div>
+      <div class="token-swatch" style="background:#0e0f17; color:#fff;">
+        <span style="font-family:var(--font-mono); font-size:12px; font-weight:600;">#0e0f17</span>
+      </div>
+      <div class="token-meta"><strong>Ink</strong>--brand-ink / --text-0<br>最高強度の本文・見出し。罫線にも使用</div>
+    </div>
+  </div>
+</section>
+
+<section class="doc-section" id="surface">
+  <div class="doc-section-num">03.02</div>
+  <h2 class="doc-section-title">サーフェスランプ <span class="en">Surface ramp</span></h2>
+  <p class="doc-section-desc">5 段階の淡いランプ。エレベーションは影でなくこのランプ+1px ヘアラインで表現します。各段階の差は 2–6 ポイントの L* と意図的に小さくしてあります。</p>
+
+  <table class="doc-table">
+    <thead><tr><th>名前</th><th>変数</th><th>HEX</th><th>用途</th></tr></thead>
+    <tbody>
+      <tr>
+    <td><span class="swatch" style="background:#f4f4f8; border-color:#f4f4f8;"></span><span class="mono">bg-0</span></td>
+    <td class="mono">--bg-0</td>
+    <td class="mono">#f4f4f8</td>
+    <td class="desc">キャンバス（最も下のレイヤー）</td>
+  </tr>
+      <tr>
+    <td><span class="swatch" style="background:#fafafc; border-color:#d8d8e2;"></span><span class="mono">bg-1</span></td>
+    <td class="mono">--bg-1</td>
+    <td class="mono">#fafafc</td>
+    <td class="desc">軽いホバーサーフェス</td>
+  </tr>
+      <tr>
+    <td><span class="swatch" style="background:#ffffff; border-color:#d8d8e2;"></span><span class="mono">bg-2</span></td>
+    <td class="mono">--bg-2</td>
+    <td class="mono">#ffffff</td>
+    <td class="desc">カード、シート、テーブル</td>
+  </tr>
+      <tr>
+    <td><span class="swatch" style="background:#f0f0f5; border-color:#f0f0f5;"></span><span class="mono">bg-3</span></td>
+    <td class="mono">--bg-3</td>
+    <td class="mono">#f0f0f5</td>
+    <td class="desc">インセット（入力、コード）</td>
+  </tr>
+      <tr>
+    <td><span class="swatch" style="background:#ededf2; border-color:#ededf2;"></span><span class="mono">bg-hover</span></td>
+    <td class="mono">--bg-hover</td>
+    <td class="mono">#ededf2</td>
+    <td class="desc">行・カードのホバー</td>
+  </tr>
+      <tr>
+    <td><span class="swatch" style="background:#0e0f17; border-color:#0e0f17;"></span><span class="mono">bg-ink</span></td>
+    <td class="mono">--bg-ink</td>
+    <td class="mono">#0e0f17</td>
+    <td class="desc">インバース。コードブロック、ログ</td>
+  </tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="doc-section" id="text">
+  <div class="doc-section-num">03.03</div>
+  <h2 class="doc-section-title">テキストランプ <span class="en">Text ramp</span></h2>
+  <p class="doc-section-desc">5 段階のテキスト強度。見出しと数値は <code>--text-0</code> インクで、二次情報は <code>--text-2</code>、プレースホルダーは <code>--text-3</code>。</p>
+
+  <div class="doc-demo">
+    <div style="font-size:24px; font-weight:600; color:#0e0f17; line-height:1.5;">text-0 ── 見出し・KPI数値</div>
+    <div style="font-size:15px; font-weight:500; color:#1a1a2e; line-height:1.7;">text-1 ── 本文プライマリ</div>
+    <div style="font-size:13px; font-weight:500; color:#5c5c72; line-height:1.7;">text-2 ── ラベル・セクション見出し</div>
+    <div style="font-size:12px; color:#9898ac; line-height:1.7;">text-3 ── ミュート・プレースホルダー</div>
+    <div style="font-size:12px; color:#bcbccc; line-height:1.7;">text-4 ── 無効状態</div>
+  </div>
+
+  <table class="doc-table">
+    <thead><tr><th>名前</th><th>変数</th><th>HEX</th><th>用途</th></tr></thead>
+    <tbody>
+      <tr>
+    <td><span class="swatch" style="background:#0e0f17; border-color:#0e0f17;"></span><span class="mono">text-0</span></td>
+    <td class="mono">--text-0</td>
+    <td class="mono">#0e0f17</td>
+    <td class="desc">見出し・KPI数値・本文最高強度</td>
+  </tr>
+      <tr>
+    <td><span class="swatch" style="background:#1a1a2e; border-color:#1a1a2e;"></span><span class="mono">text-1</span></td>
+    <td class="mono">--text-1</td>
+    <td class="mono">#1a1a2e</td>
+    <td class="desc">本文プライマリ（既定）</td>
+  </tr>
+      <tr>
+    <td><span class="swatch" style="background:#5c5c72; border-color:#5c5c72;"></span><span class="mono">text-2</span></td>
+    <td class="mono">--text-2</td>
+    <td class="mono">#5c5c72</td>
+    <td class="desc">ラベル・サブテキスト</td>
+  </tr>
+      <tr>
+    <td><span class="swatch" style="background:#9898ac; border-color:#9898ac;"></span><span class="mono">text-3</span></td>
+    <td class="mono">--text-3</td>
+    <td class="mono">#9898ac</td>
+    <td class="desc">ミュート・プレースホルダー</td>
+  </tr>
+      <tr>
+    <td><span class="swatch" style="background:#bcbccc; border-color:#bcbccc;"></span><span class="mono">text-4</span></td>
+    <td class="mono">--text-4</td>
+    <td class="mono">#bcbccc</td>
+    <td class="desc">無効状態</td>
+  </tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="doc-section" id="semantic">
+  <div class="doc-section-num">03.04</div>
+  <h2 class="doc-section-title">セマンティックカラー <span class="en">Semantic</span></h2>
+  <p class="doc-section-desc">成功・警告・エラー・情報の 4 系統。各色には透明 12% の <code>-bg</code> ペアがあり、チップ・選択行・塗りつぶし状態に使います。</p>
+
+  <div class="doc-grid doc-grid-4">
+    <div>
+      <div class="token-swatch" style="background:#1a9e4a; color:#fff;"><span style="font-family:var(--font-mono); font-size:12px; font-weight:600;">#1a9e4a</span></div>
+      <div class="token-meta"><strong>Success</strong>--success<br>受注済、納品中、合計</div>
+    </div>
+    <div>
+      <div class="token-swatch" style="background:#c98a08; color:#fff;"><span style="font-family:var(--font-mono); font-size:12px; font-weight:600;">#c98a08</span></div>
+      <div class="token-meta"><strong>Warning</strong>--warning<br>提案中、停滞、コスト</div>
+    </div>
+    <div>
+      <div class="token-swatch" style="background:#c81d1d; color:#fff;"><span style="font-family:var(--font-mono); font-size:12px; font-weight:600;">#c81d1d</span></div>
+      <div class="token-meta"><strong>Danger</strong>--danger<br>失注、停滞、損益マイナス</div>
+    </div>
+    <div>
+      <div class="token-swatch" style="background:#2e7dd6; color:#fff;"><span style="font-family:var(--font-mono); font-size:12px; font-weight:600;">#2e7dd6</span></div>
+      <div class="token-meta"><strong>Info</strong>--info<br>ヒアリング段階、情報、リンク</div>
+    </div>
+  </div>
+
+  <h4>注記</h4>
+  <p><strong>Danger は意図的にブランドクリムソンより冷たく</strong>調整しています。同じ画面に並べたとき判別できるようにするためです。クリムソンは「ブランド主張」、Danger は「警告」の意味で使い分けてください。</p>
+</section>
+
+<section class="doc-section" id="stage">
+  <div class="doc-section-num">03.05</div>
+  <h2 class="doc-section-title">パイプラインステージ <span class="en">Pipeline stage palette</span></h2>
+  <p class="doc-section-desc">営業案件のステージ（S0〜S4・X）に使う 6 色。AI Team Dashboard の既存実装から取り込み。<strong>ただし、この色を使うのはカンバンボードのカラム見出しだけ</strong>。テーブルやパネルでは neutral チップ（<code>--bg-3</code> / <code>--text-2</code>）で表記し、S4（受注）だけ success 色を使います。</p>
+
+  <div class="doc-grid doc-grid-3">
+    <div>
+      <div class="token-swatch" style="background:#5b5fc7; color:#fff;"><span style="font-family:var(--font-mono); font-size:12px; font-weight:600;">S0 #5b5fc7</span></div>
+      <div class="token-meta"><strong>S0 接触</strong>--stage-s0<br>kanban column 限定</div>
+    </div>
+    <div>
+      <div class="token-swatch" style="background:#2e7dd6; color:#fff;"><span style="font-family:var(--font-mono); font-size:12px; font-weight:600;">S1 #2e7dd6</span></div>
+      <div class="token-meta"><strong>S1 ヒアリング</strong>--stage-s1<br>kanban column 限定</div>
+    </div>
+    <div>
+      <div class="token-swatch" style="background:#c98a08; color:#fff;"><span style="font-family:var(--font-mono); font-size:12px; font-weight:600;">S2 #c98a08</span></div>
+      <div class="token-meta"><strong>S2 提案</strong>--stage-s2<br>kanban column 限定</div>
+    </div>
+    <div>
+      <div class="token-swatch" style="background:#d06410; color:#fff;"><span style="font-family:var(--font-mono); font-size:12px; font-weight:600;">S3 #d06410</span></div>
+      <div class="token-meta"><strong>S3 内示</strong>--stage-s3<br>kanban column 限定</div>
+    </div>
+    <div>
+      <div class="token-swatch" style="background:#1a9e4a; color:#fff;"><span style="font-family:var(--font-mono); font-size:12px; font-weight:600;">S4 #1a9e4a</span></div>
+      <div class="token-meta"><strong>S4 受注</strong>--stage-s4<br>kanban + テーブル内も使用 OK</div>
+    </div>
+    <div>
+      <div class="token-swatch" style="background:#7a8599; color:#fff;"><span style="font-family:var(--font-mono); font-size:12px; font-weight:600;">X #7a8599</span></div>
+      <div class="token-meta"><strong>X 失注</strong>--stage-sx<br>kanban column 限定</div>
+    </div>
+  </div>
+
+  <div class="doc-do-dont" style="margin-top:24px;">
+    <div class="doc-do">
+      <div class="doc-do-label">DO</div>
+      <div style="display:flex; gap:6px;">
+        <span style="font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:600; padding:2px 8px; border-radius:3px; background:#f0f0f5; color:#5c5c72;">S3</span>
+        <span style="font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:600; padding:2px 8px; border-radius:3px; background:rgba(26,158,74,0.10); color:#1a9e4a;">S4</span>
+      </div>
+      <div class="doc-do-text">テーブル内のステージチップは neutral。S4 だけ success 色。テキストラベルで区別。</div>
+    </div>
+    <div class="doc-dont">
+      <div class="doc-dont-label">DON'T</div>
+      <div style="display:flex; gap:6px;">
+        <span style="font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:600; padding:2px 8px; border-radius:3px; background:rgba(201,138,8,0.10); color:#c98a08;">S2</span>
+        <span style="font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:600; padding:2px 8px; border-radius:3px; background:rgba(208,100,16,0.10); color:#d06410;">S3</span>
+        <span style="font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:600; padding:2px 8px; border-radius:3px; background:rgba(26,158,74,0.10); color:#1a9e4a;">S4</span>
+      </div>
+      <div class="doc-dont-text">テーブル行に 6 色のステージチップを並べると虹色になります。カンバン以外では neutral で。</div>
+    </div>
+  </div>
+</section>
+
+<section class="doc-section" id="pnl">
+  <div class="doc-section-num">03.06</div>
+  <h2 class="doc-section-title">P&amp;L カラー <span class="en">Profit &amp; loss</span></h2>
+  <p class="doc-section-desc"><strong>Revenue と Cost は中性色</strong>で表示します。Revenue = <code>--text-0</code>（黒インク ─ 最も重要な数字）、Cost = <code>--text-2</code>（薄め）。色を持つのは<strong>Profit / Loss だけ</strong> ── 正は <code>--success</code>、負は <code>--danger</code>。これにより KPI カード 4 枚並べても虹色にならず、数字そのものが主役になります。</p>
+
+  <div class="doc-demo">
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:12px;">
+      <div style="background:#fff; border:1px solid #eaeaf0; border-radius:6px; padding:16px 18px; position:relative;">
+        <div style="position:absolute; top:0; left:0; right:0; height:2px; background:#AD0021;"></div>
+        <div style="font-size:10px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#9898ac; margin-bottom:8px;">REVENUE / 売上</div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:24px; font-weight:600; color:#0e0f17; letter-spacing:-0.02em; line-height:1; font-variant-numeric:tabular-nums;">¥ 12,345,678</div>
+      </div>
+      <div style="background:#fff; border:1px solid #eaeaf0; border-radius:6px; padding:16px 18px; position:relative;">
+        <div style="position:absolute; top:0; left:0; right:0; height:2px; background:#AD0021;"></div>
+        <div style="font-size:10px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#9898ac; margin-bottom:8px;">COST / 原価</div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:24px; font-weight:600; color:#5c5c72; letter-spacing:-0.02em; line-height:1; font-variant-numeric:tabular-nums;">¥ 4,320,000</div>
+      </div>
+      <div style="background:#fff; border:1px solid #eaeaf0; border-radius:6px; padding:16px 18px; position:relative;">
+        <div style="position:absolute; top:0; left:0; right:0; height:2px; background:#AD0021;"></div>
+        <div style="font-size:10px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#9898ac; margin-bottom:8px;">PROFIT / 粗利</div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:24px; font-weight:600; color:#1a9e4a; letter-spacing:-0.02em; line-height:1; font-variant-numeric:tabular-nums;">¥ 8,025,678</div>
+      </div>
+    </div>
+  </div>
+  <p>以前のバージョンでは Revenue にティール、Cost にアンバーを当てていましたが、<strong>3 つの KPI が 3 色</strong>になってしまい統一感が損なわれていました。色は「意味」にだけ使います。</p>
+</section>
+
+<section class="doc-section" id="dont">
+  <div class="doc-section-num">03.07</div>
+  <h2 class="doc-section-title">Neutral-first 原則 <span class="en">Neutral first, color second</span></h2>
+  <p class="doc-section-desc"><strong>画面の 90% は黒・白・グレー。</strong>色は意味があるときだけ ── ブランド主張（クリムソン）、成功/失敗（success/danger）、カンバン列（stage）。それ以外には一切の鮮やかさを使いません。</p>
+  <div class="doc-do-dont">
+    <div class="doc-do">
+      <div class="doc-do-label">DO</div>
+      <div style="display:flex; gap:6px; align-items:center;">
+        <span style="display:inline-flex; align-items:center; gap:5px; font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:500; padding:3px 10px; border-radius:4px; background:rgba(173,0,33,0.10); color:#AD0021;"><span style="width:6px;height:6px;border-radius:50%;background:#AD0021;"></span>選択中</span>
+      </div>
+      <div class="doc-do-text">クリムソンは唯一のブランド色。1 画面に 1〜2 箇所まで。</div>
+    </div>
+    <div class="doc-dont">
+      <div class="doc-dont-label">DON'T</div>
+      <div style="display:flex; flex-wrap:wrap; gap:6px;">
+        <span style="width:24px;height:24px;border-radius:50%;background:#ff6b6b;"></span><span style="width:24px;height:24px;border-radius:50%;background:#feca57;"></span><span style="width:24px;height:24px;border-radius:50%;background:#48dbfb;"></span><span style="width:24px;height:24px;border-radius:50%;background:#1dd1a1;"></span><span style="width:24px;height:24px;border-radius:50%;background:#ff9ff3;"></span><span style="width:24px;height:24px;border-radius:50%;background:#a371f7;"></span><span style="width:24px;height:24px;border-radius:50%;background:#54a0ff;"></span><span style="width:24px;height:24px;border-radius:50%;background:#5f27cd;"></span>
+      </div>
+      <div class="doc-dont-text">パステル、ネオン、紫グラデ、トレンディな配色は使いません。<br>新色を増やしたい場合は、必ずレビューに出してください。</div>
+    </div>
+  </div>
+</section>
+
+
+<nav class="doc-page-nav">
+  <a class="prev" href="principles.html"><div class="dir">PREVIOUS</div><div class="label">デザイン原則</div></a>
+  <a class="next" href="typography.html"><div class="dir">NEXT</div><div class="label">タイポグラフィ</div></a>
+</nav>
+
+</main>
+
+<script src="_chrome.js"></script>
+</body>
+</html>

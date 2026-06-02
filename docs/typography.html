@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#AD0021">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<title>タイポグラフィ — Pragmateches Design System</title>
+<link rel="icon" type="image/svg+xml" href="../assets/jitsu-mark.svg">
+<link rel="stylesheet" href="_styles.css">
+</head>
+<body data-active="typography">
+
+<main class="doc-main">
+
+<div class="doc-eyebrow">04 · TYPOGRAPHY</div>
+<h1 class="doc-page-title">タイポグラフィ</h1>
+<p class="doc-page-lead">
+  4 つの書体ファミリーで全てを構成します。<strong>Inter</strong>（ラテン Sans）と <strong>Noto Sans JP</strong>（日本語 Sans）が UI の土台、<strong>Noto Serif JP</strong> はレポートの大見出しと「実」hanko 専用、<strong>JetBrains Mono</strong> は<em>画面に出る全ての数字</em>に使います。
+</p>
+<div class="doc-rule"></div>
+
+<section class="doc-section" id="families">
+  <div class="doc-section-num">04.01</div>
+  <h2 class="doc-section-title">書体ファミリー <span class="en">Font families</span></h2>
+
+  <div class="doc-grid doc-grid-2">
+    <div class="doc-demo" style="padding:24px;">
+      <div style="font-family:'JetBrains Mono',monospace; font-size:9px; font-weight:600; color:#9898ac; letter-spacing:0.08em; margin-bottom:14px;">INTER · LATIN SANS</div>
+      <div style="font-family:'Inter',sans-serif; font-weight:700; font-size:36px; letter-spacing:-0.02em; color:#0e0f17; line-height:1;">Pragmateches</div>
+      <div style="font-family:'Inter',sans-serif; font-weight:500; font-size:14px; color:#5c5c72; margin-top:14px;">The quick brown fox jumps over the lazy dog.</div>
+      <div style="font-family:'Inter',sans-serif; font-weight:400; font-size:11px; color:#9898ac; margin-top:8px;">400 · 500 · 600 · 700 · 800</div>
+    </div>
+
+    <div class="doc-demo" style="padding:24px;">
+      <div style="font-family:'JetBrains Mono',monospace; font-size:9px; font-weight:600; color:#9898ac; letter-spacing:0.08em; margin-bottom:14px;">NOTO SANS JP · 日本語 SANS</div>
+      <div style="font-family:'Noto Sans JP',sans-serif; font-weight:700; font-size:36px; color:#0e0f17; line-height:1;">実利の追求</div>
+      <div style="font-family:'Noto Sans JP',sans-serif; font-weight:500; font-size:14px; color:#5c5c72; margin-top:14px;">空虚なコンサルティングをしない、必ず実装する。</div>
+      <div style="font-family:'Noto Sans JP',sans-serif; font-weight:400; font-size:11px; color:#9898ac; margin-top:8px;">400 · 500 · 600 · 700</div>
+    </div>
+
+    <div class="doc-demo" style="padding:24px; background:var(--bg-1);">
+      <div style="font-family:'JetBrains Mono',monospace; font-size:9px; font-weight:600; color:#9898ac; letter-spacing:0.08em; margin-bottom:14px;">NOTO SERIF JP · エディトリアル専用</div>
+      <div style="font-family:'Noto Serif JP',serif; font-weight:700; font-size:42px; color:#AD0021; line-height:1;">実</div>
+      <div style="font-family:'Noto Serif JP',serif; font-weight:500; font-size:14px; color:#1a1a2e; margin-top:14px; line-height:1.7;">事実を起点に、実装する。</div>
+      <div style="font-family:'Inter',sans-serif; font-size:11px; color:#9898ac; margin-top:8px;">大見出し・hanko・引用にのみ使用。UI では使いません。</div>
+    </div>
+
+    <div class="doc-demo" style="padding:24px; background:#0e0f17; color:#fff;">
+      <div style="font-family:'JetBrains Mono',monospace; font-size:9px; font-weight:600; color:#9898ac; letter-spacing:0.08em; margin-bottom:14px;">JETBRAINS MONO · 数値</div>
+      <div style="font-family:'JetBrains Mono',monospace; font-weight:600; font-size:30px; color:#fff; letter-spacing:-0.02em; font-variant-numeric:tabular-nums; line-height:1;">¥ 12,345,678</div>
+      <div style="font-family:'JetBrains Mono',monospace; font-weight:500; font-size:12px; color:#9898ac; margin-top:14px; font-variant-numeric:tabular-nums;">2026-05-22 (Wed) · FY2026 · 82.4 %</div>
+      <div style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#7a8599; margin-top:8px;">400 · 500 · 600</div>
+    </div>
+  </div>
+</section>
+
+<section class="doc-section" id="scale">
+  <div class="doc-section-num">04.02</div>
+  <h2 class="doc-section-title">タイプスケール <span class="en">Type scale</span></h2>
+  <p class="doc-section-desc">9px → 48px のコンパクトスケール。データ密度の高いツールに最適化されています。マーケティング画面ならもう一段上に伸ばしても構いません。</p>
+
+  <div class="doc-demo">
+    
+      <div style="display:flex; align-items:baseline; gap:14px; padding:7px 0; border-bottom:1px solid #f0f0f5;">
+        <div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#9898ac; width:56px;">hero</div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#9898ac; width:42px;">48px</div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#9898ac; width:36px;">600</div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:48px; font-weight:600; letter-spacing:-0.02em; text-transform:; font-variant-numeric:tabular-nums; color:#0e0f17; line-height:1.15;">¥ 12,345,678</div>
+      </div>
+      <div style="display:flex; align-items:baseline; gap:14px; padding:7px 0; border-bottom:1px solid #f0f0f5;">
+        <div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#9898ac; width:56px;">display</div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#9898ac; width:42px;">32px</div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#9898ac; width:36px;">600</div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:32px; font-weight:600; letter-spacing:-0.02em; text-transform:; font-variant-numeric:tabular-nums; color:#0e0f17; line-height:1.15;">82.4 %</div>
+      </div>
+      <div style="display:flex; align-items:baseline; gap:14px; padding:7px 0; border-bottom:1px solid #f0f0f5;">
+        <div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#9898ac; width:56px;">h1</div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#9898ac; width:42px;">24px</div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#9898ac; width:36px;">600</div>
+        <div style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:24px; font-weight:600; letter-spacing:-0.01em; text-transform:; font-variant-numeric:; color:#0e0f17; line-height:1.15;">案件一覧・採算</div>
+      </div>
+      <div style="display:flex; align-items:baseline; gap:14px; padding:7px 0; border-bottom:1px solid #f0f0f5;">
+        <div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#9898ac; width:56px;">h2</div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#9898ac; width:42px;">18px</div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#9898ac; width:36px;">600</div>
+        <div style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:18px; font-weight:600; letter-spacing:0; text-transform:; font-variant-numeric:; color:#0e0f17; line-height:1.15;">月次トレンド</div>
+      </div>
+      <div style="display:flex; align-items:baseline; gap:14px; padding:7px 0; border-bottom:1px solid #f0f0f5;">
+        <div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#9898ac; width:56px;">md</div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#9898ac; width:42px;">14px</div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#9898ac; width:36px;">500</div>
+        <div style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:14px; font-weight:500; letter-spacing:0; text-transform:; font-variant-numeric:; color:#0e0f17; line-height:1.15;">案件名 (Project)</div>
+      </div>
+      <div style="display:flex; align-items:baseline; gap:14px; padding:7px 0; border-bottom:1px solid #f0f0f5;">
+        <div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#9898ac; width:56px;">body</div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#9898ac; width:42px;">13px</div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#9898ac; width:36px;">400</div>
+        <div style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:13px; font-weight:400; letter-spacing:0; text-transform:; font-variant-numeric:; color:#0e0f17; line-height:1.15;">UI 標準サイズ — Default UI text</div>
+      </div>
+      <div style="display:flex; align-items:baseline; gap:14px; padding:7px 0; border-bottom:1px solid #f0f0f5;">
+        <div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#9898ac; width:56px;">sm</div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#9898ac; width:42px;">12px</div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#9898ac; width:36px;">400</div>
+        <div style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:12px; font-weight:400; letter-spacing:0; text-transform:; font-variant-numeric:; color:#0e0f17; line-height:1.15;">dense tables, secondary copy</div>
+      </div>
+      <div style="display:flex; align-items:baseline; gap:14px; padding:7px 0; border-bottom:1px solid #f0f0f5;">
+        <div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#9898ac; width:56px;">xs</div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#9898ac; width:42px;">11px</div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#9898ac; width:36px;">500</div>
+        <div style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:11px; font-weight:500; letter-spacing:0; text-transform:; font-variant-numeric:; color:#0e0f17; line-height:1.15;">tab labels, small UI</div>
+      </div>
+      <div style="display:flex; align-items:baseline; gap:14px; padding:7px 0; border-bottom:1px solid #f0f0f5;">
+        <div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#9898ac; width:56px;">micro</div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#9898ac; width:42px;">10px</div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#9898ac; width:36px;">600</div>
+        <div style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:10px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; font-variant-numeric:; color:#0e0f17; line-height:1.15;">LABEL / SECTION HEADER</div>
+      </div>
+      <div style="display:flex; align-items:baseline; gap:14px; padding:7px 0; border-bottom:1px solid #f0f0f5;">
+        <div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#9898ac; width:56px;">nano</div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#9898ac; width:42px;">9px</div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#9898ac; width:36px;">700</div>
+        <div style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:9px; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; font-variant-numeric:; color:#0e0f17; line-height:1.15;">CHIP / STATUS</div>
+      </div>
+  </div>
+</section>
+
+<section class="doc-section" id="section-headers">
+  <div class="doc-section-num">04.03</div>
+  <h2 class="doc-section-title">セクション見出しパターン <span class="en">Section headers</span></h2>
+  <p class="doc-section-desc">画面のセクションを区切るパターンは 3 種類だけ。<strong>これ以外のパターンは作らないでください。</strong></p>
+
+  <h4>1. 標準 ─ UPPERCASE / 10px / 600 / letter-spacing 0.08em</h4>
+  <div class="doc-demo">
+    <div style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:10px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#9898ac; margin-bottom:8px;">SECTION HEADER / 案件一覧</div>
+    <div style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:18px; font-weight:600; color:#0e0f17;">月次トレンド（FY2026）</div>
+  </div>
+  <div class="doc-code">.type-section {
+  font-family: var(--font-sans);
+  font-size: var(--fs-xs);          <span class="com">/* 11px */</span>
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--text-2);
+}</div>
+
+  <h4>2. スタンプ ─ クリムソン UPPERCASE / 10px / 700 / letter-spacing 0.18em</h4>
+  <div class="doc-demo">
+    <div style="font-family:'Inter',sans-serif; font-size:10px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:#AD0021; margin-bottom:6px;">「実」 ─ STAMP VARIANT</div>
+    <div style="font-family:'Noto Serif JP',serif; font-size:24px; font-weight:700; color:#0e0f17;">事実を起点に、実装する。</div>
+  </div>
+  <p>レポートのマストヘッド・トップ KPI ヒーロー専用。<strong>1 画面に 1 回のみ。</strong></p>
+
+  <h4>3. ナンバー付き ─ <code>—— 01 ——</code> + クリムソン</h4>
+  <div class="doc-demo">
+    <div style="display:flex; align-items:baseline; gap:18px;">
+      <span style="font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:600; color:#AD0021; letter-spacing:0.1em;">—— 01 ——</span>
+      <span style="font-family:'Noto Serif JP',serif; font-size:22px; font-weight:700; color:#0e0f17;">月次推移</span>
+      <span style="font-family:'Inter',sans-serif; font-size:11px; color:#9898ac;">Monthly Trend</span>
+    </div>
+  </div>
+  <p>editorial レイアウト専用。番号は 01, 02, 03... と通し番号で。</p>
+</section>
+
+<section class="doc-section" id="bilingual">
+  <div class="doc-section-num">04.04</div>
+  <h2 class="doc-section-title">バイリンガル並置 <span class="en">Bilingual labels</span></h2>
+  <p class="doc-section-desc">ブランドのトーンを最も体現する書き方。日本語 + (English noun) を <strong>常にこの順番</strong>で並置します。</p>
+
+  <div class="doc-demo">
+    
+      <div style="display:flex; align-items:baseline; gap:8px; padding:6px 0; border-bottom:1px solid #f0f0f5;">
+        <div style="font-family:'Noto Sans JP',sans-serif; font-size:15px; font-weight:600; color:#0e0f17;">営業案件</div>
+        <div style="font-family:'Inter',sans-serif; font-size:12px; color:#9898ac;">(Deal)</div>
+      </div>
+      <div style="display:flex; align-items:baseline; gap:8px; padding:6px 0; border-bottom:1px solid #f0f0f5;">
+        <div style="font-family:'Noto Sans JP',sans-serif; font-size:15px; font-weight:600; color:#0e0f17;">稼働率</div>
+        <div style="font-family:'Inter',sans-serif; font-size:12px; color:#9898ac;">(Utilization)</div>
+      </div>
+      <div style="display:flex; align-items:baseline; gap:8px; padding:6px 0; border-bottom:1px solid #f0f0f5;">
+        <div style="font-family:'Noto Sans JP',sans-serif; font-size:15px; font-weight:600; color:#0e0f17;">粗利</div>
+        <div style="font-family:'Inter',sans-serif; font-size:12px; color:#9898ac;">(Gross Profit)</div>
+      </div>
+      <div style="display:flex; align-items:baseline; gap:8px; padding:6px 0; border-bottom:1px solid #f0f0f5;">
+        <div style="font-family:'Noto Sans JP',sans-serif; font-size:15px; font-weight:600; color:#0e0f17;">実工数</div>
+        <div style="font-family:'Inter',sans-serif; font-size:12px; color:#9898ac;">(Actual hours)</div>
+      </div>
+      <div style="display:flex; align-items:baseline; gap:8px; padding:6px 0; border-bottom:1px solid #f0f0f5;">
+        <div style="font-family:'Noto Sans JP',sans-serif; font-size:15px; font-weight:600; color:#0e0f17;">配置</div>
+        <div style="font-family:'Inter',sans-serif; font-size:12px; color:#9898ac;">(Assignment)</div>
+      </div>
+      <div style="display:flex; align-items:baseline; gap:8px; padding:6px 0; border-bottom:1px solid #f0f0f5;">
+        <div style="font-family:'Noto Sans JP',sans-serif; font-size:15px; font-weight:600; color:#0e0f17;">原価</div>
+        <div style="font-family:'Inter',sans-serif; font-size:12px; color:#9898ac;">(Cost)</div>
+      </div>
+      <div style="display:flex; align-items:baseline; gap:8px; padding:6px 0; border-bottom:1px solid #f0f0f5;">
+        <div style="font-family:'Noto Sans JP',sans-serif; font-size:15px; font-weight:600; color:#0e0f17;">見込</div>
+        <div style="font-family:'Inter',sans-serif; font-size:12px; color:#9898ac;">(Forecast)</div>
+      </div>
+      <div style="display:flex; align-items:baseline; gap:8px; padding:6px 0; border-bottom:1px solid #f0f0f5;">
+        <div style="font-family:'Noto Sans JP',sans-serif; font-size:15px; font-weight:600; color:#0e0f17;">確度</div>
+        <div style="font-family:'Inter',sans-serif; font-size:12px; color:#9898ac;">(Probability)</div>
+      </div>
+  </div>
+</section>
+
+<section class="doc-section" id="numerics">
+  <div class="doc-section-num">04.05</div>
+  <h2 class="doc-section-title">数値の表記 <span class="en">Numerics</span></h2>
+  <p class="doc-section-desc">画面に出る全ての数字は <code>JetBrains Mono</code> + <code>font-variant-numeric: tabular-nums</code>。これでカラム間で数字が揃います。</p>
+
+  <div class="doc-grid doc-grid-2">
+    <div class="doc-demo" data-bg="canvas">
+      <div style="font-family:'JetBrains Mono',monospace; font-size:9px; font-weight:600; color:#9898ac; letter-spacing:0.08em; margin-bottom:14px;">通貨 · CURRENCY</div>
+      <div style="font-family:'JetBrains Mono',monospace; font-size:24px; font-weight:600; color:#0e0f17; line-height:1.5; font-variant-numeric:tabular-nums;">
+        ¥ 12,345,678<br>
+        ¥&nbsp;&nbsp;1,234,567<br>
+        ¥&nbsp;&nbsp;&nbsp;&nbsp;123,456
+      </div>
+    </div>
+    <div class="doc-demo" data-bg="canvas">
+      <div style="font-family:'JetBrains Mono',monospace; font-size:9px; font-weight:600; color:#9898ac; letter-spacing:0.08em; margin-bottom:14px;">日付・パーセント・ID</div>
+      <div style="font-family:'JetBrains Mono',monospace; font-size:14px; font-weight:500; color:#1a1a2e; line-height:2; font-variant-numeric:tabular-nums;">
+        2026-05-22 (Wed)<br>
+        82.4 % · 12 / 47<br>
+        <span style="color:#9898ac;">proj-04f3a · mem-2c91</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<nav class="doc-page-nav">
+  <a class="prev" href="colors.html"><div class="dir">PREVIOUS</div><div class="label">カラー</div></a>
+  <a class="next" href="spacing.html"><div class="dir">NEXT</div><div class="label">スペーシング・形</div></a>
+</nav>
+
+</main>
+
+<script src="_chrome.js"></script>
+</body>
+</html>
