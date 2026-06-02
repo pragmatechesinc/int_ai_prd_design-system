@@ -2,39 +2,55 @@
 
 [Claude Design](https://claude.ai/design) のハンドオフバンドルから実装した、Pragmateches デザインシステムのドキュメントサイト（デジタル庁 DS 型）。
 
-## このリポジトリの状態
+**公開先（GitHub Pages）**: https://pragmatechesinc.github.io/int_ai_prd_design-system/
 
-**実装済み: ランディングページ（`index.html`）のみ。**
+## 構成
 
-`index.html` は文書サイトのトップページで、ヒーローカード + 8 枚のナビカード + 共有クローム（ヘッダー / 左サイドバー）から成る。デザインの正本アーティファクト（トークン・レイアウト CSS・アセット）はバンドルから忠実にコピーしている。
+ランディング + 9 ページのドキュメントサイト。左サイドバー固定ナビ。
 
 ```
 pragmateches-ds/
-├── index.html             ランディングページ（実装済み）
-├── colors_and_type.css    49 ブランドトークン + .type-* ユーティリティ（バンドルから忠実コピー）
+├── index.html             ランディング（ヒーロー + 8 ナビカード）
+├── colors_and_type.css    49 ブランドトークン + .type-* ユーティリティ
+├── .nojekyll              Jekyll を無効化（_styles.css 等 _ 始まりを配信するため必須）
 ├── docs/
-│   └── _styles.css        サイト共有レイアウト（@import ../colors_and_type.css）
+│   ├── _styles.css        サイト共有レイアウト（@import ../colors_and_type.css）
+│   ├── _chrome.js         共有ヘッダー + サイドバーを注入（全ページの nav 正本）
+│   ├── getting-started.html   01 はじめに
+│   ├── principles.html        02 デザイン原則
+│   ├── colors.html            03 カラー
+│   ├── typography.html        04 タイポグラフィ
+│   ├── spacing.html           05 スペーシング・形
+│   ├── iconography.html       06 アイコン（Lucide）
+│   ├── components.html        07 コンポーネント（23 種）
+│   ├── voice.html             08 声と調子
+│   └── changelog.html         09 変更履歴
 └── assets/
-    ├── pragmateches-logo.png   ヘッダー / ヒーローのワードマーク
-    └── jitsu-mark.svg          favicon
+    ├── pragmateches-logo.png  ヘッダー / ヒーローのワードマーク
+    ├── jitsu-mark.svg         favicon
+    └── favicon.png            ゲージ製品マーク
 ```
 
 ## ローカルで開く
 
-CSS の `@import` と相対パスを使うため、`file://` 直開きではなく簡易サーバ経由で開く:
+CSS の `@import` と相対パスを使うため、`file://` ではなく簡易サーバ経由で:
 
 ```bash
 cd pragmateches-ds
-python -m http.server 8000
-# → http://localhost:8000/
+python -m http.server 8000   # → http://localhost:8000/
 ```
 
 ## プロトタイプからの実装上の判断
 
-- **クロームを静的 HTML 化**: バンドルの `index.html` は実行時に `docs/_chrome.js` でヘッダーとサイドバーを注入していた。スタンドアロンのランディングページとして堅牢にするため、同じマークアップを静的 HTML として `index.html` に直接記述した（JS 依存・レイアウトのちらつきなし、描画結果は同一）。
-- **アクセシビリティ追加**: skip link、`<nav aria-label>`、現在地に `aria-current="page"`、キーボード focus リング（crimson）、`<img alt>`、`lang="ja"`、meta description / OG / theme-color。
-- **ヒーローの計数値はバンドルの `index.html` のまま**（COMPONENTS 15 種 / TOKENS 49 / v0.2.0 / 2026-05-23）。チャット履歴ではコンポーネントが 23 種まで増えているが、ユーザーが開いていた正本ファイルの表記を尊重して改変していない。
+- **共有クロームは `docs/_chrome.js` に一本化**。ヘッダー + サイドバーを全ページに注入し、nav 定義はこの 1 ファイルが正本。ランディングも同じ仕組みを使う（ページ追加時の二重管理を避けるため）。
+- **アクセシビリティ**: skip link、`aria-current="page"`、サイドバーの `aria-label`、キーボード focus リング（crimson）を `_chrome.js` / `_styles.css` で全ページに付与。各ページ head に preconnect / theme-color。
+- **公開用にデモデータを汎用化**（GitHub Pages は public のため）:
+  - 金額 → 明らかなダミー（例: `¥ 12,345,678` / `¥ 5.0 億`）。同一カード内の整合（売上−原価=粗利、内訳合計=総額）は保持。
+  - 売上に紐づく実績パーセント（前年比・粗利率）→ 丸めたダミー値。
+  - 内部参照（private リポ名・社内ツール名/パス）→ 中立的な記述に置換。
+  - クライアント名（ABC商事 等）・メンバー名（山田太郎 等）・ID（proj-04f3a 等）・日付は元から明確なプレースホルダーのため据え置き。
+- **コンポーネント数を 23 に統一**（バンドルの index.html は 15 のままだったが、components.html の実数に合わせた）。
 
-## 未実装（スコープ外）
+## ブランド資産の注意
 
-サイドバーとナビカードは `docs/` 配下の 9 ページ（getting-started / principles / colors / typography / spacing / iconography / components / voice / changelog）を参照するが、**今回のスコープはランディングページのみ**のため、これらのページはまだ存在しない（リンクは設計通り配置済み・中身は後日）。バンドル内に各ページの HTML プロトタイプがあるので、続けて実装する場合はそれを正本にする。
+公式ロゴ・正式ブランドガイドは未支給。`pragmateches-logo.png` はワードマーク、`jitsu-mark.svg` / `favicon.png` は暫定マーク。正式版が支給され次第差し替える。
