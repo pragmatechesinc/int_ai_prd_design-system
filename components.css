@@ -1,0 +1,772 @@
+/* ============================================================
+   Pragmateches Design System — Components (v0.5.0)
+   ============================================================
+   22 コンポーネントのリファレンス実装。
+
+   前提:
+   - colors_and_type.css（トークン）を先に読み込むこと。
+     このファイルは色・影・角丸・モーションを var(--...) で参照する。
+   - フォントは各 HTML の <head> で <link> により読み込む。
+
+   トークン利用方針:
+   - 色・影・角丸・モーション・フォントは必ずトークン参照（生 hex / 生 rgba 禁止）。
+     唯一の例外は .modal-backdrop の専用値（下記コメント参照）。
+   - font-size / weight / tracking は対応するトークンを使う。
+   - padding・幅・アイコン寸法などの幾何値のうち、4px リズムのトークンに
+     載らないもの（3px / 5px / 7px / 9px / 14px アイコン等）は raw px で記述する。
+   ============================================================ */
+
+/* ============================================================
+   01 Button — .btn（Secondary が既定）
+   ============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-sans);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  line-height: 1;
+  padding: var(--space-2) var(--space-6);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-2);
+  color: var(--text-2);
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--easing),
+              filter var(--dur-fast) var(--easing),
+              transform var(--dur-fast) var(--easing),
+              box-shadow var(--dur-fast) var(--easing);
+}
+.btn svg { width: 14px; height: 14px; } /* 14px: アイコン寸法（トークン外） */
+
+.btn.primary {
+  background: var(--accent);
+  color: var(--text-inverse);
+  border-color: var(--accent);
+}
+.btn.ghost {
+  background: transparent;
+  color: var(--text-2);
+  border-color: transparent;
+}
+.btn.danger {
+  background: var(--danger);
+  color: var(--text-inverse);
+  border-color: var(--danger);
+}
+
+/* Secondary / ghost の hover は背景 --bg-1 */
+.btn:not(.primary):not(.danger):not(:disabled):hover { background: var(--bg-1); }
+/* Primary / danger の hover は brightness(0.95) */
+.btn.primary:not(:disabled):hover,
+.btn.danger:not(:disabled):hover { filter: brightness(0.95); }
+
+.btn:not(:disabled):active { transform: scale(0.98); }
+
+.btn:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: var(--glow-accent);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ============================================================
+   02 Tabs — .tab-track / .tab
+   ============================================================ */
+.tab-track {
+  display: inline-flex;
+  gap: 2px; /* 2px: ピル間の隙間（トークン外） */
+  padding: 3px; /* 3px: トラック内余白（トークン外） */
+  background: var(--bg-0);
+  border-radius: var(--radius);
+}
+.tab {
+  font-family: var(--font-sans);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  padding: 5px var(--space-7); /* 5px: 縦余白（トークン外） */
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-2);
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--easing),
+              background var(--dur-fast) var(--easing);
+}
+.tab.is-active {
+  background: var(--bg-2);
+  color: var(--text-0);
+  font-weight: var(--fw-semibold);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ============================================================
+   03 Inputs / 12 Form validation — .field-label / .field-input / .field-msg
+   （is-error / is-success がバリデーション状態）
+   ============================================================ */
+.field-label {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--text-2);
+  margin-bottom: var(--space-1);
+}
+.field-input {
+  width: 100%;
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  padding: 7px var(--space-4); /* 7px: 縦余白（トークン外） */
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-0);
+  outline: none;
+  transition: border-color var(--dur-fast) var(--easing),
+              box-shadow var(--dur-fast) var(--easing);
+}
+.field-input:focus {
+  border-color: var(--accent);
+  box-shadow: var(--glow-accent);
+}
+.field-input.is-error {
+  border-color: var(--danger);
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+.field-input.is-success { border-color: var(--success); }
+
+.field-msg {
+  font-size: var(--fs-micro);
+  color: var(--text-2);
+  margin-top: var(--space-1);
+}
+.field-msg.error { color: var(--danger); }
+.field-msg.success { color: var(--success); }
+
+/* ============================================================
+   04 Chips — .chip（状態バッジの canonical 仕様）/ .pill
+   ============================================================ */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px; /* 5px: ドットとテキストの隙間（トークン外） */
+  font-family: var(--font-sans);
+  font-size: var(--fs-nano);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  padding: 2px 7px; /* 2px 7px: バッジ余白（トークン外） */
+  border-radius: 3px; /* 3px: バッジ角丸（トークン外） */
+  background: var(--bg-3);
+  color: var(--text-2);
+}
+.chip.success { background: var(--success-bg); color: var(--success); }
+.chip.danger  { background: var(--danger-bg);  color: var(--danger); }
+.chip .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+/* ロールチップ: mono・非 uppercase */
+.chip.role {
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-normal);
+  text-transform: none;
+}
+
+/* フィルタピル（システム唯一の 999px 角丸） */
+.pill {
+  font-family: var(--font-sans);
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-label);
+  padding: var(--space-1) var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--bg-2);
+  color: var(--text-3);
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--easing),
+              color var(--dur-fast) var(--easing),
+              border-color var(--dur-fast) var(--easing);
+}
+.pill.is-active {
+  background: var(--accent);
+  color: var(--text-inverse);
+  border-color: var(--accent);
+}
+
+/* ============================================================
+   05 Section card — .card / .card-head / .card-title
+   ============================================================ */
+.card {
+  background: var(--bg-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  padding: var(--space-6) 18px; /* 18px: 横余白（トークン外） */
+}
+.card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+.card-title {
+  font-family: var(--font-sans);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--text-2);
+  margin: 0;
+}
+
+/* ============================================================
+   06 Table — .ds-table
+   ============================================================ */
+.ds-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  background: var(--bg-2);
+}
+.ds-table th {
+  text-align: left;
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--text-3);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--border);
+}
+.ds-table td {
+  padding: 9px var(--space-4); /* 9px: セル縦余白（トークン外） */
+  border-bottom: 1px solid var(--border-subtle);
+}
+.ds-table .num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.ds-table tbody tr:hover { background: var(--accent-soft); }
+.ds-table .row-warn { background: var(--danger-bg); }
+.ds-table .row-warn td:first-child { border-left: 3px solid var(--danger); } /* 3px: 警告バー（トークン外） */
+.ds-table .row-done { opacity: 0.55; }
+
+/* ============================================================
+   07 Empty state — .empty
+   ============================================================ */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+  text-align: center;
+  padding: 48px var(--space-9); /* 48px: 空状態の上下余白（トークン外） */
+}
+.empty svg { width: 32px; height: 32px; color: var(--text-4); } /* 32px: アイコン寸法（トークン外） */
+.empty-caption {
+  font-size: var(--fs-body);
+  color: var(--text-3);
+}
+
+/* ============================================================
+   08 Toast — .toast
+   ============================================================ */
+.toast {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px var(--space-7); /* 9px: 縦余白（トークン外） */
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--text-inverse);
+  background: var(--bg-ink);
+  box-shadow: var(--shadow-lg);
+}
+.toast.success { background: var(--success); }
+.toast.danger  { background: var(--danger); }
+
+/* ============================================================
+   09 Pending bar — .pending-bar（sticky 想定）
+   ============================================================ */
+.pending-bar {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4) 18px; /* 18px: 横余白（トークン外） */
+  background: var(--bg-2);
+  border-top: 2px solid var(--accent);
+  box-shadow: var(--shadow-md);
+}
+
+/* ============================================================
+   10 Modal — .modal-backdrop / .modal / -head / -body / -foot
+   ============================================================ */
+.modal-backdrop {
+  /* rgba(14,15,23,0.4): backdrop 専用値。--bg-ink の 40% で、
+     トークン化しない意図的な例外（他用途では使わない）。 */
+  background: rgba(14, 15, 23, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-10) var(--space-9);
+}
+.modal {
+  width: var(--panel-w); /* 420px */
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px var(--space-8); /* 18px: 縦余白（トークン外） */
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  color: var(--text-0);
+}
+.modal-body {
+  padding: var(--space-8);
+  font-size: var(--fs-body);
+  color: var(--text-2);
+  line-height: 1.7;
+}
+.modal-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  padding: var(--space-6) var(--space-8);
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-1);
+}
+
+/* ============================================================
+   11 Dropdown — .menu / .menu-item
+   ============================================================ */
+.menu {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+.menu-item {
+  padding: var(--space-2) var(--space-4);
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+  cursor: pointer;
+  border-left: 2px solid transparent;
+}
+.menu-item:hover { background: var(--bg-1); }
+.menu-item.is-active {
+  background: var(--accent-soft);
+  border-left-color: var(--accent);
+  color: var(--text-0);
+  font-weight: var(--fw-medium);
+}
+
+/* ============================================================
+   13 Alert — .alert / .success / .danger / .notice
+   ============================================================ */
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-5);
+  padding: var(--space-5) var(--space-7);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--bg-1);
+}
+.alert .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin-top: var(--space-2);
+  flex-shrink: 0;
+  background: var(--text-3);
+}
+.alert-content { flex: 1; }
+.alert-title {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--text-2);
+}
+.alert-body {
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+  margin-top: 2px; /* 2px: タイトルと本文の隙間（トークン外） */
+}
+.alert.success { background: var(--success-bg); }
+.alert.success .dot { background: var(--success); }
+.alert.success .alert-title { color: var(--success); }
+.alert.danger { background: var(--danger-bg); }
+.alert.danger .dot { background: var(--danger); }
+.alert.danger .alert-title { color: var(--danger); }
+/* notice = --brand-navy 系（danger のクリムソン系と視覚的に区別するため。青の --info は使わない） */
+.alert.notice { background: var(--brand-navy-soft); border-color: rgba(38, 59, 83, 0.25); /* --brand-navy 25% — 通知バナー枠線専用 */ }
+.alert.notice .dot { background: var(--brand-navy); }
+.alert.notice .alert-title { color: var(--brand-navy); }
+
+/* ============================================================
+   14 Skeleton — .skeleton（shimmer）
+   ============================================================ */
+@keyframes skeleton-shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position:  400px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg,
+              var(--bg-3) 25%,
+              var(--bg-hover) 50%,
+              var(--bg-3) 75%);
+  background-size: 400px 100%; /* 400px: shimmer の走査幅（トークン外） */
+  border-radius: var(--radius-xs);
+  animation: skeleton-shimmer 1.5s linear infinite;
+}
+
+/* ============================================================
+   15 Progress — .progress / .progress-fill
+   ============================================================ */
+.progress {
+  height: 6px; /* 6px: トラック高（トークン外） */
+  background: var(--bg-3);
+  border-radius: 3px; /* 3px: トラック角丸（トークン外） */
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: inherit;
+}
+.progress-fill.success { background: var(--success); }
+
+/* ============================================================
+   16 Accordion — .accordion / -trigger / -panel
+   ============================================================ */
+.accordion {
+  background: var(--bg-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.accordion-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: var(--space-5) var(--space-7);
+  border: none;
+  border-bottom: 1px solid var(--border-subtle);
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
+  color: var(--text-0);
+  text-align: left;
+  cursor: pointer;
+}
+.accordion-trigger[aria-expanded="true"] { background: var(--bg-1); }
+.accordion-trigger:focus-visible {
+  outline: none;
+  box-shadow: var(--glow-accent);
+}
+.accordion-panel {
+  padding: var(--space-6) var(--space-7);
+  font-size: var(--fs-body);
+  color: var(--text-2);
+  line-height: 1.7;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+/* ============================================================
+   17 Breadcrumb — .breadcrumb（nav > ol 前提）
+   ============================================================ */
+.breadcrumb ol {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+}
+.breadcrumb li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.breadcrumb li:not(:last-child)::after {
+  content: "/";
+  color: var(--border-strong);
+}
+.breadcrumb a {
+  color: var(--accent);
+  font-weight: var(--fw-medium);
+  text-decoration: none;
+}
+.breadcrumb a:hover { text-decoration: underline; }
+.breadcrumb .current { color: var(--text-2); }
+
+/* ============================================================
+   18 Checkbox — .checkbox（input[type=checkbox] + label 前提）
+   ============================================================ */
+.checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  width: 16px;  /* 16px: コントロール寸法（トークン外） */
+  height: 16px;
+  flex-shrink: 0;
+  margin: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xs);
+  background: var(--bg-2);
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--easing),
+              border-color var(--dur-fast) var(--easing);
+}
+.checkbox:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+/* チェックマーク: 白ボーダーの L 字を 45deg 回転して描く（SVG / clip-path を使わない） */
+.checkbox:checked::after {
+  content: "";
+  position: absolute;
+  top: 1px;   /* 1px/5px + 4×8px: チェックマークの位置と寸法（トークン外） */
+  left: 5px;
+  width: 4px;
+  height: 8px;
+  border: solid var(--text-inverse);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+/* 中間状態: accent 背景 + 白の横棒 */
+.checkbox:indeterminate {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.checkbox:indeterminate::after {
+  content: "";
+  position: absolute;
+  top: 6px;   /* 6px: 横棒の垂直位置（トークン外） */
+  left: 3px;
+  right: 3px;
+  height: 2px;
+  background: var(--text-inverse);
+  border-radius: var(--radius-xs);
+}
+.checkbox:focus-visible {
+  outline: none;
+  box-shadow: var(--glow-accent);
+}
+.checkbox:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+/* 隣接ラベル: 13px / --text-1 */
+.checkbox + label {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  color: var(--text-1);
+  cursor: pointer;
+}
+
+/* ============================================================
+   19 Radio — .radio（input[type=radio] + label 前提）
+   ============================================================ */
+.radio {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 16px;  /* 16px: コントロール寸法（トークン外） */
+  height: 16px;
+  flex-shrink: 0;
+  margin: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--bg-2);
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--easing),
+              border-width var(--dur-fast) var(--easing);
+}
+/* 太い accent ボーダーで内側の白（--bg-2）をドットとして残す方式 */
+.radio:checked {
+  border: 5px solid var(--accent); /* 5px: 内側に白ドットを残す枠幅（トークン外） */
+}
+.radio:focus-visible {
+  outline: none;
+  box-shadow: var(--glow-accent);
+}
+.radio:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.radio + label {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  color: var(--text-1);
+  cursor: pointer;
+}
+
+/* ============================================================
+   20 Toggle — .toggle（button[role=switch] + aria-checked 前提）
+   ============================================================ */
+.toggle {
+  position: relative;
+  width: 34px;  /* 34×18px: トラック寸法（トークン外） */
+  height: 18px;
+  flex-shrink: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--bg-3);
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--easing),
+              border-color var(--dur-fast) var(--easing);
+}
+.toggle::after {
+  content: "";
+  position: absolute;
+  top: 1px;   /* 1px: ノブの上下余白（トークン外） */
+  left: 1px;
+  width: 14px;  /* 14px: ノブ径（トークン外） */
+  height: 14px;
+  border-radius: var(--radius-pill);
+  background: var(--text-inverse);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--dur-fast) var(--easing);
+}
+.toggle[aria-checked="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.toggle[aria-checked="true"]::after {
+  transform: translateX(16px); /* 16px: on 時のノブ移動距離（トークン外） */
+}
+.toggle:focus-visible {
+  outline: none;
+  box-shadow: var(--glow-accent);
+}
+.toggle:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ============================================================
+   21 Pagination — .pagination / .page-btn / .page-ellipsis
+   ============================================================ */
+.pagination {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px; /* 2px: ボタン間の隙間（トークン外） */
+}
+.page-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;  /* 26×26px: ページボタン寸法（トークン外） */
+  height: 26px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-2);
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--easing),
+              color var(--dur-fast) var(--easing),
+              border-color var(--dur-fast) var(--easing);
+}
+.page-btn:hover { background: var(--bg-1); }
+/* 現在ページ（aria-current="page"） */
+.page-btn.is-current {
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: var(--fw-semibold);
+}
+/* 前後移動（← → グリフ。▴▾ と同じ Lucide 方針の例外扱い） */
+.page-btn.nav { color: var(--text-3); }
+.page-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.page-ellipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;  /* 26px: 省略記号の幅をボタンに揃える（トークン外） */
+  height: 26px;
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+}
+
+/* ============================================================
+   22 Tooltip — .has-tooltip[data-tooltip]（CSS-only 属性方式）
+   ============================================================ */
+.has-tooltip {
+  position: relative;
+}
+/* 矢頭は描かない（印刷物的エッジ）。1 行・nowrap で上 6px 中央に配置 */
+.has-tooltip::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 6px); /* 6px: 対象からの上オフセット（トークン外） */
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 8px; /* 4px 8px: ツールチップ余白（トークン外） */
+  background: var(--bg-ink);
+  color: var(--text-inverse);
+  font-family: var(--font-sans);
+  font-size: var(--fs-xs);
+  line-height: 1.4;
+  white-space: nowrap;
+  border-radius: var(--radius-xs);
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--dur-fast) var(--easing),
+              visibility var(--dur-fast) var(--easing);
+  z-index: 10; /* 10: 近接要素より前面（トークン外） */
+}
+.has-tooltip:hover::after,
+.has-tooltip:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ============================================================
+   Reduced motion
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .skeleton { animation: none; }
+}

@@ -6,7 +6,9 @@
 <meta name="theme-color" content="#AD0021">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
 <title>はじめに — Pragmateches Design System</title>
+<meta name="description" content="Pragmateches Design System の対象範囲・出典・導入方法・ファイル構成を説明する、はじめにガイド。">
 <link rel="icon" type="image/svg+xml" href="../assets/jitsu-mark.svg">
 <link rel="stylesheet" href="_styles.css">
 </head>
@@ -59,7 +61,7 @@
   <div class="doc-section-num">01.03</div>
   <h2 class="doc-section-title">使い方 <span class="en">Installation</span></h2>
   <h3>CSS トークンを読み込む</h3>
-  <p><code>colors_and_type.css</code> を一行 import するだけで、39 個の CSS 変数と <code>.type-*</code> ユーティリティが全て使えます。</p>
+  <p><code>colors_and_type.css</code> を一行 import するだけで、97 個の CSS 変数（コア 86 + セマンティックエイリアス 11）と <code>.type-*</code> ユーティリティが全て使えます。</p>
   <div class="doc-code"><span class="kw">@import</span> <span class="str">'colors_and_type.css'</span>;
 
 <span class="kw">.kpi-value</span> {
@@ -69,11 +71,19 @@
   <span class="prop">font-variant-numeric</span>: tabular-nums;
 }</div>
 
-  <h3>Google Fonts は自動読み込み</h3>
-  <p>Inter / Noto Sans JP / Noto Serif JP / JetBrains Mono の 4 ファミリーは <code>colors_and_type.css</code> の冒頭で <code>@import</code> されます。追加の <code>&lt;link&gt;</code> タグは不要です。</p>
+  <h3>Google Fonts を読み込む</h3>
+  <p>Inter / Noto Sans JP / Noto Serif JP / JetBrains Mono の 4 ファミリーは、<code>colors_and_type.css</code> による自動読み込みを廃止しました（v0.4.0）。各ページの <code>&lt;head&gt;</code> に preconnect 2 行と、以下のフォント <code>&lt;link&gt;</code> を貼ってください。</p>
+  <div class="doc-code">&lt;link <span class="prop">rel</span>="<span class="str">preconnect</span>" <span class="prop">href</span>="<span class="str">https://fonts.googleapis.com</span>"&gt;
+&lt;link <span class="prop">rel</span>="<span class="str">preconnect</span>" <span class="prop">href</span>="<span class="str">https://fonts.gstatic.com</span>" <span class="prop">crossorigin</span>&gt;
+&lt;link <span class="prop">href</span>="<span class="str">https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Noto+Sans+JP:wght@400;500;600;700&amp;family=Noto+Serif+JP:wght@500;700&amp;display=swap</span>" <span class="prop">rel</span>="<span class="str">stylesheet</span>"&gt;</div>
+
+  <h3>コンポーネント CSS を読み込む</h3>
+  <p><code>colors_and_type.css</code>（トークン）に続けて <code>components.css</code>（コンポーネント実装）を読み込むと、<code>.btn</code> <code>.chip</code> <code>.field-input</code> <code>.ds-table</code> <code>.checkbox</code> <code>.toggle</code> <code>.pagination</code> 等のクラスがそのまま使えます。</p>
+  <div class="doc-code">&lt;link <span class="prop">rel</span>="<span class="str">stylesheet</span>" <span class="prop">href</span>="<span class="str">colors_and_type.css</span>"&gt;
+&lt;link <span class="prop">rel</span>="<span class="str">stylesheet</span>" <span class="prop">href</span>="<span class="str">components.css</span>"&gt;</div>
 
   <h3>HTML テンプレート</h3>
-  <p>新規ページを起こすときは、まず <a href="components.html" style="color:var(--accent);">コンポーネント一覧</a> からヘッダーバー・タブ・テーブルをコピーしてベース構造を組んでください。</p>
+  <p>新規ページを起こすときは、まず <a href="components.html" style="color:var(--accent);">コンポーネント一覧</a> からセクションカード・タブ・テーブルをコピーしてベース構造を組んでください。</p>
 </section>
 
 <section class="doc-section" id="files">
@@ -81,7 +91,8 @@
   <h2 class="doc-section-title">ファイル構成 <span class="en">File structure</span></h2>
   <div class="doc-code">pragmateches-design-system/
 ├── index.html              <span class="com"># このサイトのランディング</span>
-├── colors_and_type.css     <span class="com"># 39 個のトークン + .type-* ユーティリティ</span>
+├── colors_and_type.css     <span class="com"># 97 個のトークン（コア 86 + エイリアス 11）+ .type-* ユーティリティ</span>
+├── components.css          <span class="com"># 22 コンポーネントのリファレンス実装</span>
 ├── README.md
 ├── .nojekyll               <span class="com"># GitHub Pages 用（_ 始まりも配信）</span>
 ├── assets/

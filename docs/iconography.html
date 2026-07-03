@@ -6,7 +6,9 @@
 <meta name="theme-color" content="#AD0021">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
 <title>アイコン — Pragmateches Design System</title>
+<meta name="description" content="標準アイコンライブラリ Lucide の使い方、ブランドマーク、ステータスドットの使い分け。絵文字は原則禁止。">
 <link rel="icon" type="image/svg+xml" href="../assets/jitsu-mark.svg">
 <link rel="stylesheet" href="_styles.css">
 </head>
@@ -24,10 +26,10 @@
 <section class="doc-section" id="lucide">
   <div class="doc-section-num">06.01</div>
   <h2 class="doc-section-title">Lucide アイコン <span class="en">Standard icon library</span></h2>
-  <p class="doc-section-desc"><strong><a href="https://lucide.dev" style="color:var(--accent);">Lucide</a></strong>（Feather Icons の maintained fork）を標準採用。24×24 グリッド、2px ストローク、<code>currentColor</code> 継承。ボタン内は 14–16px、空状態は 32–40px で使用。</p>
+  <p class="doc-section-desc"><strong><a href="https://lucide.dev" style="color:var(--accent);">Lucide</a></strong>（Feather Icons の maintained fork）を標準採用。24×24 グリッド、2px ストローク、<code>currentColor</code> 継承。ボタン内は 14–16px、空状態は 32–40px で使用。CDN はバージョンを固定して読み込む（<code>@latest</code> は使わない）。</p>
 
-  <div class="doc-code"><span class="com">/* CDN (recommended) */</span>
-&lt;script src="<span class="str">https://unpkg.com/lucide@latest</span>"&gt;&lt;/script&gt;
+  <div class="doc-code"><span class="com">/* CDN (recommended) — バージョンを固定して読み込む（@latest は使わない） */</span>
+&lt;script src="<span class="str">https://unpkg.com/lucide@0.462.0</span>"&gt;&lt;/script&gt;
 &lt;script&gt;lucide.createIcons();&lt;/script&gt;
 
 <span class="com">/* Usage */</span>
@@ -81,6 +83,7 @@
     <li>空状態: <strong>32–40px</strong>、<code>--text-4</code>（#bcbccc）色。1 アイコン + 1 行キャプション。</li>
     <li>色は原則 <code>currentColor</code>。アイコン自体に個別の色を付けない。</li>
     <li>必要なアイコンが Lucide にない場合は、同じ 2px ストロークスタイルで自作して <code>assets/</code> に追加。</li>
+    <li><strong>例外:</strong> 開閉・ソート指示子（▴/▾）のみテキストグリフを許可（Tabs・Accordion・Dropdown・テーブルソート）。それ以外の Unicode グリフ・絵文字は禁止。</li>
   </ul>
 </section>
 
@@ -92,7 +95,7 @@
   <div style="margin-top:16px;">
     <div class="doc-demo" style="display:flex; align-items:center; justify-content:center; min-height:120px;">
       <img src="../assets/pragmateches-logo.png" alt="Pragmateches" style="height:44px; width:auto;">
-      <div style="position:absolute; bottom:10px; left:12px; font-family:var(--font-mono); font-size:9px; color:#9898ac;">会社ロゴ · pragmateches-logo.png</div>
+      <div style="position:absolute; bottom:10px; left:12px; font-family:var(--font-mono); font-size:9px; color:#70708a;">会社ロゴ · pragmateches-logo.png</div>
     </div>
   </div>
 </section>
@@ -106,8 +109,8 @@
 
   <div class="doc-demo">
     <div style="display:flex; gap:24px;">
-      <div style="display:flex; align-items:center; gap:8px;"><span style="width:8px; height:8px; border-radius:50%; background:#1a9e4a; box-shadow:0 0 6px rgba(26,158,74,0.5);"></span> <span style="font-size:13px;">オンライン / 完了</span></div>
-      <div style="display:flex; align-items:center; gap:8px;"><span style="width:8px; height:8px; border-radius:50%; background:#c98a08;"></span> <span style="font-size:13px;">処理中</span></div>
+      <div style="display:flex; align-items:center; gap:8px;"><span style="width:8px; height:8px; border-radius:50%; background:#167a3c; box-shadow:0 0 6px rgba(22,122,60,0.5);"></span> <span style="font-size:13px;">オンライン / 完了</span></div>
+      <div style="display:flex; align-items:center; gap:8px;"><span style="width:8px; height:8px; border-radius:50%; background:#8f6400;"></span> <span style="font-size:13px;">処理中</span></div>
       <div style="display:flex; align-items:center; gap:8px;"><span style="width:8px; height:8px; border-radius:50%; background:#c81d1d;"></span> <span style="font-size:13px;">エラー</span></div>
       <div style="display:flex; align-items:center; gap:8px;"><span style="width:8px; height:8px; border-radius:50%; background:#7a8599;"></span> <span style="font-size:13px;">オフライン</span></div>
     </div>

@@ -6,7 +6,9 @@
 <meta name="theme-color" content="#AD0021">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
 <title>カラー — Pragmateches Design System</title>
+<meta name="description" content="ブランドカラー・サーフェスランプ・テキストランプ・セマンティックカラーなど、Pragmateches Design System の全カラーパレットと使い分け。">
 <link rel="icon" type="image/svg+xml" href="../assets/jitsu-mark.svg">
 <link rel="stylesheet" href="_styles.css">
 </head>
@@ -105,7 +107,7 @@
     <div style="font-size:24px; font-weight:600; color:#0e0f17; line-height:1.5;">text-0 ── 見出し・KPI数値</div>
     <div style="font-size:15px; font-weight:500; color:#1a1a2e; line-height:1.7;">text-1 ── 本文プライマリ</div>
     <div style="font-size:13px; font-weight:500; color:#5c5c72; line-height:1.7;">text-2 ── ラベル・セクション見出し</div>
-    <div style="font-size:12px; color:#9898ac; line-height:1.7;">text-3 ── ミュート・プレースホルダー</div>
+    <div style="font-size:12px; color:#70708a; line-height:1.7;">text-3 ── ミュート・プレースホルダー</div>
     <div style="font-size:12px; color:#bcbccc; line-height:1.7;">text-4 ── 無効状態</div>
   </div>
 
@@ -131,9 +133,9 @@
     <td class="desc">ラベル・サブテキスト</td>
   </tr>
       <tr>
-    <td><span class="swatch" style="background:#9898ac; border-color:#9898ac;"></span><span class="mono">text-3</span></td>
+    <td><span class="swatch" style="background:#70708a; border-color:#70708a;"></span><span class="mono">text-3</span></td>
     <td class="mono">--text-3</td>
-    <td class="mono">#9898ac</td>
+    <td class="mono">#70708a</td>
     <td class="desc">ミュート・プレースホルダー</td>
   </tr>
       <tr>
@@ -144,20 +146,23 @@
   </tr>
     </tbody>
   </table>
+
+  <h4>コントラスト基準</h4>
+  <p>--text-0〜--text-3 とセマンティック 4 色は、白背景で WCAG AA（4.5:1）を満たす値に調整済み（v0.4.0）。--text-4 は無効状態専用で、情報を持つテキストには使わない。</p>
 </section>
 
 <section class="doc-section" id="semantic">
   <div class="doc-section-num">03.04</div>
   <h2 class="doc-section-title">セマンティックカラー <span class="en">Semantic</span></h2>
-  <p class="doc-section-desc">成功・警告・エラー・情報の 4 系統。各色には透明 12% の <code>-bg</code> ペアがあり、チップ・選択行・塗りつぶし状態に使います。</p>
+  <p class="doc-section-desc">成功・警告・エラー・情報の 4 系統。各色には透明 10% の <code>-bg</code> ペアがあり、チップ・選択行・塗りつぶし状態に使います。</p>
 
   <div class="doc-grid doc-grid-4">
     <div>
-      <div class="token-swatch" style="background:#1a9e4a; color:#fff;"><span style="font-family:var(--font-mono); font-size:12px; font-weight:600;">#1a9e4a</span></div>
+      <div class="token-swatch" style="background:#167a3c; color:#fff;"><span style="font-family:var(--font-mono); font-size:12px; font-weight:600;">#167a3c</span></div>
       <div class="token-meta"><strong>Success</strong>--success<br>完了、有効、合計</div>
     </div>
     <div>
-      <div class="token-swatch" style="background:#c98a08; color:#fff;"><span style="font-family:var(--font-mono); font-size:12px; font-weight:600;">#c98a08</span></div>
+      <div class="token-swatch" style="background:#8f6400; color:#fff;"><span style="font-family:var(--font-mono); font-size:12px; font-weight:600;">#8f6400</span></div>
       <div class="token-meta"><strong>Warning</strong>--warning<br>保留、注意、期限超過</div>
     </div>
     <div>
@@ -165,13 +170,13 @@
       <div class="token-meta"><strong>Danger</strong>--danger<br>エラー、削除、数値マイナス</div>
     </div>
     <div>
-      <div class="token-swatch" style="background:#2e7dd6; color:#fff;"><span style="font-family:var(--font-mono); font-size:12px; font-weight:600;">#2e7dd6</span></div>
-      <div class="token-meta"><strong>Info</strong>--info<br>進行中、情報、リンク</div>
+      <div class="token-swatch" style="background:#1a66b8; color:#fff;"><span style="font-family:var(--font-mono); font-size:12px; font-weight:600;">#1a66b8</span></div>
+      <div class="token-meta"><strong>Info</strong>--info<br>進行中、情報</div>
     </div>
   </div>
 
   <h4>注記</h4>
-  <p><strong>Danger は意図的にブランドクリムソンより冷たく</strong>調整しています。同じ画面に並べたとき判別できるようにするためです。クリムソンは「ブランド主張」、Danger は「警告」の意味で使い分けてください。</p>
+  <p><strong>Danger は意図的にブランドクリムソンより冷たく</strong>調整しています。同じ画面に並べたとき判別できるようにするためです。クリムソンは「ブランド主張」、Danger は「警告」の意味で使い分けてください。<strong>リンクの色は --accent（クリムソン）です。</strong>--info はリンクに使いません。</p>
 </section>
 
 <section class="doc-section" id="dont">
@@ -192,6 +197,113 @@
         <span style="width:24px;height:24px;border-radius:50%;background:#ff6b6b;"></span><span style="width:24px;height:24px;border-radius:50%;background:#feca57;"></span><span style="width:24px;height:24px;border-radius:50%;background:#48dbfb;"></span><span style="width:24px;height:24px;border-radius:50%;background:#1dd1a1;"></span><span style="width:24px;height:24px;border-radius:50%;background:#ff9ff3;"></span><span style="width:24px;height:24px;border-radius:50%;background:#a371f7;"></span><span style="width:24px;height:24px;border-radius:50%;background:#54a0ff;"></span><span style="width:24px;height:24px;border-radius:50%;background:#5f27cd;"></span>
       </div>
       <div class="doc-dont-text">パステル、ネオン、紫グラデ、トレンディな配色は使いません。<br>新色を増やしたい場合は、必ずレビューに出してください。</div>
+    </div>
+  </div>
+</section>
+
+<section class="doc-section" id="chart-colors">
+  <div class="doc-section-num">03.06</div>
+  <h2 class="doc-section-title">チャートカラー <span class="en">Chart colors</span></h2>
+  <p class="doc-section-desc"><strong>チャートに新色は作りません。既存トークンだけで塗ります。</strong>系列色は下表の順で割り当て、5 系列を超えたら色分けを諦めます。</p>
+
+  <table class="doc-table">
+    <thead><tr><th>順</th><th>トークン</th><th>HEX</th><th>役割</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="mono">1</td>
+        <td><span class="swatch" style="background:var(--brand-navy); border-color:var(--brand-navy);"></span><span class="mono">--brand-navy</span></td>
+        <td class="mono">#263B53</td>
+        <td class="desc">第 1 系列（基準・自社・今期）</td>
+      </tr>
+      <tr>
+        <td class="mono">2</td>
+        <td><span class="swatch" style="background:var(--info); border-color:var(--info);"></span><span class="mono">--info</span></td>
+        <td class="mono">#1a66b8</td>
+        <td class="desc">第 2 系列（比較対象）</td>
+      </tr>
+      <tr>
+        <td class="mono">3</td>
+        <td><span class="swatch" style="background:var(--success); border-color:var(--success);"></span><span class="mono">--success</span></td>
+        <td class="mono">#167a3c</td>
+        <td class="desc">第 3 系列 / 良化・達成</td>
+      </tr>
+      <tr>
+        <td class="mono">4</td>
+        <td><span class="swatch" style="background:var(--warning); border-color:var(--warning);"></span><span class="mono">--warning</span></td>
+        <td class="mono">#8f6400</td>
+        <td class="desc">第 4 系列 / 注意</td>
+      </tr>
+      <tr>
+        <td class="mono">5</td>
+        <td><span class="swatch" style="background:var(--text-3); border-color:var(--text-3);"></span><span class="mono">--text-3</span></td>
+        <td class="mono">#70708a</td>
+        <td class="desc">その他・残余カテゴリ</td>
+      </tr>
+      <tr>
+        <td class="mono">強調</td>
+        <td><span class="swatch" style="background:var(--accent); border-color:var(--accent);"></span><span class="mono">--accent</span></td>
+        <td class="mono">#AD0021</td>
+        <td class="desc">強調 1 系列のみ（「見せたい 1 本」専用。既定色にしない）</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h4>ルール</h4>
+  <ul>
+    <li>系列が 5 を超えたら色分けを諦め、上位 4 + 「その他」（<code>--text-3</code>）に集約する</li>
+    <li>增減・良し悪しは <code>--success</code> / <code>--danger</code> の 2 極。danger をチャートの通常系列に使わない</li>
+    <li>グリッド線は <code>--border-subtle</code>、軸ラベルは <code>--font-mono</code> 10px <code>--text-2</code>、ゼロベースライン必須</li>
+    <li>凡例は 8px ドット + 13px テキスト（ステータスドットと同型）</li>
+    <li>円グラフは原則使わない（構成比は横棒 100% 積み上げで）</li>
+    <li>背景の塗り分け・グラデーションは使わない（neutral-first）</li>
+  </ul>
+
+  <div class="doc-demo">
+    <div style="display:flex; flex-direction:column; gap:10px; max-width:440px;">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <span style="width:20px; font-family:var(--font-mono); font-size:11px; color:var(--text-2); flex-shrink:0;">A</span>
+        <div style="flex:1; background:var(--bg-3); border-radius:2px;"><div style="width:90%; height:14px; border-radius:2px; background:var(--brand-navy);"></div></div>
+        <span style="font-family:var(--font-mono); font-size:11px; color:var(--text-1); width:32px; text-align:right; flex-shrink:0;">128</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:12px;">
+        <span style="width:20px; font-family:var(--font-mono); font-size:11px; color:var(--text-2); flex-shrink:0;">B</span>
+        <div style="flex:1; background:var(--bg-3); border-radius:2px;"><div style="width:72%; height:14px; border-radius:2px; background:var(--info);"></div></div>
+        <span style="font-family:var(--font-mono); font-size:11px; color:var(--text-1); width:32px; text-align:right; flex-shrink:0;">102</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:12px;">
+        <span style="width:20px; font-family:var(--font-mono); font-size:11px; color:var(--text-2); flex-shrink:0;">C</span>
+        <div style="flex:1; background:var(--bg-3); border-radius:2px;"><div style="width:55%; height:14px; border-radius:2px; background:var(--success);"></div></div>
+        <span style="font-family:var(--font-mono); font-size:11px; color:var(--text-1); width:32px; text-align:right; flex-shrink:0;">78</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:12px;">
+        <span style="width:20px; font-family:var(--font-mono); font-size:11px; color:var(--text-2); flex-shrink:0;">D</span>
+        <div style="flex:1; background:var(--bg-3); border-radius:2px;"><div style="width:38%; height:14px; border-radius:2px; background:var(--warning);"></div></div>
+        <span style="font-family:var(--font-mono); font-size:11px; color:var(--text-1); width:32px; text-align:right; flex-shrink:0;">54</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:12px;">
+        <span style="width:20px; font-family:var(--font-mono); font-size:11px; color:var(--text-2); flex-shrink:0;">E</span>
+        <div style="flex:1; background:var(--bg-3); border-radius:2px;"><div style="width:20%; height:14px; border-radius:2px; background:var(--text-3);"></div></div>
+        <span style="font-family:var(--font-mono); font-size:11px; color:var(--text-1); width:32px; text-align:right; flex-shrink:0;">28</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-do-dont">
+    <div class="doc-do">
+      <div class="doc-do-label">DO</div>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <div style="flex:1; background:var(--bg-3); border-radius:2px;"><div style="width:85%; height:12px; border-radius:2px; background:var(--brand-navy);"></div></div>
+        <div style="flex:1; background:var(--bg-3); border-radius:2px;"><div style="width:60%; height:12px; border-radius:2px; background:var(--brand-navy);"></div></div>
+        <div style="flex:1; background:var(--bg-3); border-radius:2px;"><div style="width:40%; height:12px; border-radius:2px; background:var(--accent);"></div></div>
+      </div>
+      <div class="doc-do-text">navy 基調の横棒で並べ、強調したい 1 本だけ <code>--accent</code> にする。</div>
+    </div>
+    <div class="doc-dont">
+      <div class="doc-dont-label">DON'T</div>
+      <div style="display:flex; flex-wrap:wrap; gap:6px;">
+        <span style="width:24px;height:24px;border-radius:50%;background:#ff6b6b;"></span><span style="width:24px;height:24px;border-radius:50%;background:#feca57;"></span><span style="width:24px;height:24px;border-radius:50%;background:#48dbfb;"></span><span style="width:24px;height:24px;border-radius:50%;background:#1dd1a1;"></span><span style="width:24px;height:24px;border-radius:50%;background:#ff9ff3;"></span><span style="width:24px;height:24px;border-radius:50%;background:#a371f7;"></span>
+      </div>
+      <div class="doc-dont-text">カテゴリごとに彩度の高い別色を割り当てない。色は序列と意味にだけ使う。</div>
     </div>
   </div>
 </section>
