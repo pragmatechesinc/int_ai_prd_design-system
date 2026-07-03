@@ -1,7 +1,7 @@
 /* ============================================================
-   Pragmateches Design System — Components (v0.4.0)
+   Pragmateches Design System — Components (v0.5.0)
    ============================================================
-   17 コンポーネントのリファレンス実装。
+   22 コンポーネントのリファレンス実装。
 
    前提:
    - colors_and_type.css（トークン）を先に読み込むこと。
@@ -532,6 +532,237 @@
 }
 .breadcrumb a:hover { text-decoration: underline; }
 .breadcrumb .current { color: var(--text-2); }
+
+/* ============================================================
+   18 Checkbox — .checkbox（input[type=checkbox] + label 前提）
+   ============================================================ */
+.checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  width: 16px;  /* 16px: コントロール寸法（トークン外） */
+  height: 16px;
+  flex-shrink: 0;
+  margin: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xs);
+  background: var(--bg-2);
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--easing),
+              border-color var(--dur-fast) var(--easing);
+}
+.checkbox:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+/* チェックマーク: 白ボーダーの L 字を 45deg 回転して描く（SVG / clip-path を使わない） */
+.checkbox:checked::after {
+  content: "";
+  position: absolute;
+  top: 1px;   /* 1px/5px + 4×8px: チェックマークの位置と寸法（トークン外） */
+  left: 5px;
+  width: 4px;
+  height: 8px;
+  border: solid var(--text-inverse);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+/* 中間状態: accent 背景 + 白の横棒 */
+.checkbox:indeterminate {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.checkbox:indeterminate::after {
+  content: "";
+  position: absolute;
+  top: 6px;   /* 6px: 横棒の垂直位置（トークン外） */
+  left: 3px;
+  right: 3px;
+  height: 2px;
+  background: var(--text-inverse);
+  border-radius: var(--radius-xs);
+}
+.checkbox:focus-visible {
+  outline: none;
+  box-shadow: var(--glow-accent);
+}
+.checkbox:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+/* 隣接ラベル: 13px / --text-1 */
+.checkbox + label {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  color: var(--text-1);
+  cursor: pointer;
+}
+
+/* ============================================================
+   19 Radio — .radio（input[type=radio] + label 前提）
+   ============================================================ */
+.radio {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 16px;  /* 16px: コントロール寸法（トークン外） */
+  height: 16px;
+  flex-shrink: 0;
+  margin: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--bg-2);
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--easing),
+              border-width var(--dur-fast) var(--easing);
+}
+/* 太い accent ボーダーで内側の白（--bg-2）をドットとして残す方式 */
+.radio:checked {
+  border: 5px solid var(--accent); /* 5px: 内側に白ドットを残す枠幅（トークン外） */
+}
+.radio:focus-visible {
+  outline: none;
+  box-shadow: var(--glow-accent);
+}
+.radio:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.radio + label {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  color: var(--text-1);
+  cursor: pointer;
+}
+
+/* ============================================================
+   20 Toggle — .toggle（button[role=switch] + aria-checked 前提）
+   ============================================================ */
+.toggle {
+  position: relative;
+  width: 34px;  /* 34×18px: トラック寸法（トークン外） */
+  height: 18px;
+  flex-shrink: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--bg-3);
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--easing),
+              border-color var(--dur-fast) var(--easing);
+}
+.toggle::after {
+  content: "";
+  position: absolute;
+  top: 1px;   /* 1px: ノブの上下余白（トークン外） */
+  left: 1px;
+  width: 14px;  /* 14px: ノブ径（トークン外） */
+  height: 14px;
+  border-radius: var(--radius-pill);
+  background: var(--text-inverse);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--dur-fast) var(--easing);
+}
+.toggle[aria-checked="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.toggle[aria-checked="true"]::after {
+  transform: translateX(16px); /* 16px: on 時のノブ移動距離（トークン外） */
+}
+.toggle:focus-visible {
+  outline: none;
+  box-shadow: var(--glow-accent);
+}
+.toggle:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ============================================================
+   21 Pagination — .pagination / .page-btn / .page-ellipsis
+   ============================================================ */
+.pagination {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px; /* 2px: ボタン間の隙間（トークン外） */
+}
+.page-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;  /* 26×26px: ページボタン寸法（トークン外） */
+  height: 26px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-2);
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--easing),
+              color var(--dur-fast) var(--easing),
+              border-color var(--dur-fast) var(--easing);
+}
+.page-btn:hover { background: var(--bg-1); }
+/* 現在ページ（aria-current="page"） */
+.page-btn.is-current {
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: var(--fw-semibold);
+}
+/* 前後移動（← → グリフ。▴▾ と同じ Lucide 方針の例外扱い） */
+.page-btn.nav { color: var(--text-3); }
+.page-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.page-ellipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;  /* 26px: 省略記号の幅をボタンに揃える（トークン外） */
+  height: 26px;
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+}
+
+/* ============================================================
+   22 Tooltip — .has-tooltip[data-tooltip]（CSS-only 属性方式）
+   ============================================================ */
+.has-tooltip {
+  position: relative;
+}
+/* 矢頭は描かない（印刷物的エッジ）。1 行・nowrap で上 6px 中央に配置 */
+.has-tooltip::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 6px); /* 6px: 対象からの上オフセット（トークン外） */
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 8px; /* 4px 8px: ツールチップ余白（トークン外） */
+  background: var(--bg-ink);
+  color: var(--text-inverse);
+  font-family: var(--font-sans);
+  font-size: var(--fs-xs);
+  line-height: 1.4;
+  white-space: nowrap;
+  border-radius: var(--radius-xs);
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--dur-fast) var(--easing),
+              visibility var(--dur-fast) var(--easing);
+  z-index: 10; /* 10: 近接要素より前面（トークン外） */
+}
+.has-tooltip:hover::after,
+.has-tooltip:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
+}
 
 /* ============================================================
    Reduced motion

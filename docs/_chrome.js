@@ -3,7 +3,7 @@
    Page paths are computed relative to the docs site root. */
 
 (function () {
-  const VERSION = '0.4.0';
+  const VERSION = '0.5.0';
   const UPDATED = '2026-07-03';
   const ROOT = computeRoot();
   function computeRoot() {
@@ -133,4 +133,81 @@
   // ── Version/updated placeholders (e.g. index.html hero) ──
   document.querySelectorAll('[data-ds-version]').forEach(el => { el.textContent = 'v' + VERSION; });
   document.querySelectorAll('[data-ds-updated]').forEach(el => { el.textContent = UPDATED; });
+
+  // ── Code block copy buttons ────────────────────────
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    document.querySelectorAll('.doc-code').forEach(codeEl => {
+      const wrap = document.createElement('div');
+      wrap.className = 'doc-code-wrap';
+      codeEl.parentNode.insertBefore(wrap, codeEl);
+      wrap.appendChild(codeEl);
+
+      const btn = document.createElement('button');
+      btn.className = 'doc-copy';
+      btn.type = 'button';
+      btn.setAttribute('aria-label', 'コードをコピー');
+      btn.textContent = 'コピー';
+      btn.addEventListener('click', () => {
+        navigator.clipboard.writeText(codeEl.textContent).then(() => {
+          btn.textContent = '✓ コピー済み';
+          setTimeout(() => { btn.textContent = 'コピー'; }, 1600);
+        });
+      });
+      wrap.appendChild(btn);
+    });
+  }
+
+  // ── Page TOC (on-this-page, 4+ sections only) ──────
+  const tocSections = Array.from(main.querySelectorAll('section.doc-section[id]'));
+  if (tocSections.length >= 4) {
+    const toc = document.createElement('nav');
+    toc.className = 'doc-toc';
+    toc.setAttribute('aria-label', 'このページの目次');
+    toc.innerHTML = `<div class="doc-toc-label">ON THIS PAGE</div>` + tocSections.map(sec => {
+      const titleEl = sec.querySelector('.doc-section-title');
+      let text = '';
+      if (titleEl) {
+        const clone = titleEl.cloneNode(true);
+        const en = clone.querySelector('.en');
+        if (en) en.remove();
+        text = clone.textContent.trim();
+      }
+      return `<a class="doc-toc-link" href="#${sec.id}">${text}</a>`;
+    }).join('');
+    document.body.appendChild(toc);
+
+    const tocLinks = Array.from(toc.querySelectorAll('.doc-toc-link'));
+    const tocObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        const link = toc.querySelector(`.doc-toc-link[href="#${entry.target.id}"]`);
+        if (!link) return;
+        if (entry.isIntersecting) {
+          tocLinks.forEach(l => l.classList.remove('is-active'));
+          link.classList.add('is-active');
+        }
+      });
+    }, { rootMargin: '-80px 0px -70% 0px' });
+    tocSections.forEach(sec => tocObserver.observe(sec));
+  }
+
+  // ── HEX click-to-copy (table mono cells) ───────────
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    document.querySelectorAll('.doc-table .mono').forEach(el => {
+      const text = el.textContent.trim();
+      if (!/^#[0-9a-fA-F]{6}$/.test(text)) return;
+      el.style.cursor = 'pointer';
+      el.title = 'クリックでコピー';
+      el.tabIndex = 0;
+      const doCopy = () => {
+        navigator.clipboard.writeText(text).then(() => {
+          el.textContent = '✓ copied';
+          setTimeout(() => { el.textContent = text; }, 1200);
+        });
+      };
+      el.addEventListener('click', doCopy);
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') doCopy();
+      });
+    });
+  }
 })();

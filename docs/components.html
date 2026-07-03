@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#AD0021">
-<meta name="description" content="社内ツール用 17 コンポーネントの仕様とリファレンス実装。構造・バリエーション・Do/Don't・CSS。">
+<meta name="description" content="社内ツール用 22 コンポーネントの仕様とリファレンス実装。構造・バリエーション・Do/Don't・CSS。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
@@ -20,7 +20,7 @@
 <div class="doc-eyebrow">07 · COMPONENTS</div>
 <h1 class="doc-page-title">コンポーネント</h1>
 <p class="doc-page-lead">
-  社内ツール・ダッシュボード用の 17 個のコンポーネント。各コンポーネントに概要・構造・バリエーション・Do/Don't・CSS を掲載しています。
+  社内ツール・ダッシュボード用の 22 個のコンポーネント。各コンポーネントに概要・構造・バリエーション・Do/Don't・CSS を掲載しています。
 </p>
 <div class="doc-rule"></div>
 
@@ -93,6 +93,26 @@
     <div class="doc-nav-card-num" style="margin-bottom:6px;">17</div>
     <div style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:15px; font-weight:600; color:#0e0f17; margin-bottom:2px;">パンくずリスト</div>
     <div style="font-size:11px; color:#70708a;">Breadcrumb</div>
+  </a><a class="doc-nav-card" href="#checkbox" style="padding:18px 20px;">
+    <div class="doc-nav-card-num" style="margin-bottom:6px;">18</div>
+    <div style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:15px; font-weight:600; color:#0e0f17; margin-bottom:2px;">チェックボックス</div>
+    <div style="font-size:11px; color:#70708a;">Checkbox</div>
+  </a><a class="doc-nav-card" href="#radio" style="padding:18px 20px;">
+    <div class="doc-nav-card-num" style="margin-bottom:6px;">19</div>
+    <div style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:15px; font-weight:600; color:#0e0f17; margin-bottom:2px;">ラジオ</div>
+    <div style="font-size:11px; color:#70708a;">Radio</div>
+  </a><a class="doc-nav-card" href="#toggle" style="padding:18px 20px;">
+    <div class="doc-nav-card-num" style="margin-bottom:6px;">20</div>
+    <div style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:15px; font-weight:600; color:#0e0f17; margin-bottom:2px;">トグル</div>
+    <div style="font-size:11px; color:#70708a;">Toggle</div>
+  </a><a class="doc-nav-card" href="#pagination" style="padding:18px 20px;">
+    <div class="doc-nav-card-num" style="margin-bottom:6px;">21</div>
+    <div style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:15px; font-weight:600; color:#0e0f17; margin-bottom:2px;">ページネーション</div>
+    <div style="font-size:11px; color:#70708a;">Pagination</div>
+  </a><a class="doc-nav-card" href="#tooltip" style="padding:18px 20px;">
+    <div class="doc-nav-card-num" style="margin-bottom:6px;">22</div>
+    <div style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:15px; font-weight:600; color:#0e0f17; margin-bottom:2px;">ツールチップ</div>
+    <div style="font-size:11px; color:#70708a;">Tooltip</div>
   </a>
 </div>
 
@@ -694,6 +714,195 @@
     <li>リンク: <code>--accent</code>（クリムソン）、ホバーで下線。</li>
     <li>現在地: <code>--text-2</code>、リンクなし。</li>
     <li>ID が必要なら: 名前の右に <code>--font-mono</code> / <code>--text-3</code> で小さく。</li>
+  </ul>
+</section>
+
+<div class="doc-rule-soft"></div>
+
+<!-- 18 CHECKBOX -->
+<section class="doc-section" id="checkbox">
+  <div class="doc-section-num">07.18</div>
+  <h2 class="doc-section-title">チェックボックス <span class="en">Checkbox</span></h2>
+  <p class="doc-section-desc">複数選択・オン/オフの合意に使うネイティブ <code>input[type=checkbox]</code>。<code>appearance:none</code> の 16px 角丸ボックスで、チェック時はクリムソン塗り + 白いチェックマーク（<code>::after</code> の回転ボーダーで描画、SVG は使わない）。</p>
+
+  <div class="doc-demo">
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <input type="checkbox" class="checkbox" id="cb-default">
+        <label for="cb-default">通知を受け取る</label>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <input type="checkbox" class="checkbox" id="cb-checked" checked>
+        <label for="cb-checked">利用規約に同意する</label>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <input type="checkbox" class="checkbox" id="cb-disabled" checked disabled>
+        <label for="cb-disabled" style="color:var(--text-4);">変更不可（無効）</label>
+      </div>
+    </div>
+  </div>
+
+  <h4>構造</h4>
+  <ul>
+    <li><strong>ボックス:</strong> 16×16px、角丸 <code>--radius-xs</code>、ボーダー 1px <code>--border-strong</code>、背景 <code>--bg-2</code></li>
+    <li><strong>チェック時:</strong> 背景・ボーダーとも <code>--accent</code>。チェックマークは <code>::after</code> の白 L 字を 45deg 回転して描く</li>
+    <li><strong>中間状態:</strong> <code>:indeterminate</code> は <code>--accent</code> 背景 + 白の横棒（親子チェックの「一部選択」に使う。JS で <code>indeterminate=true</code> を設定）</li>
+    <li><strong>フォーカス:</strong> <code>:focus-visible</code> で <code>--glow-accent</code> リング。<strong>無効:</strong> <code>opacity: 0.4</code></li>
+  </ul>
+
+  <h4>アクセシビリティ</h4>
+  <ul>
+    <li><strong><code>&lt;label for&gt;</code> 必須。</strong>入力と <code>id</code> で関連付け、ラベルクリックでもトグルできるようにする（<code>div</code> をラベルにしない）</li>
+    <li>ネイティブ <code>input</code> なのでキーボード操作（Space でトグル）とフォーカスは標準で機能する</li>
+    <li>フォーム送信を伴う選択（同意・複数チェック）は checkbox を使い、即時反映の設定は 07.20 トグルを使う</li>
+  </ul>
+</section>
+
+<div class="doc-rule-soft"></div>
+
+<!-- 19 RADIO -->
+<section class="doc-section" id="radio">
+  <div class="doc-section-num">07.19</div>
+  <h2 class="doc-section-title">ラジオ <span class="en">Radio</span></h2>
+  <p class="doc-section-desc">排他選択（1 つだけ選ぶ）に使うネイティブ <code>input[type=radio]</code>。16px の円で、選択時は 5px のクリムソンボーダーが内側の白を残してドットに見える方式。</p>
+
+  <div class="doc-demo">
+    <fieldset style="border:none; margin:0; padding:0;">
+      <legend class="field-label" style="margin-bottom:8px;">プランを選択 <span style="color:var(--text-3); font-weight:500;">(Plan)</span></legend>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <input type="radio" class="radio" name="plan" id="plan-a" checked>
+          <label for="plan-a">スタンダード</label>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <input type="radio" class="radio" name="plan" id="plan-b">
+          <label for="plan-b">プロ</label>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <input type="radio" class="radio" name="plan" id="plan-c" disabled>
+          <label for="plan-c" style="color:var(--text-4);">エンタープライズ（準備中）</label>
+        </div>
+      </div>
+    </fieldset>
+  </div>
+
+  <h4>構造</h4>
+  <ul>
+    <li><strong>円:</strong> 16×16px、角丸 <code>--radius-pill</code>、ボーダー 1px <code>--border-strong</code>、背景 <code>--bg-2</code></li>
+    <li><strong>選択時:</strong> ボーダーを 5px <code>--accent</code> に太らせ、内側に残る <code>--bg-2</code> をドットとして見せる（別要素は使わない）</li>
+    <li><strong>フォーカス:</strong> <code>:focus-visible</code> で <code>--glow-accent</code>。<strong>無効:</strong> <code>opacity: 0.4</code>（checkbox と共通）</li>
+  </ul>
+
+  <h4>アクセシビリティ</h4>
+  <ul>
+    <li><strong>グループは <code>&lt;fieldset&gt;</code> + <code>&lt;legend&gt;</code> で囲む</strong>のが望ましい。legend が選択肢群の見出しになる</li>
+    <li><strong>同一グループは <code>name</code> を共有</strong>する。これで排他選択（1 つ選ぶと他が外れる）とキーボードの矢印移動が成立する</li>
+    <li>各 <code>input</code> に <code>&lt;label for&gt;</code> を関連付ける</li>
+  </ul>
+</section>
+
+<div class="doc-rule-soft"></div>
+
+<!-- 20 TOGGLE -->
+<section class="doc-section" id="toggle">
+  <div class="doc-section-num">07.20</div>
+  <h2 class="doc-section-title">トグル <span class="en">Toggle</span></h2>
+  <p class="doc-section-desc">即時反映の設定オン/オフに使うスイッチ。34×18px のピル型トラックに白いノブ。off は <code>--bg-3</code>、on は <code>--accent</code> でノブが右へスライドする。</p>
+
+  <div class="doc-demo">
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <button class="toggle" role="switch" aria-checked="true" aria-labelledby="tg-1-label"></button>
+        <span id="tg-1-label" style="font-family:var(--font-sans); font-size:var(--fs-body); color:var(--text-1);">メール通知</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <button class="toggle" role="switch" aria-checked="false" aria-labelledby="tg-2-label"></button>
+        <span id="tg-2-label" style="font-family:var(--font-sans); font-size:var(--fs-body); color:var(--text-1);">ダークモード</span>
+      </div>
+    </div>
+  </div>
+
+  <h4>構造</h4>
+  <ul>
+    <li><strong>トラック:</strong> 34×18px、角丸 <code>--radius-pill</code>。off = <code>--bg-3</code> + 1px <code>--border</code>、on（<code>[aria-checked="true"]</code>）= <code>--accent</code></li>
+    <li><strong>ノブ:</strong> <code>::after</code> の白 14px 円。<code>transform: translateX(16px)</code> で移動、<code>--dur-fast</code> <code>--easing</code> でトランジション</li>
+    <li><strong>フォーカス:</strong> <code>:focus-visible</code> で <code>--glow-accent</code>。<strong>無効:</strong> <code>opacity: 0.4</code></li>
+  </ul>
+
+  <h4>アクセシビリティ</h4>
+  <ul>
+    <li><strong><code>&lt;button role="switch"&gt;</code> + <code>aria-checked="true|false"</code></strong> で実装する。状態は aria-checked が正本（クリックで JS が切り替える）</li>
+    <li>ラベルは <code>aria-labelledby</code> で隣接テキストに関連付けるか、<code>aria-label</code> を付ける</li>
+    <li><strong>使い分け:</strong> 即時反映の設定（通知オン/オフ等）に使う。フォーム送信を伴う選択は 07.18 チェックボックスを使う</li>
+  </ul>
+</section>
+
+<div class="doc-rule-soft"></div>
+
+<!-- 21 PAGINATION -->
+<section class="doc-section" id="pagination">
+  <div class="doc-section-num">07.21</div>
+  <h2 class="doc-section-title">ページネーション <span class="en">Pagination</span></h2>
+  <p class="doc-section-desc">一覧を複数ページに分割するナビゲーション。26px 角の mono 数字ボタン。既定はボーダーなし、現在ページだけがクリムソンの枠と文字色で目立つ。</p>
+
+  <div class="doc-demo">
+    <nav class="pagination" aria-label="ページネーション">
+      <button class="page-btn nav" aria-label="前のページ">←</button>
+      <button class="page-btn">1</button>
+      <span class="page-ellipsis" aria-hidden="true">…</span>
+      <button class="page-btn">4</button>
+      <button class="page-btn is-current" aria-current="page">5</button>
+      <button class="page-btn">6</button>
+      <span class="page-ellipsis" aria-hidden="true">…</span>
+      <button class="page-btn">12</button>
+      <button class="page-btn nav" aria-label="次のページ">→</button>
+    </nav>
+  </div>
+
+  <h4>ルール</h4>
+  <ul>
+    <li><strong>ボタン:</strong> 26×26px、角丸 <code>--radius-sm</code>、<code>--font-mono</code> + <code>tabular-nums</code>。既定は枠なし <code>--text-2</code>、ホバーで <code>--bg-1</code></li>
+    <li><strong>現在ページ:</strong> <code>.page-btn.is-current</code> ─ 1px <code>--accent</code> ボーダー + <code>--accent</code> 文字 + 600</li>
+    <li><strong>前後移動:</strong> <code>.page-btn.nav</code> ─ ← → のテキストグリフ（▴▾ と同じ Lucide 方針の例外扱い）</li>
+    <li><strong>省略:</strong> <code>.page-ellipsis</code>（<code>--text-3</code>）でページ範囲を圧縮する（1 … 4 [5] 6 … 12）</li>
+    <li><strong>配置:</strong> テーブル下・右寄せに置く。既定は 20 件/ページ</li>
+  </ul>
+
+  <h4>アクセシビリティ</h4>
+  <ul>
+    <li>ラッパーは <code>&lt;nav aria-label="ページネーション"&gt;</code>。現在ページに <code>aria-current="page"</code> を付ける</li>
+    <li>前後ボタンは記号だけなので <code>aria-label="前のページ" / "次のページ"</code> を付与。省略記号は <code>aria-hidden="true"</code></li>
+    <li>最初・最後のページでは前・次ボタンを <code>disabled</code> にする</li>
+  </ul>
+</section>
+
+<div class="doc-rule-soft"></div>
+
+<!-- 22 TOOLTIP -->
+<section class="doc-section" id="tooltip">
+  <div class="doc-section-num">07.22</div>
+  <h2 class="doc-section-title">ツールチップ <span class="en">Tooltip</span></h2>
+  <p class="doc-section-desc">補足・ショートカットを 1 行で示す CSS-only ツールチップ。<code>.has-tooltip</code> + <code>data-tooltip</code> 属性で、hover / focus 時に <code>--bg-ink</code> のラベルを対象の上 6px に表示する。<strong>矢頭は描かない（印刷物的エッジ）。</strong></p>
+
+  <div class="doc-demo">
+    <div style="display:flex; gap:16px; align-items:center; padding:32px 0 12px;">
+      <button class="btn primary has-tooltip" data-tooltip="変更を保存 (⌘S)">保存</button>
+      <button class="btn ghost has-tooltip" data-tooltip="この操作は取り消せません" aria-label="削除" style="width:28px; height:28px; justify-content:center; padding:0;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+    </div>
+  </div>
+
+  <h4>ルール</h4>
+  <ul>
+    <li><strong>形:</strong> <code>--bg-ink</code> 背景 / 白文字 11px / padding 4px 8px / 角丸 <code>--radius-xs</code> / <code>white-space: nowrap</code>。対象の上 6px に中央配置</li>
+    <li><strong>表示:</strong> hover と <code>:focus-visible</code> で <code>opacity</code> + <code>visibility</code> を切り替え、<code>--dur-fast</code> でフェード</li>
+    <li><strong>内容:</strong> 1 行・nowrap。ショートカットや短い補足のみ。<strong>重要情報を tooltip に隠さない</strong>（本文やラベルに書く）</li>
+    <li><strong>touch:</strong> hover のない環境では表示されない前提。touch でも必要な情報は tooltip に載せない</li>
+  </ul>
+
+  <h4>アクセシビリティ</h4>
+  <ul>
+    <li>この CSS-only 版は視覚補助が主目的。支援技術に確実に伝えるには、ツールチップを実要素（<code>role="tooltip"</code>）として置き、対象に <code>aria-describedby</code> で関連付ける実装にする</li>
+    <li>アイコンのみのトリガーには <code>aria-label</code> を付け、<code>data-tooltip</code> と同じ主旨のテキストを冗長に持たせる</li>
   </ul>
 </section>
 

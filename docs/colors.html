@@ -201,6 +201,113 @@
   </div>
 </section>
 
+<section class="doc-section" id="chart-colors">
+  <div class="doc-section-num">03.06</div>
+  <h2 class="doc-section-title">チャートカラー <span class="en">Chart colors</span></h2>
+  <p class="doc-section-desc"><strong>チャートに新色は作りません。既存トークンだけで塗ります。</strong>系列色は下表の順で割り当て、5 系列を超えたら色分けを諦めます。</p>
+
+  <table class="doc-table">
+    <thead><tr><th>順</th><th>トークン</th><th>HEX</th><th>役割</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="mono">1</td>
+        <td><span class="swatch" style="background:var(--brand-navy); border-color:var(--brand-navy);"></span><span class="mono">--brand-navy</span></td>
+        <td class="mono">#263B53</td>
+        <td class="desc">第 1 系列（基準・自社・今期）</td>
+      </tr>
+      <tr>
+        <td class="mono">2</td>
+        <td><span class="swatch" style="background:var(--info); border-color:var(--info);"></span><span class="mono">--info</span></td>
+        <td class="mono">#1a66b8</td>
+        <td class="desc">第 2 系列（比較対象）</td>
+      </tr>
+      <tr>
+        <td class="mono">3</td>
+        <td><span class="swatch" style="background:var(--success); border-color:var(--success);"></span><span class="mono">--success</span></td>
+        <td class="mono">#167a3c</td>
+        <td class="desc">第 3 系列 / 良化・達成</td>
+      </tr>
+      <tr>
+        <td class="mono">4</td>
+        <td><span class="swatch" style="background:var(--warning); border-color:var(--warning);"></span><span class="mono">--warning</span></td>
+        <td class="mono">#8f6400</td>
+        <td class="desc">第 4 系列 / 注意</td>
+      </tr>
+      <tr>
+        <td class="mono">5</td>
+        <td><span class="swatch" style="background:var(--text-3); border-color:var(--text-3);"></span><span class="mono">--text-3</span></td>
+        <td class="mono">#70708a</td>
+        <td class="desc">その他・残余カテゴリ</td>
+      </tr>
+      <tr>
+        <td class="mono">強調</td>
+        <td><span class="swatch" style="background:var(--accent); border-color:var(--accent);"></span><span class="mono">--accent</span></td>
+        <td class="mono">#AD0021</td>
+        <td class="desc">強調 1 系列のみ（「見せたい 1 本」専用。既定色にしない）</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h4>ルール</h4>
+  <ul>
+    <li>系列が 5 を超えたら色分けを諦め、上位 4 + 「その他」（<code>--text-3</code>）に集約する</li>
+    <li>增減・良し悪しは <code>--success</code> / <code>--danger</code> の 2 極。danger をチャートの通常系列に使わない</li>
+    <li>グリッド線は <code>--border-subtle</code>、軸ラベルは <code>--font-mono</code> 10px <code>--text-2</code>、ゼロベースライン必須</li>
+    <li>凡例は 8px ドット + 13px テキスト（ステータスドットと同型）</li>
+    <li>円グラフは原則使わない（構成比は横棒 100% 積み上げで）</li>
+    <li>背景の塗り分け・グラデーションは使わない（neutral-first）</li>
+  </ul>
+
+  <div class="doc-demo">
+    <div style="display:flex; flex-direction:column; gap:10px; max-width:440px;">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <span style="width:20px; font-family:var(--font-mono); font-size:11px; color:var(--text-2); flex-shrink:0;">A</span>
+        <div style="flex:1; background:var(--bg-3); border-radius:2px;"><div style="width:90%; height:14px; border-radius:2px; background:var(--brand-navy);"></div></div>
+        <span style="font-family:var(--font-mono); font-size:11px; color:var(--text-1); width:32px; text-align:right; flex-shrink:0;">128</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:12px;">
+        <span style="width:20px; font-family:var(--font-mono); font-size:11px; color:var(--text-2); flex-shrink:0;">B</span>
+        <div style="flex:1; background:var(--bg-3); border-radius:2px;"><div style="width:72%; height:14px; border-radius:2px; background:var(--info);"></div></div>
+        <span style="font-family:var(--font-mono); font-size:11px; color:var(--text-1); width:32px; text-align:right; flex-shrink:0;">102</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:12px;">
+        <span style="width:20px; font-family:var(--font-mono); font-size:11px; color:var(--text-2); flex-shrink:0;">C</span>
+        <div style="flex:1; background:var(--bg-3); border-radius:2px;"><div style="width:55%; height:14px; border-radius:2px; background:var(--success);"></div></div>
+        <span style="font-family:var(--font-mono); font-size:11px; color:var(--text-1); width:32px; text-align:right; flex-shrink:0;">78</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:12px;">
+        <span style="width:20px; font-family:var(--font-mono); font-size:11px; color:var(--text-2); flex-shrink:0;">D</span>
+        <div style="flex:1; background:var(--bg-3); border-radius:2px;"><div style="width:38%; height:14px; border-radius:2px; background:var(--warning);"></div></div>
+        <span style="font-family:var(--font-mono); font-size:11px; color:var(--text-1); width:32px; text-align:right; flex-shrink:0;">54</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:12px;">
+        <span style="width:20px; font-family:var(--font-mono); font-size:11px; color:var(--text-2); flex-shrink:0;">E</span>
+        <div style="flex:1; background:var(--bg-3); border-radius:2px;"><div style="width:20%; height:14px; border-radius:2px; background:var(--text-3);"></div></div>
+        <span style="font-family:var(--font-mono); font-size:11px; color:var(--text-1); width:32px; text-align:right; flex-shrink:0;">28</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-do-dont">
+    <div class="doc-do">
+      <div class="doc-do-label">DO</div>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <div style="flex:1; background:var(--bg-3); border-radius:2px;"><div style="width:85%; height:12px; border-radius:2px; background:var(--brand-navy);"></div></div>
+        <div style="flex:1; background:var(--bg-3); border-radius:2px;"><div style="width:60%; height:12px; border-radius:2px; background:var(--brand-navy);"></div></div>
+        <div style="flex:1; background:var(--bg-3); border-radius:2px;"><div style="width:40%; height:12px; border-radius:2px; background:var(--accent);"></div></div>
+      </div>
+      <div class="doc-do-text">navy 基調の横棒で並べ、強調したい 1 本だけ <code>--accent</code> にする。</div>
+    </div>
+    <div class="doc-dont">
+      <div class="doc-dont-label">DON'T</div>
+      <div style="display:flex; flex-wrap:wrap; gap:6px;">
+        <span style="width:24px;height:24px;border-radius:50%;background:#ff6b6b;"></span><span style="width:24px;height:24px;border-radius:50%;background:#feca57;"></span><span style="width:24px;height:24px;border-radius:50%;background:#48dbfb;"></span><span style="width:24px;height:24px;border-radius:50%;background:#1dd1a1;"></span><span style="width:24px;height:24px;border-radius:50%;background:#ff9ff3;"></span><span style="width:24px;height:24px;border-radius:50%;background:#a371f7;"></span>
+      </div>
+      <div class="doc-dont-text">カテゴリごとに彩度の高い別色を割り当てない。色は序列と意味にだけ使う。</div>
+    </div>
+  </div>
+</section>
+
 
 <nav class="doc-page-nav">
   <a class="prev" href="principles.html"><div class="dir">PREVIOUS</div><div class="label">デザイン原則</div></a>
