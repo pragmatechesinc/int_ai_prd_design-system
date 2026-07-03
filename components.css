@@ -427,10 +427,10 @@
 .alert.danger { background: var(--danger-bg); }
 .alert.danger .dot { background: var(--danger); }
 .alert.danger .alert-title { color: var(--danger); }
-/* notice = --accent 系（青の --info は使わない） */
-.alert.notice { background: var(--accent-soft); }
-.alert.notice .dot { background: var(--accent); }
-.alert.notice .alert-title { color: var(--accent); }
+/* notice = --brand-navy 系（danger のクリムソン系と視覚的に区別するため。青の --info は使わない） */
+.alert.notice { background: var(--brand-navy-soft); border-color: rgba(38, 59, 83, 0.25); /* --brand-navy 25% — 通知バナー枠線専用 */ }
+.alert.notice .dot { background: var(--brand-navy); }
+.alert.notice .alert-title { color: var(--brand-navy); }
 
 /* ============================================================
    14 Skeleton — .skeleton（shimmer）

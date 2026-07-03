@@ -344,6 +344,7 @@ button { font: inherit; cursor: pointer; }
   font-family: var(--font-mono);
   font-size: 12px;
   line-height: 1.7;
+  white-space: pre;
   overflow-x: auto;
   margin: 12px 0 20px;
 }
@@ -560,6 +561,12 @@ button { font: inherit; cursor: pointer; }
   gap: 16px;
   margin-top: 32px;
 }
+.doc-nav-grid.compact {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 48px;
+  margin-top: 0;
+}
 .doc-nav-card {
   background: #fff;
   border: 1px solid var(--border);
@@ -734,9 +741,14 @@ button { font: inherit; cursor: pointer; }
   .doc-grid-2, .doc-grid-3, .doc-grid-4, .doc-do-dont, .doc-nav-grid {
     grid-template-columns: 1fr;
   }
+  .doc-nav-grid.compact { grid-template-columns: repeat(2, 1fr); }
   .doc-table { display: block; overflow-x: auto; }
   .doc-hero { padding: 32px 24px; }
   .doc-main { padding: 32px 24px 60px; }
+}
+
+@media (max-width: 600px) {
+  .doc-nav-grid.compact { grid-template-columns: 1fr; }
 }
 
 /* ── Production additions: skip link + keyboard focus ── */

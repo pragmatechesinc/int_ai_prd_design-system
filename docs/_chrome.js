@@ -131,6 +131,6 @@
   });
 
   // ── Version/updated placeholders (e.g. index.html hero) ──
-  document.querySelectorAll('[data-ds-version]').forEach(el => { el.textContent = VERSION; });
+  document.querySelectorAll('[data-ds-version]').forEach(el => { el.textContent = 'v' + VERSION; });
   document.querySelectorAll('[data-ds-updated]').forEach(el => { el.textContent = UPDATED; });
 })();
