@@ -6,7 +6,9 @@
 <meta name="theme-color" content="#AD0021">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
 <title>スペーシング・形 — Pragmateches Design System</title>
+<meta name="description" content="4px リズムのスペーシングスケール、角丸、影の使い方（エレベーション）、印刷物的なヘアラインルール、レイアウトの基本方針。">
 <link rel="icon" type="image/svg+xml" href="../assets/jitsu-mark.svg">
 <link rel="stylesheet" href="_styles.css">
 </head>
@@ -34,13 +36,13 @@
           <td class="mono">--space-1</td>
           <td class="mono">4px</td>
           <td><div style="width:16px; height:14px; background:#AD0021;"></div></td>
-          <td class="desc"></td>
+          <td class="desc">アイコンとラベルの間隔、最小ギャップ</td>
         </tr>
         <tr>
           <td class="mono">--space-2</td>
           <td class="mono">6px</td>
           <td><div style="width:24px; height:14px; background:#AD0021;"></div></td>
-          <td class="desc"></td>
+          <td class="desc">ボタン縦パディング、チップ間の gap</td>
         </tr>
         <tr>
           <td class="mono">--space-3</td>
@@ -58,7 +60,7 @@
           <td class="mono">--space-5</td>
           <td class="mono">12px</td>
           <td><div style="width:48px; height:14px; background:#AD0021;"></div></td>
-          <td class="desc"></td>
+          <td class="desc">カード内の要素間隔</td>
         </tr>
         <tr>
           <td class="mono">--space-6</td>
@@ -82,13 +84,13 @@
           <td class="mono">--space-9</td>
           <td class="mono">24px</td>
           <td><div style="width:96px; height:14px; background:#AD0021;"></div></td>
-          <td class="desc"></td>
+          <td class="desc">セクション内のブロック間隔</td>
         </tr>
         <tr>
           <td class="mono">--space-10</td>
           <td class="mono">32px</td>
           <td><div style="width:128px; height:14px; background:#AD0021;"></div></td>
-          <td class="desc"></td>
+          <td class="desc">ページの大区切り</td>
         </tr>
     </tbody>
   </table>
@@ -105,43 +107,43 @@
         <div style="width:72px; height:72px; background:#AD0021; border-radius:0px;"></div>
         <div style="font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:600; color:#0e0f17;">0px</div>
         <div style="font-size:9px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:#5c5c72; text-align:center;">none</div>
-        <div style="font-size:11px; color:#9898ac; text-align:center; line-height:1.4;">editorial フレーム、hanko</div>
+        <div style="font-size:11px; color:#70708a; text-align:center; line-height:1.4;">editorial フレーム、hanko</div>
       </div>
       <div style="display:flex; flex-direction:column; gap:8px; align-items:center;">
         <div style="width:72px; height:72px; background:#AD0021; border-radius:2px;"></div>
         <div style="font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:600; color:#0e0f17;">2px</div>
         <div style="font-size:9px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:#5c5c72; text-align:center;">xs</div>
-        <div style="font-size:11px; color:#9898ac; text-align:center; line-height:1.4;">極小のチップ</div>
+        <div style="font-size:11px; color:#70708a; text-align:center; line-height:1.4;">極小のチップ</div>
       </div>
       <div style="display:flex; flex-direction:column; gap:8px; align-items:center;">
         <div style="width:72px; height:72px; background:#AD0021; border-radius:4px;"></div>
         <div style="font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:600; color:#0e0f17;">4px</div>
         <div style="font-size:9px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:#5c5c72; text-align:center;">sm</div>
-        <div style="font-size:11px; color:#9898ac; text-align:center; line-height:1.4;">入力、ソートボタン</div>
+        <div style="font-size:11px; color:#70708a; text-align:center; line-height:1.4;">入力、ソートボタン</div>
       </div>
       <div style="display:flex; flex-direction:column; gap:8px; align-items:center;">
         <div style="width:72px; height:72px; background:#AD0021; border-radius:6px;"></div>
         <div style="font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:600; color:#0e0f17;">6px</div>
         <div style="font-size:9px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:#5c5c72; text-align:center;">(default)</div>
-        <div style="font-size:11px; color:#9898ac; text-align:center; line-height:1.4;">カード、ボタン、セクション</div>
+        <div style="font-size:11px; color:#70708a; text-align:center; line-height:1.4;">カード、ボタン、セクション</div>
       </div>
       <div style="display:flex; flex-direction:column; gap:8px; align-items:center;">
         <div style="width:72px; height:72px; background:#AD0021; border-radius:8px;"></div>
         <div style="font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:600; color:#0e0f17;">8px</div>
         <div style="font-size:9px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:#5c5c72; text-align:center;">md</div>
-        <div style="font-size:11px; color:#9898ac; text-align:center; line-height:1.4;">ヒーロー数値</div>
+        <div style="font-size:11px; color:#70708a; text-align:center; line-height:1.4;">ヒーロー数値</div>
       </div>
       <div style="display:flex; flex-direction:column; gap:8px; align-items:center;">
         <div style="width:72px; height:72px; background:#AD0021; border-radius:10px;"></div>
         <div style="font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:600; color:#0e0f17;">10px</div>
         <div style="font-size:9px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:#5c5c72; text-align:center;">lg</div>
-        <div style="font-size:11px; color:#9898ac; text-align:center; line-height:1.4;">大型サーフェスのみ</div>
+        <div style="font-size:11px; color:#70708a; text-align:center; line-height:1.4;">大型サーフェスのみ</div>
       </div>
       <div style="display:flex; flex-direction:column; gap:8px; align-items:center;">
         <div style="width:72px; height:72px; background:#AD0021; border-radius:999px;"></div>
         <div style="font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:600; color:#0e0f17;">999px</div>
         <div style="font-size:9px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:#5c5c72; text-align:center;">pill</div>
-        <div style="font-size:11px; color:#9898ac; text-align:center; line-height:1.4;">フィルタチップ</div>
+        <div style="font-size:11px; color:#70708a; text-align:center; line-height:1.4;">フィルタチップ</div>
       </div>
   </div>
 </section>
@@ -154,23 +156,23 @@
   <div class="doc-grid doc-grid-3">
     <div class="doc-demo" data-bg="canvas" style="padding:24px;">
       <div style="background:#fff; border:1px solid #eaeaf0; border-radius:6px; padding:18px;">
-        <div style="font-size:9px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:#9898ac;">既定</div>
+        <div style="font-size:9px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:#70708a;">既定</div>
         <div style="font-size:12px; color:#5c5c72; margin-top:6px;">1px ヘアライン + サーフェスランプ。これが既定。</div>
-        <div style="font-family:var(--font-mono); font-size:9px; color:#9898ac; margin-top:14px;">--shadow-hairline</div>
+        <div style="font-family:var(--font-mono); font-size:9px; color:#70708a; margin-top:14px;">--shadow-hairline</div>
       </div>
     </div>
     <div class="doc-demo" data-bg="canvas" style="padding:24px;">
       <div style="background:#fff; border:1px solid #eaeaf0; border-radius:6px; padding:18px; box-shadow:0 1px 2px rgba(14,15,23,0.04);">
-        <div style="font-size:9px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:#9898ac;">SHADOW-SM</div>
+        <div style="font-size:9px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:#70708a;">SHADOW-SM</div>
         <div style="font-size:12px; color:#5c5c72; margin-top:6px;">トースト・アクティブタブピル限定。ほぼ知覚不能な微影。</div>
-        <div style="font-family:var(--font-mono); font-size:9px; color:#9898ac; margin-top:14px;">--shadow-sm</div>
+        <div style="font-family:var(--font-mono); font-size:9px; color:#70708a; margin-top:14px;">--shadow-sm</div>
       </div>
     </div>
     <div class="doc-demo" data-bg="canvas" style="padding:24px;">
       <div style="background:#fff; border:1px solid #AD0021; border-radius:6px; padding:18px; box-shadow:0 0 0 2px rgba(173,0,33,0.18);">
         <div style="font-size:9px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:#AD0021;">GLOW-ACCENT</div>
-        <div style="font-size:12px; color:#5c5c72; margin-top:6px;">選択状態専用。2px クリムソン 18%。</div>
-        <div style="font-family:var(--font-mono); font-size:9px; color:#9898ac; margin-top:14px;">--glow-accent</div>
+        <div style="font-size:12px; color:#5c5c72; margin-top:6px;">選択・フォーカス状態専用。2px クリムソン 18%。</div>
+        <div style="font-family:var(--font-mono); font-size:9px; color:#70708a; margin-top:14px;">--glow-accent</div>
       </div>
     </div>
   </div>
@@ -200,7 +202,7 @@
     <div style="font-family:'Noto Serif JP',serif; font-size:22px; font-weight:700; color:#0e0f17; margin-top:6px;">月次トレンド</div>
     <div style="height:2px; background:#0e0f17; margin:14px 0;"></div>
     <div style="height:1px; background:#eaeaf0; margin:14px 0;"></div>
-    <div style="font-size:12px; color:#9898ac;">上から: ink hairline 1px → 内容 → ink rule 2px → ヘアライン 1px</div>
+    <div style="font-size:12px; color:#70708a;">上から: ink hairline 1px → 内容 → ink rule 2px → ヘアライン 1px</div>
   </div>
 </section>
 

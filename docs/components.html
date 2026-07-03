@@ -4,11 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#AD0021">
+<meta name="description" content="社内ツール用 17 コンポーネントの仕様とリファレンス実装。構造・バリエーション・Do/Don't・CSS。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
 <title>コンポーネント — Pragmateches Design System</title>
 <link rel="icon" type="image/svg+xml" href="../assets/jitsu-mark.svg">
 <link rel="stylesheet" href="_styles.css">
+<link rel="stylesheet" href="../components.css">
 </head>
 <body data-active="components">
 
@@ -17,7 +20,7 @@
 <div class="doc-eyebrow">07 · COMPONENTS</div>
 <h1 class="doc-page-title">コンポーネント</h1>
 <p class="doc-page-lead">
-  社内ツール・ダッシュボード用の 17 個のコンポーネント。各コンポーネントに概要・アネトミー・バリエーション・Do/Don't・CSS を掲載しています。
+  社内ツール・ダッシュボード用の 17 個のコンポーネント。各コンポーネントに概要・構造・バリエーション・Do/Don't・CSS を掲載しています。
 </p>
 <div class="doc-rule"></div>
 
@@ -25,71 +28,71 @@
   <a class="doc-nav-card" href="#button" style="padding:18px 20px;">
     <div class="doc-nav-card-num" style="margin-bottom:6px;">01</div>
     <div style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:15px; font-weight:600; color:#0e0f17; margin-bottom:2px;">ボタン</div>
-    <div style="font-size:11px; color:#9898ac;">Button</div>
+    <div style="font-size:11px; color:#70708a;">Button</div>
   </a><a class="doc-nav-card" href="#tabs" style="padding:18px 20px;">
     <div class="doc-nav-card-num" style="margin-bottom:6px;">02</div>
     <div style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:15px; font-weight:600; color:#0e0f17; margin-bottom:2px;">タブ</div>
-    <div style="font-size:11px; color:#9898ac;">Tabs</div>
+    <div style="font-size:11px; color:#70708a;">Tabs</div>
   </a><a class="doc-nav-card" href="#inputs" style="padding:18px 20px;">
     <div class="doc-nav-card-num" style="margin-bottom:6px;">03</div>
     <div style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:15px; font-weight:600; color:#0e0f17; margin-bottom:2px;">入力</div>
-    <div style="font-size:11px; color:#9898ac;">Inputs</div>
+    <div style="font-size:11px; color:#70708a;">Inputs</div>
   </a><a class="doc-nav-card" href="#chips" style="padding:18px 20px;">
     <div class="doc-nav-card-num" style="margin-bottom:6px;">04</div>
     <div style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:15px; font-weight:600; color:#0e0f17; margin-bottom:2px;">ステータスチップ</div>
-    <div style="font-size:11px; color:#9898ac;">Chips</div>
+    <div style="font-size:11px; color:#70708a;">Chips</div>
   </a><a class="doc-nav-card" href="#section" style="padding:18px 20px;">
     <div class="doc-nav-card-num" style="margin-bottom:6px;">05</div>
     <div style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:15px; font-weight:600; color:#0e0f17; margin-bottom:2px;">セクションカード</div>
-    <div style="font-size:11px; color:#9898ac;">Section card</div>
+    <div style="font-size:11px; color:#70708a;">Section card</div>
   </a><a class="doc-nav-card" href="#table" style="padding:18px 20px;">
     <div class="doc-nav-card-num" style="margin-bottom:6px;">06</div>
     <div style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:15px; font-weight:600; color:#0e0f17; margin-bottom:2px;">テーブル</div>
-    <div style="font-size:11px; color:#9898ac;">Table</div>
+    <div style="font-size:11px; color:#70708a;">Table</div>
   </a><a class="doc-nav-card" href="#empty" style="padding:18px 20px;">
     <div class="doc-nav-card-num" style="margin-bottom:6px;">07</div>
     <div style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:15px; font-weight:600; color:#0e0f17; margin-bottom:2px;">空状態</div>
-    <div style="font-size:11px; color:#9898ac;">Empty state</div>
+    <div style="font-size:11px; color:#70708a;">Empty state</div>
   </a><a class="doc-nav-card" href="#toast" style="padding:18px 20px;">
     <div class="doc-nav-card-num" style="margin-bottom:6px;">08</div>
     <div style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:15px; font-weight:600; color:#0e0f17; margin-bottom:2px;">トースト</div>
-    <div style="font-size:11px; color:#9898ac;">Toast</div>
+    <div style="font-size:11px; color:#70708a;">Toast</div>
   </a><a class="doc-nav-card" href="#pending" style="padding:18px 20px;">
     <div class="doc-nav-card-num" style="margin-bottom:6px;">09</div>
     <div style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:15px; font-weight:600; color:#0e0f17; margin-bottom:2px;">保留バー</div>
-    <div style="font-size:11px; color:#9898ac;">Pending bar</div>
+    <div style="font-size:11px; color:#70708a;">Pending bar</div>
   </a><a class="doc-nav-card" href="#modal" style="padding:18px 20px;">
     <div class="doc-nav-card-num" style="margin-bottom:6px;">10</div>
     <div style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:15px; font-weight:600; color:#0e0f17; margin-bottom:2px;">モーダル</div>
-    <div style="font-size:11px; color:#9898ac;">Modal / Dialog</div>
+    <div style="font-size:11px; color:#70708a;">Modal / Dialog</div>
   </a><a class="doc-nav-card" href="#dropdown" style="padding:18px 20px;">
     <div class="doc-nav-card-num" style="margin-bottom:6px;">11</div>
     <div style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:15px; font-weight:600; color:#0e0f17; margin-bottom:2px;">ドロップダウン</div>
-    <div style="font-size:11px; color:#9898ac;">Dropdown</div>
+    <div style="font-size:11px; color:#70708a;">Dropdown</div>
   </a><a class="doc-nav-card" href="#form-validation" style="padding:18px 20px;">
     <div class="doc-nav-card-num" style="margin-bottom:6px;">12</div>
     <div style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:15px; font-weight:600; color:#0e0f17; margin-bottom:2px;">バリデーション</div>
-    <div style="font-size:11px; color:#9898ac;">Form validation</div>
+    <div style="font-size:11px; color:#70708a;">Form validation</div>
   </a><a class="doc-nav-card" href="#alert" style="padding:18px 20px;">
     <div class="doc-nav-card-num" style="margin-bottom:6px;">13</div>
     <div style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:15px; font-weight:600; color:#0e0f17; margin-bottom:2px;">アラート</div>
-    <div style="font-size:11px; color:#9898ac;">Alert / Banner</div>
+    <div style="font-size:11px; color:#70708a;">Alert / Banner</div>
   </a><a class="doc-nav-card" href="#skeleton" style="padding:18px 20px;">
     <div class="doc-nav-card-num" style="margin-bottom:6px;">14</div>
     <div style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:15px; font-weight:600; color:#0e0f17; margin-bottom:2px;">スケルトン</div>
-    <div style="font-size:11px; color:#9898ac;">Skeleton loading</div>
+    <div style="font-size:11px; color:#70708a;">Skeleton loading</div>
   </a><a class="doc-nav-card" href="#progress" style="padding:18px 20px;">
     <div class="doc-nav-card-num" style="margin-bottom:6px;">15</div>
     <div style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:15px; font-weight:600; color:#0e0f17; margin-bottom:2px;">プログレスバー</div>
-    <div style="font-size:11px; color:#9898ac;">Progress bar</div>
+    <div style="font-size:11px; color:#70708a;">Progress bar</div>
   </a><a class="doc-nav-card" href="#accordion" style="padding:18px 20px;">
     <div class="doc-nav-card-num" style="margin-bottom:6px;">16</div>
     <div style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:15px; font-weight:600; color:#0e0f17; margin-bottom:2px;">アコーディオン</div>
-    <div style="font-size:11px; color:#9898ac;">Accordion</div>
+    <div style="font-size:11px; color:#70708a;">Accordion</div>
   </a><a class="doc-nav-card" href="#breadcrumb" style="padding:18px 20px;">
     <div class="doc-nav-card-num" style="margin-bottom:6px;">17</div>
     <div style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:15px; font-weight:600; color:#0e0f17; margin-bottom:2px;">パンくずリスト</div>
-    <div style="font-size:11px; color:#9898ac;">Breadcrumb</div>
+    <div style="font-size:11px; color:#70708a;">Breadcrumb</div>
   </a>
 </div>
 
@@ -99,19 +102,19 @@
 <section class="doc-section" id="button">
   <div class="doc-section-num">07.01</div>
   <h2 class="doc-section-title">ボタン <span class="en">Button</span></h2>
-  <p class="doc-section-desc">3 種類だけ ─ Primary（クリムソン塗り）/ Secondary（白枠）/ Ghost（枠なし）。アイコンは前置の Unicode グリフ 1 つだけ許可。</p>
+  <p class="doc-section-desc">3 種類だけ ─ Primary（クリムソン塗り）/ Secondary（白枠）/ Ghost（枠なし）。アイコンは Lucide を前置 1 つだけ（14px、currentColor）。</p>
 
   <div class="doc-demo">
     <div style="display:flex; gap:8px; align-items:center;">
-      <button style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:11px; font-weight:500; padding:6px 14px; border-radius:4px; background:#AD0021; color:#fff; border:1px solid #AD0021; cursor:pointer;">保存</button>
-      <button style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:11px; font-weight:500; padding:6px 14px; border-radius:4px; background:#fff; color:#5c5c72; border:1px solid #d8d8e2; cursor:pointer;">編集</button>
-      <button style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:11px; font-weight:500; padding:6px 14px; border-radius:4px; background:transparent; color:#5c5c72; border:1px solid transparent; cursor:pointer;">キャンセル</button>
-      <button style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:11px; font-weight:500; padding:6px 14px; border-radius:4px; background:#AD0021; color:#fff; border:1px solid #AD0021; opacity:0.4; cursor:not-allowed;">送信中...</button>
-      <button style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:11px; font-weight:500; padding:6px 14px; border-radius:4px; background:#fff; color:#5c5c72; border:1px solid #d8d8e2; cursor:pointer; display:inline-flex; align-items:center; gap:6px;">📊 ダッシュボード</button>
+      <button class="btn primary">保存</button>
+      <button class="btn">編集</button>
+      <button class="btn ghost">キャンセル</button>
+      <button class="btn primary" disabled>送信中...</button>
+      <button class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="20" y2="10"/><line x1="18" x2="18" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="16"/></svg> ダッシュボード</button>
     </div>
   </div>
 
-  <h4>アネトミー</h4>
+  <h4>構造</h4>
   <ul>
     <li><strong>パディング:</strong> 6px 14px（縦方向 6px、横方向 14px）</li>
     <li><strong>フォント:</strong> 11px / 500（中字）/ Sans</li>
@@ -149,11 +152,11 @@
   <p class="doc-section-desc">セグメントピル型。<code>--bg-0</code> のトラックに、アクティブだけが白ピル + ヘアラインシャドウ。<strong>下線型・カラーアクセント型は使いません。</strong></p>
 
   <div class="doc-demo">
-    <div style="display:inline-flex; background:#f4f4f8; border-radius:6px; padding:3px;">
-      <button style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:11px; font-weight:600; padding:5px 16px; background:#fff; color:#0e0f17; border:none; border-radius:4px; box-shadow:0 1px 2px rgba(14,15,23,0.05);">Overview</button>
-      <button style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:11px; font-weight:500; padding:5px 16px; background:none; color:#5c5c72; border:none;">Reports</button>
-      <button style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:11px; font-weight:500; padding:5px 16px; background:none; color:#5c5c72; border:none;">Settings</button>
-      <button style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:11px; font-weight:500; padding:5px 16px; background:none; color:#5c5c72; border:none;">Dashboard</button>
+    <div class="tab-track" role="tablist" aria-label="ビュー切替">
+      <button class="tab is-active" role="tab" aria-selected="true">Overview</button>
+      <button class="tab" role="tab" aria-selected="false">Reports</button>
+      <button class="tab" role="tab" aria-selected="false">Settings</button>
+      <button class="tab" role="tab" aria-selected="false">Dashboard</button>
     </div>
   </div>
 
@@ -170,17 +173,17 @@
 <section class="doc-section" id="inputs">
   <div class="doc-section-num">07.03</div>
   <h2 class="doc-section-title">入力 <span class="en">Inputs</span></h2>
-  <p class="doc-section-desc">テキスト・数値・セレクト・テキストエリア。フォーカス時はクリムソンの 1px ボーダーのみ（リング不要、影不要）。</p>
+  <p class="doc-section-desc">テキスト・数値・セレクト・テキストエリア。フォーカス時はクリムソン 1px ボーダー + <code>--glow-accent</code> リング。</p>
 
   <div class="doc-demo">
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
       <div>
-        <div style="font-size:10px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:#5c5c72; margin-bottom:4px;">名称 <span style="color:#9898ac; font-weight:500;">(Name)</span></div>
-        <input value="サンプル項目名" style="width:100%; font-family:'Inter','Noto Sans JP',sans-serif; font-size:13px; padding:7px 10px; background:#fff; border:1px solid #d8d8e2; border-radius:4px; color:#0e0f17; outline:none;">
+        <label class="field-label" for="demo-name">名称 <span style="color:var(--text-3); font-weight:500;">(Name)</span></label>
+        <input class="field-input" id="demo-name" value="サンプル項目名">
       </div>
       <div>
-        <div style="font-size:10px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:#5c5c72; margin-bottom:4px;">進捗 <span style="color:#9898ac; font-weight:500;">(Progress)</span></div>
-        <input value="80" style="width:100%; font-family:'JetBrains Mono',monospace; font-size:13px; padding:7px 10px; background:#fff; border:1px solid #AD0021; border-radius:4px; color:#0e0f17; outline:none;">
+        <label class="field-label" for="demo-progress">進捗 <span style="color:var(--text-3); font-weight:500;">(Progress)</span></label>
+        <input class="field-input" id="demo-progress" value="80" style="font-family:var(--font-mono); border-color:var(--accent); box-shadow:var(--glow-accent);">
       </div>
     </div>
   </div>
@@ -188,8 +191,9 @@
   <h4>ラベル規則</h4>
   <ul>
     <li><strong>常にラベル付き。</strong>プレースホルダーをラベル代わりにしない</li>
+    <li><strong><code>&lt;label for&gt;</code> で入力と関連付ける</strong>（<code>div</code> をラベルにしない）</li>
     <li><strong>形式:</strong> <code>日本語 (English)</code> ─ バイリンガル並置</li>
-    <li><strong>サイズ:</strong> 10px / 600 / UPPERCASE / letter-spacing 0.06em</li>
+    <li><strong>サイズ:</strong> 10px / 600 / UPPERCASE / letter-spacing 0.04em</li>
     <li><strong>必須・任意マーク:</strong> 必要なら「*」ではなく「（任意）」を明示</li>
   </ul>
 </section>
@@ -200,34 +204,42 @@
 <section class="doc-section" id="chips">
   <div class="doc-section-num">07.04</div>
   <h2 class="doc-section-title">ステータスチップ <span class="en">Chips</span></h2>
-  <p class="doc-section-desc">3 種類のチップ。<strong>neutral-first</strong> ── ラベル系チップはグレー。状態バッジだけが success / danger の 2 極で色を持ちます。</p>
+  <p class="doc-section-desc">3 種類のチップ。<strong>neutral-first</strong> ── ラベル系チップはグレー。状態バッジだけが success / danger の 2 極で色を持ちます。この <code>.chip</code> 仕様がステータスバッジの canonical（06 テーブルもこれを使う）。</p>
+
+  <h4>構造（canonical 仕様）</h4>
+  <ul>
+    <li><strong>状態バッジ:</strong> <code>.chip</code> ─ Inter 9px / 700 / UPPERCASE / letter-spacing 0.04em / padding 2px 7px / radius 3px。既定は neutral（<code>--bg-3</code> + <code>--text-2</code>）</li>
+    <li><strong>色は 2 極だけ:</strong> <code>.chip.success</code>（<code>--success-bg</code> + <code>--success</code>）/ <code>.chip.danger</code>（<code>--danger-bg</code> + <code>--danger</code>）</li>
+    <li><strong>ロールチップ:</strong> <code>.chip.role</code> ─ <code>--font-mono</code> 10px / 600、UPPERCASE なし。常に neutral（テキストで区別）</li>
+    <li><strong>ドット:</strong> <code>.chip .dot</code>（6px 円）は状態バッジに任意で添える</li>
+  </ul>
 
   <h4>状態バッジ — success / danger の 2 極、他は neutral</h4>
   <div class="doc-demo">
     <div style="display:flex; gap:6px; flex-wrap:wrap;">
-      <span style="display:inline-block; font-family:'Inter',sans-serif; font-size:9px; font-weight:700; padding:2px 7px; border-radius:3px; letter-spacing:0.04em; text-transform:uppercase; background:rgba(26,158,74,0.10); color:#1a9e4a;">完了</span>
-      <span style="display:inline-block; font-family:'Inter',sans-serif; font-size:9px; font-weight:700; padding:2px 7px; border-radius:3px; letter-spacing:0.04em; text-transform:uppercase; background:#f0f0f5; color:#5c5c72;">下書き</span>
-      <span style="display:inline-block; font-family:'Inter',sans-serif; font-size:9px; font-weight:700; padding:2px 7px; border-radius:3px; letter-spacing:0.04em; text-transform:uppercase; background:#f0f0f5; color:#5c5c72;">処理中</span>
-      <span style="display:inline-block; font-family:'Inter',sans-serif; font-size:9px; font-weight:700; padding:2px 7px; border-radius:3px; letter-spacing:0.04em; text-transform:uppercase; background:rgba(200,29,29,0.10); color:#c81d1d;">エラー</span>
+      <span class="chip success">完了</span>
+      <span class="chip">下書き</span>
+      <span class="chip">処理中</span>
+      <span class="chip danger">エラー</span>
     </div>
   </div>
 
   <h4>ロールチップ — 全て neutral（テキストで区別）</h4>
   <div class="doc-demo">
     <div style="display:flex; gap:6px;">
-      <span style="display:inline-block; font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:600; padding:2px 8px; border-radius:3px; background:#f0f0f5; color:#5c5c72;">管理</span>
-      <span style="display:inline-block; font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:600; padding:2px 8px; border-radius:3px; background:#f0f0f5; color:#5c5c72;">編集</span>
-      <span style="display:inline-block; font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:600; padding:2px 8px; border-radius:3px; background:#f0f0f5; color:#5c5c72;">閲覧</span>
-      <span style="display:inline-block; font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:600; padding:2px 8px; border-radius:3px; background:#f0f0f5; color:#5c5c72;">外部</span>
+      <span class="chip role">管理</span>
+      <span class="chip role">編集</span>
+      <span class="chip role">閲覧</span>
+      <span class="chip role">外部</span>
     </div>
   </div>
 
   <h4>フィルタピル（システム唯一の 999px 角丸）</h4>
   <div class="doc-demo">
     <div style="display:flex; gap:6px;">
-      <button style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:10px; font-weight:600; letter-spacing:0.04em; padding:4px 12px; border:1px solid #AD0021; border-radius:999px; background:#AD0021; color:#fff;">すべて</button>
-      <button style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:10px; font-weight:600; letter-spacing:0.04em; padding:4px 12px; border:1px solid #d8d8e2; border-radius:999px; background:#fff; color:#9898ac;">有効</button>
-      <button style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:10px; font-weight:600; letter-spacing:0.04em; padding:4px 12px; border:1px solid #d8d8e2; border-radius:999px; background:#fff; color:#9898ac;">アーカイブ</button>
+      <button class="pill is-active">すべて</button>
+      <button class="pill">有効</button>
+      <button class="pill">アーカイブ</button>
     </div>
   </div>
 </section>
@@ -238,66 +250,66 @@
 
 
 
-<!-- 07 SECTION CARD -->
+<!-- 05 SECTION CARD -->
 <section class="doc-section" id="section">
   <div class="doc-section-num">07.05</div>
   <h2 class="doc-section-title">セクションカード <span class="en">Section card</span></h2>
   <p class="doc-section-desc">最も汎用的なコンテナ。白サーフェス + ヘアライン + 6px 角丸 + 上部にバイリンガル見出し。中身はチャート、テーブル、フォームなど何でも。</p>
 
   <div class="doc-demo">
-    <div style="background:#fff; border:1px solid #eaeaf0; border-radius:6px; padding:14px 18px;">
-      <div style="display:flex; align-items:baseline; justify-content:space-between; margin-bottom:10px;">
+    <div class="card">
+      <div class="card-head">
         <div style="display:flex; align-items:baseline; gap:8px;">
-          <h3 style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:11px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#5c5c72; margin:0;">データ一覧</h3>
-          <span style="font-family:'Inter',sans-serif; font-size:10px; color:#9898ac;">/ Data list</span>
-          <span style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#9898ac;">12 件 · sorted by 更新日 ▾</span>
+          <h3 class="card-title">データ一覧</h3>
+          <span style="font-family:var(--font-sans); font-size:var(--fs-micro); color:var(--text-3);">/ Data list</span>
+          <span style="font-family:var(--font-mono); font-size:var(--fs-micro); color:var(--text-3);">12 件 · sorted by 更新日 ▾</span>
         </div>
-        <select style="border:1px solid #d8d8e2; border-radius:4px; background:#fff; font-family:'JetBrains Mono',monospace; font-size:11px; padding:4px 8px;">
+        <select style="border:1px solid var(--border); border-radius:var(--radius-sm); background:var(--bg-2); font-family:var(--font-mono); font-size:var(--fs-xs); padding:4px 8px;">
           <option>FY2026</option>
         </select>
       </div>
-      <div style="height:120px; background:#fafafc; border-radius:4px; display:flex; align-items:center; justify-content:center; color:#9898ac; font-size:12px;">中身（チャート、テーブル、フォーム等）</div>
+      <div style="height:120px; background:var(--bg-1); border-radius:var(--radius-sm); display:flex; align-items:center; justify-content:center; color:var(--text-3); font-size:var(--fs-sm);">中身（チャート、テーブル、フォーム等）</div>
     </div>
   </div>
 </section>
 
 <div class="doc-rule-soft"></div>
 
-<!-- 08 TABLE -->
+<!-- 06 TABLE -->
 <section class="doc-section" id="table">
   <div class="doc-section-num">07.06</div>
   <h2 class="doc-section-title">テーブル <span class="en">Table</span></h2>
-  <p class="doc-section-desc">UPPERCASE ヘッダー + ヘアライン区切り。数値カラムは右寄せ + JetBrains Mono + tabular-nums。ホバー行はクリムソン 8% のティント。</p>
+  <p class="doc-section-desc">UPPERCASE ヘッダー + ヘアライン区切り。数値カラムは右寄せ + JetBrains Mono + tabular-nums。ホバー行はクリムソン 8% のティント。ステータスは 04 の <code>.chip</code>（canonical）を使う。</p>
 
   <div class="doc-demo">
-    <table style="width:100%; border-collapse:collapse; font-size:12px; background:#fff;">
-      <thead><tr style="background:#fafafc;">
-        <th style="text-align:left; font-size:10px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; color:#9898ac; padding:8px 10px; border-bottom:1px solid #d8d8e2;">名称</th><th style="text-align:left; font-size:10px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; color:#9898ac; padding:8px 10px; border-bottom:1px solid #d8d8e2;">種別</th><th style="text-align:left; font-size:10px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; color:#9898ac; padding:8px 10px; border-bottom:1px solid #d8d8e2;">状態</th><th style="text-align:left; font-size:10px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; color:#9898ac; padding:8px 10px; border-bottom:1px solid #d8d8e2;">担当</th><th style="text-align:right; font-size:10px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; color:#9898ac; padding:8px 10px; border-bottom:1px solid #d8d8e2;">数値</th><th style="text-align:right; font-size:10px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; color:#AD0021; padding:8px 10px; border-bottom:1px solid #d8d8e2;">増減 ▾</th>
+    <table class="ds-table">
+      <thead><tr>
+        <th>名称</th><th>種別</th><th>状態</th><th>担当</th><th class="num">数値</th><th class="num" style="color:var(--accent);">増減 ▾</th>
       </tr></thead>
       <tbody>
         <tr>
-          <td style="padding:9px 10px; border-bottom:1px solid #eaeaf0;">項目A</td>
-          <td style="padding:9px 10px; border-bottom:1px solid #eaeaf0; color:#5c5c72;">カテゴリA</td>
-          <td style="padding:9px 10px; border-bottom:1px solid #eaeaf0;"><span style="display:inline-flex; align-items:center; gap:5px; font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:500; padding:3px 10px; border-radius:4px; background:rgba(26,158,74,0.10); color:#1a9e4a;"><span style="width:6px;height:6px;border-radius:50%;background:#1a9e4a;"></span>完了</span></td>
-          <td style="padding:9px 10px; border-bottom:1px solid #eaeaf0; color:#5c5c72; font-size:11px;">山田</td>
-          <td style="padding:9px 10px; border-bottom:1px solid #eaeaf0; text-align:right; font-family:'JetBrains Mono',monospace; font-size:11px; font-variant-numeric:tabular-nums;">¥ 10,000,000</td>
-          <td style="padding:9px 10px; border-bottom:1px solid #eaeaf0; text-align:right; font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:600; color:#1a9e4a; font-variant-numeric:tabular-nums;">+ 60.0 %</td>
+          <td>項目A</td>
+          <td style="color:var(--text-2);">カテゴリA</td>
+          <td><span class="chip success"><span class="dot"></span>完了</span></td>
+          <td style="color:var(--text-2);">山田</td>
+          <td class="num">¥ 10,000,000</td>
+          <td class="num" style="font-weight:600; color:var(--success);">+ 60.0 %</td>
         </tr>
-        <tr style="background:rgba(173,0,33,0.04);">
-          <td style="padding:9px 10px; border-bottom:1px solid #eaeaf0;">項目B</td>
-          <td style="padding:9px 10px; border-bottom:1px solid #eaeaf0; color:#5c5c72;">カテゴリB</td>
-          <td style="padding:9px 10px; border-bottom:1px solid #eaeaf0;"><span style="font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:600; padding:2px 8px; border-radius:3px; background:#f0f0f5; color:#5c5c72;">進行中</span></td>
-          <td style="padding:9px 10px; border-bottom:1px solid #eaeaf0; color:#5c5c72; font-size:11px;">鈴木</td>
-          <td style="padding:9px 10px; border-bottom:1px solid #eaeaf0; text-align:right; font-family:'JetBrains Mono',monospace; font-size:11px; font-variant-numeric:tabular-nums;">¥ 8,000,000</td>
-          <td style="padding:9px 10px; border-bottom:1px solid #eaeaf0; text-align:right; font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:600; color:#1a9e4a; font-variant-numeric:tabular-nums;">+ 50.0 %</td>
+        <tr>
+          <td>項目B</td>
+          <td style="color:var(--text-2);">カテゴリB</td>
+          <td><span class="chip">進行中</span></td>
+          <td style="color:var(--text-2);">鈴木</td>
+          <td class="num">¥ 8,000,000</td>
+          <td class="num" style="font-weight:600; color:var(--success);">+ 50.0 %</td>
         </tr>
-        <tr style="background:rgba(200,29,29,0.04);">
-          <td style="padding:9px 7px; border-bottom:1px solid #eaeaf0; border-left:3px solid #c81d1d;">項目C</td>
-          <td style="padding:9px 10px; border-bottom:1px solid #eaeaf0; color:#5c5c72;">カテゴリC</td>
-          <td style="padding:9px 10px; border-bottom:1px solid #eaeaf0;"><span style="font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:600; padding:2px 8px; border-radius:3px; background:#f0f0f5; color:#5c5c72;">保留</span></td>
-          <td style="padding:9px 10px; border-bottom:1px solid #eaeaf0; color:#5c5c72; font-size:11px;">高橋</td>
-          <td style="padding:9px 10px; border-bottom:1px solid #eaeaf0; text-align:right; font-family:'JetBrains Mono',monospace; font-size:11px; font-variant-numeric:tabular-nums;">¥ 5,000,000</td>
-          <td style="padding:9px 10px; border-bottom:1px solid #eaeaf0; text-align:right; font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:600; color:#c81d1d; font-variant-numeric:tabular-nums;">− 10.0 %</td>
+        <tr class="row-warn">
+          <td>項目C</td>
+          <td style="color:var(--text-2);">カテゴリC</td>
+          <td><span class="chip">保留</span></td>
+          <td style="color:var(--text-2);">高橋</td>
+          <td class="num">¥ 5,000,000</td>
+          <td class="num" style="font-weight:600; color:var(--danger);">− 10.0 %</td>
         </tr>
       </tbody>
     </table>
@@ -320,24 +332,24 @@
 
 
 
-<!-- 12 EMPTY STATE -->
+<!-- 07 EMPTY STATE -->
 <section class="doc-section" id="empty">
   <div class="doc-section-num">07.07</div>
   <h2 class="doc-section-title">空状態 <span class="en">Empty state</span></h2>
-  <p class="doc-section-desc">32px の Unicode グリフ（透明度 0.4）+ 一行のキャプション + 単一の CTA。<strong>イラストは描かない。</strong></p>
+  <p class="doc-section-desc">Lucide アイコン 32px（<code>--text-4</code>）+ 一行のキャプション + 単一の CTA。<strong>イラストは描かない。</strong></p>
 
   <div class="doc-demo">
-    <div style="background:#fff; border:1px solid #eaeaf0; border-radius:6px; padding:48px 24px; display:flex; flex-direction:column; align-items:center; gap:12px;">
-      <div style="font-size:32px; opacity:0.4;">📊</div>
-      <div style="font-size:13px; color:#9898ac;">データがありません</div>
-      <button style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:11px; font-weight:500; padding:6px 14px; border-radius:4px; background:#fff; color:#5c5c72; border:1px solid #d8d8e2; margin-top:6px;">＋ 新規追加</button>
+    <div class="card empty">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
+      <div class="empty-caption">データがありません</div>
+      <button class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg> 新規追加</button>
     </div>
   </div>
 </section>
 
 <div class="doc-rule-soft"></div>
 
-<!-- 13 TOAST -->
+<!-- 08 TOAST -->
 <section class="doc-section" id="toast">
   <div class="doc-section-num">07.08</div>
   <h2 class="doc-section-title">トースト <span class="en">Toast</span></h2>
@@ -345,26 +357,33 @@
 
   <div class="doc-demo">
     <div style="display:flex; flex-direction:column; align-items:flex-end; gap:8px; padding:16px;">
-      <div style="background:#1a9e4a; color:#fff; padding:9px 16px; border-radius:4px; font-size:12px; font-weight:500; box-shadow:0 4px 12px rgba(14,15,23,0.10);">保存しました</div>
-      <div style="background:#c81d1d; color:#fff; padding:9px 16px; border-radius:4px; font-size:12px; font-weight:500; box-shadow:0 4px 12px rgba(14,15,23,0.10);">同期に失敗しました</div>
+      <div class="toast success" role="status">保存しました</div>
+      <div class="toast danger" role="alert">同期に失敗しました</div>
     </div>
   </div>
+
+  <h4>ルール</h4>
+  <ul>
+    <li><strong>通知の役割:</strong> 成功は <code>role="status"</code>、エラーは <code>role="alert"</code> で支援技術に伝える</li>
+    <li><strong>色:</strong> 成功 <code>--success</code> / エラー <code>--danger</code>。それ以外の色は使わない</li>
+    <li><strong>時間:</strong> 3 秒で自動消去。操作完了の確認だけに使う</li>
+  </ul>
 </section>
 
 <div class="doc-rule-soft"></div>
 
-<!-- 14 PENDING BAR -->
+<!-- 09 PENDING BAR -->
 <section class="doc-section" id="pending">
   <div class="doc-section-num">07.09</div>
   <h2 class="doc-section-title">保留バー <span class="en">Pending bar</span></h2>
   <p class="doc-section-desc">画面下に sticky で固定。未保存の変更がある時だけ表示。クリムソンの 2px 上ボーダー。</p>
 
   <div class="doc-demo" data-bg="canvas">
-    <div style="background:#fff; border-top:2px solid #AD0021; padding:10px 18px; display:flex; align-items:center; justify-content:space-between; box-shadow:0 -2px 10px rgba(14,15,23,0.05);">
-      <span style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#AD0021; font-weight:500;">3 件の未保存変更</span>
+    <div class="pending-bar">
+      <span style="font-family:var(--font-mono); font-size:var(--fs-sm); color:var(--accent); font-weight:500;">3 件の未保存変更</span>
       <div style="display:flex; gap:8px;">
-        <button style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:11px; font-weight:500; padding:5px 14px; border-radius:4px; background:#fff; color:#5c5c72; border:1px solid #d8d8e2;">破棄</button>
-        <button style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:11px; font-weight:500; padding:5px 14px; border-radius:4px; background:#AD0021; color:#fff; border:1px solid #AD0021;">変更を保存 (3)</button>
+        <button class="btn">破棄</button>
+        <button class="btn primary">変更を保存 (3)</button>
       </div>
     </div>
   </div>
@@ -374,41 +393,42 @@
 
 
 
-<!-- 16 MODAL -->
+<!-- 10 MODAL -->
 <section class="doc-section" id="modal">
   <div class="doc-section-num">07.10</div>
   <h2 class="doc-section-title">モーダル <span class="en">Modal / Dialog</span></h2>
   <p class="doc-section-desc">確認ダイアログやフォーム入力に使うオーバーレイ。背景は <code>rgba(14,15,23,0.4)</code>。中央配置、幅 420px が標準。</p>
 
-  <div class="doc-demo" style="background:rgba(14,15,23,0.4); padding:40px 24px; display:flex; justify-content:center;">
-    <div style="background:#fff; border:1px solid #d8d8e2; border-radius:6px; width:420px; overflow:hidden; box-shadow:0 4px 24px rgba(14,15,23,0.12);">
-      <div style="padding:18px 20px; border-bottom:1px solid #eaeaf0; display:flex; align-items:center; justify-content:space-between;">
-        <div style="font-size:14px; font-weight:600; color:#0e0f17;">項目を削除 <span style="font-size:11px; color:#9898ac; font-weight:400;">(Delete)</span></div>
-        <button style="width:24px; height:24px; display:flex; align-items:center; justify-content:center; border:none; background:none; color:#9898ac; font-size:14px;">×</button>
+  <div class="doc-demo modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="demo-modal-title">
+    <div class="modal">
+      <div class="modal-head">
+        <div id="demo-modal-title">項目を削除 <span style="font-size:var(--fs-xs); color:var(--text-3); font-weight:400;">(Delete)</span></div>
+        <button class="btn ghost" aria-label="閉じる" style="width:24px; height:24px; justify-content:center; padding:0;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
       </div>
-      <div style="padding:20px; font-size:13px; color:#5c5c72; line-height:1.7;">
-        <strong style="color:#0e0f17;">選択した項目</strong> を削除します。この操作は取り消せません。
+      <div class="modal-body">
+        <strong style="color:var(--text-0);">選択した項目</strong> を削除します。この操作は取り消せません。
       </div>
-      <div style="padding:14px 20px; border-top:1px solid #eaeaf0; display:flex; justify-content:flex-end; gap:8px; background:#fafafc;">
-        <button style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:11px; font-weight:500; padding:6px 14px; border-radius:4px; background:#fff; color:#5c5c72; border:1px solid #d8d8e2;">キャンセル</button>
-        <button style="font-family:'Inter','Noto Sans JP',sans-serif; font-size:11px; font-weight:500; padding:6px 14px; border-radius:4px; background:#c81d1d; color:#fff; border:1px solid #c81d1d;">削除する</button>
+      <div class="modal-foot">
+        <button class="btn">キャンセル</button>
+        <button class="btn danger">削除する</button>
       </div>
     </div>
   </div>
 
-  <h4>アネトミー</h4>
+  <h4>構造</h4>
   <ul>
     <li><strong>Backdrop:</strong> <code>rgba(14,15,23,0.4)</code> — 固定。blur なし。</li>
     <li><strong>Container:</strong> 白、6px radius、<code>--shadow-lg</code>。幅 420px（フォーム用は 560px まで可）</li>
-    <li><strong>Header:</strong> タイトル（14px/600）+ 閉じるボタン。下に hairline。</li>
+    <li><strong>Header:</strong> タイトル（14px/600）+ 閉じるボタン（<code>aria-label="閉じる"</code>）。下に hairline。</li>
     <li><strong>Body:</strong> 20px padding。本文は 13px。</li>
     <li><strong>Footer:</strong> <code>--bg-1</code> 背景、右寄せボタン。危険な操作は danger ボタン。</li>
+    <li><strong>アクセシビリティ:</strong> <code>role="dialog"</code> + <code>aria-modal="true"</code> + フォーカストラップ。Escape で閉じる</li>
   </ul>
 </section>
 
 <div class="doc-rule-soft"></div>
 
-<!-- 17 DROPDOWN -->
+<!-- 11 DROPDOWN -->
 <section class="doc-section" id="dropdown">
   <div class="doc-section-num">07.11</div>
   <h2 class="doc-section-title">ドロップダウン <span class="en">Dropdown</span></h2>
@@ -417,22 +437,22 @@
   <div class="doc-demo">
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px;">
       <div>
-        <div style="font-size:9px; color:#9898ac; font-weight:600; margin-bottom:6px;">CLOSED</div>
-        <button style="width:220px; font-family:'Inter','Noto Sans JP',sans-serif; font-size:13px; padding:7px 10px; background:#fff; border:1px solid #d8d8e2; border-radius:4px; color:#0e0f17; text-align:left; display:flex; align-items:center; justify-content:space-between;">
-          <span>オプション 1</span><span style="font-size:10px; color:#9898ac;">▾</span>
+        <div style="font-size:var(--fs-nano); color:var(--text-3); font-weight:600; margin-bottom:6px;">CLOSED</div>
+        <button aria-haspopup="listbox" aria-expanded="false" style="width:220px; font-family:var(--font-sans); font-size:var(--fs-body); padding:7px 10px; background:var(--bg-2); border:1px solid var(--border); border-radius:var(--radius-sm); color:var(--text-0); text-align:left; display:flex; align-items:center; justify-content:space-between; cursor:pointer;">
+          <span>オプション 1</span><span style="font-size:var(--fs-micro); color:var(--text-3);">▾</span>
         </button>
       </div>
       <div>
-        <div style="font-size:9px; color:#9898ac; font-weight:600; margin-bottom:6px;">OPEN</div>
+        <div style="font-size:var(--fs-nano); color:var(--text-3); font-weight:600; margin-bottom:6px;">OPEN</div>
         <div style="position:relative; width:220px;">
-          <button style="width:100%; font-family:'Inter','Noto Sans JP',sans-serif; font-size:13px; padding:7px 10px; background:#fff; border:1px solid #AD0021; border-radius:4px; color:#0e0f17; text-align:left; display:flex; align-items:center; justify-content:space-between;">
-            <span>オプション 1</span><span style="font-size:10px; color:#AD0021;">▴</span>
+          <button aria-haspopup="listbox" aria-expanded="true" style="width:100%; font-family:var(--font-sans); font-size:var(--fs-body); padding:7px 10px; background:var(--bg-2); border:1px solid var(--accent); border-radius:var(--radius-sm); color:var(--text-0); text-align:left; display:flex; align-items:center; justify-content:space-between; cursor:pointer;">
+            <span>オプション 1</span><span style="font-size:var(--fs-micro); color:var(--accent);">▴</span>
           </button>
-          <div style="position:absolute; top:calc(100% + 4px); left:0; right:0; background:#fff; border:1px solid #d8d8e2; border-radius:4px; box-shadow:0 4px 12px rgba(14,15,23,0.08); overflow:hidden;">
-            <div style="padding:6px 10px; font-size:12px; color:#0e0f17; font-weight:500; background:rgba(173,0,33,0.06); border-left:2px solid #AD0021;">オプション 1</div>
-            <div style="padding:6px 10px; font-size:12px; color:#5c5c72;">オプション 2</div>
-            <div style="padding:6px 10px; font-size:12px; color:#5c5c72;">オプション 3</div>
-            <div style="padding:6px 10px; font-size:12px; color:#5c5c72;">オプション 4</div>
+          <div class="menu" role="listbox" style="position:absolute; top:calc(100% + 4px); left:0; right:0;">
+            <div class="menu-item is-active" role="option" aria-selected="true">オプション 1</div>
+            <div class="menu-item" role="option" aria-selected="false">オプション 2</div>
+            <div class="menu-item" role="option" aria-selected="false">オプション 3</div>
+            <div class="menu-item" role="option" aria-selected="false">オプション 4</div>
           </div>
         </div>
       </div>
@@ -444,13 +464,14 @@
     <li>フォーカス時のボーダーは <code>--accent</code>（クリムソン）</li>
     <li>メニューは trigger の直下 4px に配置。<code>--shadow-md</code></li>
     <li>アクティブ項目: 左 2px <code>--accent</code> バー + <code>--accent-soft</code> 背景</li>
+    <li><strong>アクセシビリティ:</strong> trigger に <code>aria-haspopup="listbox"</code> + <code>aria-expanded</code>、リストは <code>role="listbox"</code>（各項目 <code>role="option"</code>）</li>
     <li>5 項目以上なら <code>max-height</code> + スクロール</li>
   </ul>
 </section>
 
 <div class="doc-rule-soft"></div>
 
-<!-- 18 FORM VALIDATION -->
+<!-- 12 FORM VALIDATION -->
 <section class="doc-section" id="form-validation">
   <div class="doc-section-num">07.12</div>
   <h2 class="doc-section-title">バリデーション <span class="en">Form validation</span></h2>
@@ -459,24 +480,25 @@
   <div class="doc-demo">
     <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px;">
       <div>
-        <div style="font-size:10px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:#5c5c72; margin-bottom:4px;">既定 <span style="color:#9898ac;">(Default)</span></div>
-        <input value="¥ 8,000,000" style="width:100%; font-family:'JetBrains Mono',monospace; font-size:13px; padding:7px 10px; background:#fff; border:1px solid #d8d8e2; border-radius:4px; color:#0e0f17; outline:none;">
+        <label class="field-label" for="val-default">既定 <span style="color:var(--text-3);">(Default)</span></label>
+        <input class="field-input" id="val-default" value="¥ 8,000,000" style="font-family:var(--font-mono);">
       </div>
       <div>
-        <div style="font-size:10px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:#1a9e4a; margin-bottom:4px;">成功 <span style="color:#9898ac;">(Success)</span></div>
-        <input value="yamada@example.com" style="width:100%; font-family:'Inter',sans-serif; font-size:13px; padding:7px 10px; background:#fff; border:1px solid #1a9e4a; border-radius:4px; color:#0e0f17; outline:none;">
-        <div style="font-size:10px; color:#1a9e4a; margin-top:4px;">✓ 有効な形式</div>
+        <label class="field-label" for="val-success" style="color:var(--success);">成功 <span style="color:var(--text-3);">(Success)</span></label>
+        <input class="field-input is-success" id="val-success" value="yamada@example.com">
+        <div class="field-msg success">✓ 有効な形式</div>
       </div>
       <div>
-        <div style="font-size:10px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:#c81d1d; margin-bottom:4px;">エラー <span style="color:#9898ac;">(Error)</span></div>
-        <input placeholder="必須項目です" style="width:100%; font-family:'Inter','Noto Sans JP',sans-serif; font-size:13px; padding:7px 10px; background:rgba(200,29,29,0.04); border:1px solid #c81d1d; border-radius:4px; color:#c81d1d; outline:none;">
-        <div style="font-size:10px; color:#c81d1d; margin-top:4px;">名称を入力してください</div>
+        <label class="field-label" for="val-error" style="color:var(--danger);">エラー <span style="color:var(--text-3);">(Error)</span></label>
+        <input class="field-input is-error" id="val-error" placeholder="必須項目です">
+        <div class="field-msg error">名称を入力してください</div>
       </div>
     </div>
   </div>
 
   <h4>ルール</h4>
   <ul>
+    <li><strong>ラベル:</strong> <code>&lt;label for&gt;</code> で入力と関連付ける（<code>div</code> をラベルにしない）</li>
     <li><strong>既定:</strong> <code>--border</code>。バリデーション前は中性。</li>
     <li><strong>成功:</strong> <code>--success</code> ボーダー + 下部に「✓ 〜」メッセージ。背景は変えない。</li>
     <li><strong>エラー:</strong> <code>--danger</code> ボーダー + <code>--danger-bg</code> 背景 + 下部にエラー文。ラベルも赤に。</li>
@@ -486,28 +508,28 @@
 
 <div class="doc-rule-soft"></div>
 
-<!-- 19 ALERT -->
+<!-- 13 ALERT -->
 <section class="doc-section" id="alert">
   <div class="doc-section-num">07.13</div>
   <h2 class="doc-section-title">アラート <span class="en">Alert / Banner</span></h2>
-  <p class="doc-section-desc">ページ上部やセクション内に表示するインラインの通知。ドット + テキスト + 閉じるボタン。色は success / danger / info（crimson）の 3 種。</p>
+  <p class="doc-section-desc">ページ上部やセクション内に表示するインラインの通知。ドット + テキスト + 閉じるボタン。色は success / danger / notice（<code>--accent</code>）の 3 種。青の <code>--info</code> はステータス表示用で、通知バナーには使わない。</p>
 
   <div class="doc-demo">
     <div style="display:flex; flex-direction:column; gap:10px;">
-      <div style="display:flex; align-items:flex-start; gap:12px; padding:12px 16px; background:rgba(26,158,74,0.06); border:1px solid rgba(26,158,74,0.20); border-radius:4px;">
-        <span style="width:6px; height:6px; border-radius:50%; background:#1a9e4a; margin-top:6px; flex-shrink:0;"></span>
-        <div><div style="font-size:12px; font-weight:600; color:#1a9e4a;">保存完了</div><div style="font-size:12px; color:#5c5c72; margin-top:2px;">変更が正常に保存されました。</div></div>
-        <button style="margin-left:auto; border:none; background:none; color:#9898ac; font-size:12px;">×</button>
+      <div class="alert success" role="status">
+        <span class="dot"></span>
+        <div class="alert-content"><div class="alert-title">保存完了</div><div class="alert-body">変更が正常に保存されました。</div></div>
+        <button class="btn ghost" aria-label="閉じる" style="padding:0; width:20px; height:20px; justify-content:center;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
       </div>
-      <div style="display:flex; align-items:flex-start; gap:12px; padding:12px 16px; background:rgba(200,29,29,0.06); border:1px solid rgba(200,29,29,0.20); border-radius:4px;">
-        <span style="width:6px; height:6px; border-radius:50%; background:#c81d1d; margin-top:6px; flex-shrink:0;"></span>
-        <div><div style="font-size:12px; font-weight:600; color:#c81d1d;">同期エラー</div><div style="font-size:12px; color:#5c5c72; margin-top:2px;">ネットワーク接続を確認してください。</div></div>
-        <button style="margin-left:auto; border:none; background:none; color:#9898ac; font-size:12px;">×</button>
+      <div class="alert danger" role="alert">
+        <span class="dot"></span>
+        <div class="alert-content"><div class="alert-title">同期エラー</div><div class="alert-body">ネットワーク接続を確認してください。</div></div>
+        <button class="btn ghost" aria-label="閉じる" style="padding:0; width:20px; height:20px; justify-content:center;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
       </div>
-      <div style="display:flex; align-items:flex-start; gap:12px; padding:12px 16px; background:rgba(173,0,33,0.04); border:1px solid rgba(173,0,33,0.15); border-radius:4px;">
-        <span style="width:6px; height:6px; border-radius:50%; background:#AD0021; margin-top:6px; flex-shrink:0;"></span>
-        <div><div style="font-size:12px; font-weight:600; color:#AD0021;">メンテナンス予定</div><div style="font-size:12px; color:#5c5c72; margin-top:2px;">2026-05-25 02:00–04:00 JST にメンテナンスを実施します。</div></div>
-        <button style="margin-left:auto; border:none; background:none; color:#9898ac; font-size:12px;">×</button>
+      <div class="alert notice">
+        <span class="dot"></span>
+        <div class="alert-content"><div class="alert-title">メンテナンス予定</div><div class="alert-body">2026-05-25 02:00–04:00 JST にメンテナンスを実施します。</div></div>
+        <button class="btn ghost" aria-label="閉じる" style="padding:0; width:20px; height:20px; justify-content:center;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
       </div>
     </div>
   </div>
@@ -521,29 +543,28 @@
 
 <div class="doc-rule-soft"></div>
 
-<!-- 20 SKELETON -->
+<!-- 14 SKELETON -->
 <section class="doc-section" id="skeleton">
   <div class="doc-section-num">07.14</div>
   <h2 class="doc-section-title">スケルトン <span class="en">Skeleton loading</span></h2>
   <p class="doc-section-desc">データ読み込み中のプレースホルダー。実際のコンテンツの「形」を模して、shimmer アニメーションで待機状態を伝えます。</p>
 
   <div class="doc-demo" data-bg="canvas">
-    <style>@keyframes docShimmer{0%{background-position:-400px 0}100%{background-position:400px 0}}</style>
     <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:12px;">
-      <div style="background:#fff; border:1px solid #eaeaf0; border-radius:6px; padding:16px 18px; position:relative; overflow:hidden;">
-        <div style="position:absolute; top:0; left:0; right:0; height:2px; background:#eaeaf0;"></div>
-        <div style="width:60%; height:10px; background:linear-gradient(90deg,#f0f0f5 25%,#e8e8ee 50%,#f0f0f5 75%); background-size:400px; animation:docShimmer 1.5s infinite linear; border-radius:3px; margin-bottom:12px;"></div>
-        <div style="width:40%; height:28px; background:linear-gradient(90deg,#f0f0f5 25%,#e8e8ee 50%,#f0f0f5 75%); background-size:400px; animation:docShimmer 1.5s infinite linear; border-radius:3px;"></div>
+      <div class="card" style="position:relative; overflow:hidden;">
+        <div style="position:absolute; top:0; left:0; right:0; height:2px; background:var(--border-subtle);"></div>
+        <div class="skeleton" style="width:60%; height:10px; margin-bottom:12px;"></div>
+        <div class="skeleton" style="width:40%; height:28px;"></div>
       </div>
-      <div style="background:#fff; border:1px solid #eaeaf0; border-radius:6px; padding:16px 18px; position:relative; overflow:hidden;">
-        <div style="position:absolute; top:0; left:0; right:0; height:2px; background:#eaeaf0;"></div>
-        <div style="width:50%; height:10px; background:linear-gradient(90deg,#f0f0f5 25%,#e8e8ee 50%,#f0f0f5 75%); background-size:400px; animation:docShimmer 1.5s infinite linear; border-radius:3px; margin-bottom:12px;"></div>
-        <div style="width:35%; height:28px; background:linear-gradient(90deg,#f0f0f5 25%,#e8e8ee 50%,#f0f0f5 75%); background-size:400px; animation:docShimmer 1.5s infinite linear; border-radius:3px;"></div>
+      <div class="card" style="position:relative; overflow:hidden;">
+        <div style="position:absolute; top:0; left:0; right:0; height:2px; background:var(--border-subtle);"></div>
+        <div class="skeleton" style="width:50%; height:10px; margin-bottom:12px;"></div>
+        <div class="skeleton" style="width:35%; height:28px;"></div>
       </div>
-      <div style="background:#fff; border:1px solid #eaeaf0; border-radius:6px; padding:16px 18px; position:relative; overflow:hidden;">
-        <div style="position:absolute; top:0; left:0; right:0; height:2px; background:#eaeaf0;"></div>
-        <div style="width:70%; height:10px; background:linear-gradient(90deg,#f0f0f5 25%,#e8e8ee 50%,#f0f0f5 75%); background-size:400px; animation:docShimmer 1.5s infinite linear; border-radius:3px; margin-bottom:12px;"></div>
-        <div style="width:30%; height:28px; background:linear-gradient(90deg,#f0f0f5 25%,#e8e8ee 50%,#f0f0f5 75%); background-size:400px; animation:docShimmer 1.5s infinite linear; border-radius:3px;"></div>
+      <div class="card" style="position:relative; overflow:hidden;">
+        <div style="position:absolute; top:0; left:0; right:0; height:2px; background:var(--border-subtle);"></div>
+        <div class="skeleton" style="width:70%; height:10px; margin-bottom:12px;"></div>
+        <div class="skeleton" style="width:30%; height:28px;"></div>
       </div>
     </div>
   </div>
@@ -551,15 +572,15 @@
   <h4>ルール</h4>
   <ul>
     <li><strong>形を合わせる:</strong> 実際のコンテンツと同じ構造で placeholder を作る（ラベル幅 60% + 値幅 40% 等）</li>
-    <li><strong>色:</strong> <code>--bg-3</code> → <code>#e8e8ee</code> → <code>--bg-3</code> の shimmer</li>
-    <li><strong>速度:</strong> 1.5s linear infinite。速すぎると騒がしい、遅すぎるとフリーズに見える</li>
+    <li><strong>色:</strong> <code>--bg-3</code> → <code>--bg-hover</code> → <code>--bg-3</code> の shimmer</li>
+    <li><strong>速度:</strong> 1.5s linear infinite。速すぎると騒がしい、遅すぎるとフリーズに見える。<code>prefers-reduced-motion</code> でアニメを停止</li>
     <li><strong>Topline:</strong> <code>--border-subtle</code> で実際のクリムソンと区別</li>
   </ul>
 </section>
 
 <div class="doc-rule-soft"></div>
 
-<!-- 21 PROGRESS BAR -->
+<!-- 15 PROGRESS BAR -->
 <section class="doc-section" id="progress">
   <div class="doc-section-num">07.15</div>
   <h2 class="doc-section-title">プログレスバー <span class="en">Progress bar</span></h2>
@@ -569,20 +590,20 @@
     <div style="display:flex; flex-direction:column; gap:16px;">
       <div>
         <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
-          <span style="font-size:10px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:#5c5c72;">進捗 (Progress)</span>
-          <span style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#0e0f17; font-weight:600;">72 %</span>
+          <span class="field-label" style="margin-bottom:0;">進捗 (Progress)</span>
+          <span style="font-family:var(--font-mono); font-size:var(--fs-micro); color:var(--text-0); font-weight:600;">72 %</span>
         </div>
-        <div style="height:6px; background:#f0f0f5; border-radius:3px; overflow:hidden;">
-          <div style="width:72%; height:100%; background:#AD0021; border-radius:3px;"></div>
+        <div class="progress">
+          <div class="progress-fill" style="width:72%;"></div>
         </div>
       </div>
       <div>
         <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
-          <span style="font-size:10px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:#5c5c72;">タスク完了 (Tasks)</span>
-          <span style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#0e0f17; font-weight:600;">18 / 25</span>
+          <span class="field-label" style="margin-bottom:0;">タスク完了 (Tasks)</span>
+          <span style="font-family:var(--font-mono); font-size:var(--fs-micro); color:var(--text-0); font-weight:600;">18 / 25</span>
         </div>
-        <div style="height:6px; background:#f0f0f5; border-radius:3px; overflow:hidden;">
-          <div style="width:72%; height:100%; background:#1a9e4a; border-radius:3px;"></div>
+        <div class="progress">
+          <div class="progress-fill success" style="width:72%;"></div>
         </div>
       </div>
     </div>
@@ -598,44 +619,45 @@
 
 <div class="doc-rule-soft"></div>
 
-<!-- 22 ACCORDION -->
+<!-- 16 ACCORDION -->
 <section class="doc-section" id="accordion">
   <div class="doc-section-num">07.16</div>
   <h2 class="doc-section-title">アコーディオン <span class="en">Accordion</span></h2>
   <p class="doc-section-desc">折りたたみ可能なセクション。FAQ、設定画面、レポートの詳細展開に。開閉は ▴/▾ のテキストグリフで示す。</p>
 
   <div class="doc-demo">
-    <div style="border:1px solid #eaeaf0; border-radius:6px; overflow:hidden; background:#fff;">
-      <div style="padding:12px 16px; border-bottom:1px solid #eaeaf0; display:flex; align-items:center; justify-content:space-between; cursor:pointer; background:#fafafc;">
-        <div style="font-size:13px; font-weight:600; color:#0e0f17;">概要 <span style="font-size:11px; color:#9898ac; font-weight:400;">(Overview)</span></div>
-        <span style="font-size:10px; color:#AD0021; font-weight:600;">▴</span>
+    <div class="accordion">
+      <button class="accordion-trigger" aria-expanded="true">
+        <span>概要 <span style="font-size:var(--fs-xs); color:var(--text-3); font-weight:400;">(Overview)</span></span>
+        <span style="font-size:var(--fs-micro); color:var(--accent); font-weight:600;">▴</span>
+      </button>
+      <div class="accordion-panel">
+        サンプルのテキストです。数値は <span style="font-family:var(--font-mono); color:var(--text-0); font-weight:600;">¥ 12,345,678</span>、増減 <span style="color:var(--success); font-weight:600;">+12.0 %</span>。
       </div>
-      <div style="padding:14px 16px; font-size:13px; color:#5c5c72; line-height:1.7; border-bottom:1px solid #eaeaf0;">
-        サンプルのテキストです。数値は <span style="font-family:'JetBrains Mono',monospace; color:#0e0f17; font-weight:600;">¥ 12,345,678</span>、増減 <span style="color:#1a9e4a; font-weight:600;">+12.0 %</span>。
-      </div>
-      <div style="padding:12px 16px; border-bottom:1px solid #eaeaf0; display:flex; align-items:center; justify-content:space-between; cursor:pointer;">
-        <div style="font-size:13px; font-weight:600; color:#0e0f17;">詳細設定 <span style="font-size:11px; color:#9898ac; font-weight:400;">(Settings)</span></div>
-        <span style="font-size:10px; color:#9898ac;">▾</span>
-      </div>
-      <div style="padding:12px 16px; display:flex; align-items:center; justify-content:space-between; cursor:pointer;">
-        <div style="font-size:13px; font-weight:600; color:#0e0f17;">変更履歴 <span style="font-size:11px; color:#9898ac; font-weight:400;">(History)</span></div>
-        <span style="font-size:10px; color:#9898ac;">▾</span>
-      </div>
+      <button class="accordion-trigger" aria-expanded="false">
+        <span>詳細設定 <span style="font-size:var(--fs-xs); color:var(--text-3); font-weight:400;">(Settings)</span></span>
+        <span style="font-size:var(--fs-micro); color:var(--text-3);">▾</span>
+      </button>
+      <button class="accordion-trigger" aria-expanded="false">
+        <span>変更履歴 <span style="font-size:var(--fs-xs); color:var(--text-3); font-weight:400;">(History)</span></span>
+        <span style="font-size:var(--fs-micro); color:var(--text-3);">▾</span>
+      </button>
     </div>
   </div>
 
   <h4>ルール</h4>
   <ul>
+    <li>ヘッダーは <code>&lt;button class="accordion-trigger" aria-expanded&gt;</code>。全幅・キーボード操作可能に</li>
     <li>開いたヘッダー: <code>--bg-1</code> 背景 + <code>--accent</code> 色の ▴</li>
     <li>閉じたヘッダー: 白背景 + <code>--text-3</code> 色の ▾</li>
     <li>初期表示で 1 項目だけ開くのが望ましい</li>
-    <li>アイコンは ▴/▾ テキストグリフ。SVG アイコンは使わない。</li>
+    <li>開閉指示子は ▴/▾ テキストグリフ（Lucide 方針の唯一の例外。iconography 06.01 参照）</li>
   </ul>
 </section>
 
 <div class="doc-rule-soft"></div>
 
-<!-- 23 BREADCRUMB -->
+<!-- 17 BREADCRUMB -->
 <section class="doc-section" id="breadcrumb">
   <div class="doc-section-num">07.17</div>
   <h2 class="doc-section-title">パンくずリスト <span class="en">Breadcrumb</span></h2>
@@ -644,24 +666,23 @@
   <div class="doc-demo">
     <div style="display:flex; flex-direction:column; gap:14px;">
       <div>
-        <div style="font-size:9px; color:#9898ac; font-weight:600; margin-bottom:6px;">STANDARD</div>
-        <nav style="display:flex; align-items:center; gap:6px; font-size:12px;">
-          <a style="color:#AD0021; font-weight:500;">Dashboard</a>
-          <span style="color:#d8d8e2;">/</span>
-          <a style="color:#AD0021; font-weight:500;">一覧</a>
-          <span style="color:#d8d8e2;">/</span>
-          <span style="color:#5c5c72;">詳細</span>
+        <div style="font-size:var(--fs-nano); color:var(--text-3); font-weight:600; margin-bottom:6px;">STANDARD</div>
+        <nav class="breadcrumb" aria-label="パンくずリスト">
+          <ol>
+            <li><a href="#">Dashboard</a></li>
+            <li><a href="#">一覧</a></li>
+            <li><span class="current" aria-current="page">詳細</span></li>
+          </ol>
         </nav>
       </div>
       <div>
-        <div style="font-size:9px; color:#9898ac; font-weight:600; margin-bottom:6px;">WITH MONO ID</div>
-        <nav style="display:flex; align-items:center; gap:6px; font-size:12px;">
-          <a style="color:#AD0021; font-weight:500;">Settings</a>
-          <span style="color:#d8d8e2;">/</span>
-          <a style="color:#AD0021; font-weight:500;">メンバー</a>
-          <span style="color:#d8d8e2;">/</span>
-          <span style="color:#5c5c72;">山田 太郎</span>
-          <span style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#9898ac; margin-left:4px;">mem-a1b2c3</span>
+        <div style="font-size:var(--fs-nano); color:var(--text-3); font-weight:600; margin-bottom:6px;">WITH MONO ID</div>
+        <nav class="breadcrumb" aria-label="パンくずリスト">
+          <ol>
+            <li><a href="#">Settings</a></li>
+            <li><a href="#">メンバー</a></li>
+            <li><span class="current" aria-current="page">山田 太郎</span> <span style="font-family:var(--font-mono); font-size:var(--fs-micro); color:var(--text-3); margin-left:4px;">mem-a1b2c3</span></li>
+          </ol>
         </nav>
       </div>
     </div>

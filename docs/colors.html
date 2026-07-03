@@ -6,7 +6,9 @@
 <meta name="theme-color" content="#AD0021">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
 <title>カラー — Pragmateches Design System</title>
+<meta name="description" content="ブランドカラー・サーフェスランプ・テキストランプ・セマンティックカラーなど、Pragmateches Design System の全カラーパレットと使い分け。">
 <link rel="icon" type="image/svg+xml" href="../assets/jitsu-mark.svg">
 <link rel="stylesheet" href="_styles.css">
 </head>
@@ -105,7 +107,7 @@
     <div style="font-size:24px; font-weight:600; color:#0e0f17; line-height:1.5;">text-0 ── 見出し・KPI数値</div>
     <div style="font-size:15px; font-weight:500; color:#1a1a2e; line-height:1.7;">text-1 ── 本文プライマリ</div>
     <div style="font-size:13px; font-weight:500; color:#5c5c72; line-height:1.7;">text-2 ── ラベル・セクション見出し</div>
-    <div style="font-size:12px; color:#9898ac; line-height:1.7;">text-3 ── ミュート・プレースホルダー</div>
+    <div style="font-size:12px; color:#70708a; line-height:1.7;">text-3 ── ミュート・プレースホルダー</div>
     <div style="font-size:12px; color:#bcbccc; line-height:1.7;">text-4 ── 無効状態</div>
   </div>
 
@@ -131,9 +133,9 @@
     <td class="desc">ラベル・サブテキスト</td>
   </tr>
       <tr>
-    <td><span class="swatch" style="background:#9898ac; border-color:#9898ac;"></span><span class="mono">text-3</span></td>
+    <td><span class="swatch" style="background:#70708a; border-color:#70708a;"></span><span class="mono">text-3</span></td>
     <td class="mono">--text-3</td>
-    <td class="mono">#9898ac</td>
+    <td class="mono">#70708a</td>
     <td class="desc">ミュート・プレースホルダー</td>
   </tr>
       <tr>
@@ -144,20 +146,23 @@
   </tr>
     </tbody>
   </table>
+
+  <h4>コントラスト基準</h4>
+  <p>--text-0〜--text-3 とセマンティック 4 色は、白背景で WCAG AA（4.5:1）を満たす値に調整済み（v0.4.0）。--text-4 は無効状態専用で、情報を持つテキストには使わない。</p>
 </section>
 
 <section class="doc-section" id="semantic">
   <div class="doc-section-num">03.04</div>
   <h2 class="doc-section-title">セマンティックカラー <span class="en">Semantic</span></h2>
-  <p class="doc-section-desc">成功・警告・エラー・情報の 4 系統。各色には透明 12% の <code>-bg</code> ペアがあり、チップ・選択行・塗りつぶし状態に使います。</p>
+  <p class="doc-section-desc">成功・警告・エラー・情報の 4 系統。各色には透明 10% の <code>-bg</code> ペアがあり、チップ・選択行・塗りつぶし状態に使います。</p>
 
   <div class="doc-grid doc-grid-4">
     <div>
-      <div class="token-swatch" style="background:#1a9e4a; color:#fff;"><span style="font-family:var(--font-mono); font-size:12px; font-weight:600;">#1a9e4a</span></div>
+      <div class="token-swatch" style="background:#167a3c; color:#fff;"><span style="font-family:var(--font-mono); font-size:12px; font-weight:600;">#167a3c</span></div>
       <div class="token-meta"><strong>Success</strong>--success<br>完了、有効、合計</div>
     </div>
     <div>
-      <div class="token-swatch" style="background:#c98a08; color:#fff;"><span style="font-family:var(--font-mono); font-size:12px; font-weight:600;">#c98a08</span></div>
+      <div class="token-swatch" style="background:#8f6400; color:#fff;"><span style="font-family:var(--font-mono); font-size:12px; font-weight:600;">#8f6400</span></div>
       <div class="token-meta"><strong>Warning</strong>--warning<br>保留、注意、期限超過</div>
     </div>
     <div>
@@ -165,13 +170,13 @@
       <div class="token-meta"><strong>Danger</strong>--danger<br>エラー、削除、数値マイナス</div>
     </div>
     <div>
-      <div class="token-swatch" style="background:#2e7dd6; color:#fff;"><span style="font-family:var(--font-mono); font-size:12px; font-weight:600;">#2e7dd6</span></div>
-      <div class="token-meta"><strong>Info</strong>--info<br>進行中、情報、リンク</div>
+      <div class="token-swatch" style="background:#1a66b8; color:#fff;"><span style="font-family:var(--font-mono); font-size:12px; font-weight:600;">#1a66b8</span></div>
+      <div class="token-meta"><strong>Info</strong>--info<br>進行中、情報</div>
     </div>
   </div>
 
   <h4>注記</h4>
-  <p><strong>Danger は意図的にブランドクリムソンより冷たく</strong>調整しています。同じ画面に並べたとき判別できるようにするためです。クリムソンは「ブランド主張」、Danger は「警告」の意味で使い分けてください。</p>
+  <p><strong>Danger は意図的にブランドクリムソンより冷たく</strong>調整しています。同じ画面に並べたとき判別できるようにするためです。クリムソンは「ブランド主張」、Danger は「警告」の意味で使い分けてください。<strong>リンクの色は --accent（クリムソン）です。</strong>--info はリンクに使いません。</p>
 </section>
 
 <section class="doc-section" id="dont">

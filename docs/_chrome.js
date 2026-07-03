@@ -3,6 +3,8 @@
    Page paths are computed relative to the docs site root. */
 
 (function () {
+  const VERSION = '0.4.0';
+  const UPDATED = '2026-07-03';
   const ROOT = computeRoot();
   function computeRoot() {
     // If we're at /docs/<name>.html → ../  (root is parent)
@@ -55,21 +57,22 @@
   const header = document.createElement('header');
   header.className = 'doc-header';
   header.innerHTML = `
+    <button class="doc-nav-toggle" aria-label="ナビゲーションを開く" aria-expanded="false" aria-controls="doc-sidebar">☰</button>
     <a class="lockup" href="${ROOT}index.html" style="display:flex;align-items:center;">
       <img src="${ROOT}assets/pragmateches-logo.png" alt="Pragmateches" style="height:28px;width:auto;">
       <span style="font-family:var(--font-sans);font-size:11px;font-weight:600;color:var(--text-2);letter-spacing:0.06em;text-transform:uppercase;margin-left:14px;border-left:1px solid var(--border);padding-left:14px;">Design System</span>
     </a>
     <div class="h-spacer"></div>
     <div class="h-meta">
-      <span class="ver">v0.3.0</span>
-      <span>updated 2026-06-02</span>
+      <span class="ver">v${VERSION}</span>
+      <span>updated ${UPDATED}</span>
     </div>
   `;
 
   // ── Sidebar ───────────────────────────────────────
-  const sidebar = document.createElement('aside');
+  const sidebar = document.createElement('nav');
   sidebar.className = 'doc-sidebar';
-  sidebar.setAttribute('role', 'navigation');
+  sidebar.id = 'doc-sidebar';
   sidebar.setAttribute('aria-label', 'ドキュメントナビゲーション');
   sidebar.innerHTML = NAV.map(g => `
     <div class="doc-sidebar-group">
@@ -101,4 +104,33 @@
   shell.appendChild(header);
   shell.appendChild(sidebar);
   shell.appendChild(main);
+
+  // ── Mobile drawer nav: backdrop + toggle ──────────
+  const backdrop = document.createElement('div');
+  backdrop.className = 'doc-sidebar-backdrop';
+  backdrop.hidden = true;
+  shell.appendChild(backdrop);
+
+  const navToggle = header.querySelector('.doc-nav-toggle');
+  function setSidebarOpen(open) {
+    sidebar.classList.toggle('is-open', open);
+    backdrop.hidden = !open;
+    if (navToggle) {
+      navToggle.setAttribute('aria-expanded', String(open));
+      navToggle.setAttribute('aria-label', open ? 'ナビゲーションを閉じる' : 'ナビゲーションを開く');
+    }
+  }
+  if (navToggle) {
+    navToggle.addEventListener('click', () => {
+      setSidebarOpen(!sidebar.classList.contains('is-open'));
+    });
+  }
+  backdrop.addEventListener('click', () => setSidebarOpen(false));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && sidebar.classList.contains('is-open')) setSidebarOpen(false);
+  });
+
+  // ── Version/updated placeholders (e.g. index.html hero) ──
+  document.querySelectorAll('[data-ds-version]').forEach(el => { el.textContent = VERSION; });
+  document.querySelectorAll('[data-ds-updated]').forEach(el => { el.textContent = UPDATED; });
 })();

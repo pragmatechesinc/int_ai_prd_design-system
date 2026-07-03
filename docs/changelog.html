@@ -6,7 +6,9 @@
 <meta name="theme-color" content="#AD0021">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
 <title>変更履歴 — Pragmateches Design System</title>
+<meta name="description" content="Pragmateches Design System のバージョン毎の変更履歴と、既知の課題・TODO。">
 <link rel="icon" type="image/svg+xml" href="../assets/jitsu-mark.svg">
 <link rel="stylesheet" href="_styles.css">
 </head>
@@ -20,13 +22,30 @@
 <div class="doc-rule"></div>
 
 <section class="doc-section">
+  <div class="doc-section-num">v0.4.0 · 2026-07-03</div>
+  <h2 class="doc-section-title">アクセシビリティと配布性 <span class="en">Accessibility &amp; distribution</span></h2>
+  <ul>
+    <li><strong style="color:var(--danger);">[BREAKING]</strong> セマンティックカラーとテキストランプの 4 トークンを WCAG AA（4.5:1）対応値に変更: <code>--success</code> #167a3c / <code>--warning</code> #8f6400 / <code>--info</code> #1a66b8 / <code>--text-3</code> #70708a</li>
+    <li><strong style="color:var(--danger);">[BREAKING]</strong> Google Fonts の <code>@import</code> 自動読み込みを廃止。各ページの <code>&lt;head&gt;</code> で <code>&lt;link&gt;</code> 読み込みに変更</li>
+    <li><strong style="color:var(--success);">[ADD]</strong> <code>components.css</code> ── 17 コンポーネントのリファレンス実装（トークン参照のみで構成）</li>
+    <li><strong style="color:var(--success);">[ADD]</strong> 900px 未満のドロワーナビゲーション（ハンバーガー + オーバーレイ）</li>
+    <li><strong style="color:var(--info);">[CHANGE]</strong> アイコン方針を Lucide に一本化。絵文字グリフ許可の記述を撤廃（▴/▾ 指示子のみ例外）。Lucide CDN をバージョン固定</li>
+    <li><strong style="color:var(--info);">[CHANGE]</strong> リンク色を <code>--accent</code> に統一（<code>--info</code> からリンク用途を削除）。通知バナーの第 3 変種を notice（<code>--accent</code>）として定義</li>
+    <li><strong style="color:var(--info);">[CHANGE]</strong> トークン数の表記を実数 97（コア 86 + エイリアス 11）に修正</li>
+    <li><strong style="color:var(--info);">[CHANGE]</strong> デモをアクセシブルな参照実装に刷新（label/for、aria-expanded、フォーカスリング <code>--glow-accent</code>、チップ仕様の一本化）</li>
+  </ul>
+</section>
+
+<div class="doc-rule-soft"></div>
+
+<section class="doc-section">
   <div class="doc-section-num">v0.3.0 · 2026-06-02</div>
   <h2 class="doc-section-title">基盤への純化 <span class="en">Foundation-only</span></h2>
   <ul>
     <li><strong style="color:var(--text-3);">[REMOVE]</strong> 個別ソリューション（AI Team Dashboard）固有の要素を分離・削除：ゲージ製品マーク、P&amp;L / パイプラインステージのカラートークン、KPI ヒーロー / KPI カード / パイプラインカード / 詳細パネル / ヒートマップ / 管理者限定セクション</li>
     <li><strong style="color:var(--info);">[CHANGE]</strong> 汎用パターン（チップ・テーブル・ドロップダウン・アコーディオン等）のデモを製品非依存の中立例に差し替え</li>
     <li><strong style="color:var(--info);">[CHANGE]</strong> スコープ記述・バイリンガル例・voice のフレーズ例から製品名・営業語彙を中立化</li>
-    <li><strong style="color:var(--info);">[CHANGE]</strong> コンポーネント 23 → 17、CSS トークン 49 → 39</li>
+    <li><strong style="color:var(--info);">[CHANGE]</strong> CSS トークン整理（数え方は v0.4.0 で実数表記に統一）</li>
   </ul>
 </section>
 
@@ -54,7 +73,7 @@
     <li>公式ロゴアセットへの差し替え（現状は暫定 Inter Bold wordmark）</li>
     <li>正式ブランドガイドが提供されたらカラー値の再検証</li>
     <li>ダークモードトークンの追加（現状ライトのみ）</li>
-    <li>モバイル（タブレット未満）のレイアウトルール</li>
+    <li>モバイル最適化の継続（ドロワーナビは v0.4.0 で追加済み）</li>
     <li>スライドテンプレート・採用ページの追加コンポーネント</li>
   </ul>
 </section>

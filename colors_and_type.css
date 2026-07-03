@@ -3,9 +3,11 @@
    ============================================================
    Light, professional, print-edged. Japanese-first.
    Anchored on #AD0021 (pragmateches crimson) and #263B53 (navy).
+   Tokens: 97 (core 86 + semantic aliases 11)
    ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@500;700;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+/* フォントは各 HTML の <head> で <link> により読み込む（@import は直列読み込みになるため廃止 v0.4.0）。
+   必要ファミリー: Inter 400-700 / Noto Sans JP 400-700 / Noto Serif JP 500,700 / JetBrains Mono 400-600 */
 
 :root {
   /* ── Brand ────────────────────────────────────── */
@@ -41,8 +43,8 @@
   --text-0: #0e0f17;        /* highest emphasis, headings */
   --text-1: #1a1a2e;        /* body primary */
   --text-2: #5c5c72;        /* secondary / labels */
-  --text-3: #9898ac;        /* tertiary / muted / placeholder */
-  --text-4: #bcbccc;        /* disabled */
+  --text-3: #70708a;        /* tertiary / muted / placeholder — 白背景 4.8:1 */
+  --text-4: #bcbccc;        /* disabled — 無効状態専用。情報を持つテキストには使わない */
   --text-inverse: #ffffff;
 
   /* Aliases */
@@ -57,14 +59,14 @@
   --border-ink: #0e0f17;    /* print-style 1px ink line */
 
   /* ── Semantic ─────────────────────────────────── */
-  --success: #1a9e4a;
-  --success-bg: rgba(26, 158, 74, 0.10);
-  --warning: #c98a08;
-  --warning-bg: rgba(201, 138, 8, 0.10);
+  --success: #167a3c;
+  --success-bg: rgba(22, 122, 60, 0.10);
+  --warning: #8f6400;
+  --warning-bg: rgba(143, 100, 0, 0.10);
   --danger:  #c81d1d;       /* slightly cooler than crimson to distinguish */
   --danger-bg: rgba(200, 29, 29, 0.10);
-  --info:    #2e7dd6;
-  --info-bg: rgba(46, 125, 214, 0.10);
+  --info:    #1a66b8;
+  --info-bg: rgba(26, 102, 184, 0.10);
 
   /* ── Type — families ──────────────────────────── */
   --font-sans: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont,
@@ -125,7 +127,7 @@
   --shadow:       0 1px 3px rgba(14, 15, 23, 0.06), 0 1px 2px rgba(14, 15, 23, 0.04);
   --shadow-md:    0 2px 6px rgba(14, 15, 23, 0.07), 0 1px 2px rgba(14, 15, 23, 0.04);
   --shadow-lg:    0 4px 12px rgba(14, 15, 23, 0.08);
-  --glow-accent:  0 0 0 2px rgba(173, 0, 33, 0.18);
+  --glow-accent:  0 0 0 2px rgba(173, 0, 33, 0.18); /* focus リング・選択状態 */
 
   /* ── Motion ───────────────────────────────────── */
   --dur-fast: 120ms;
